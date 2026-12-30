@@ -71,7 +71,7 @@ const {
 
 const formattedTitle =
   !title || title === siteName || title === "Home"
-    ? siteName ?? title
+    ? `${siteName ?? title} — AI/ML, Deep Learning`
     : titleTemplate
       ? titleTemplate.replace("%s", title)
       : title;
