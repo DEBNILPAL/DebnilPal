@@ -29,5 +29,5 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://debnil-portfolio.netlify.app/sitemap-index.xml
-# LLM & AI Search Directory: https://debnil-portfolio.netlify.app/llms.txt
+Sitemap: https://debnil-pal.vercel.app/sitemap-index.xml
+# LLM & AI Search Directory: https://debnil-pal.vercel.app/llms.txt

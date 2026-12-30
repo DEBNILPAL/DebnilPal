@@ -13,7 +13,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-    const siteUrl = (site?.toString() || "https://debnil-portfolio.netlify.app").replace(/\/$/, "");
+    const siteUrl = (site?.toString() || "https://debnil-pal.vercel.app").replace(/\/$/, "");
 
     const [articles, concepts, papers, comparisons] = await Promise.all([
         getCollection("articles", ({ data }) => !data.isDraft),

@@ -26,5 +26,5 @@ export default defineConfig({
   },
 
   integrations: [sitemap()],
-  site: "https://debnil-portfolio.netlify.app"
+  site: "https://debnil-pal.vercel.app"
 });
