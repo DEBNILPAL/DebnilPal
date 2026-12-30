@@ -1,0 +1,29 @@
+---
+// components
+import Container from "../../elements/Container.astro"
+import Text from "../../elements/Text.astro"
+import Heading from "../../elements/Heading.astro"
+import ImageContainer from "../../elements/ImageContainer.astro"
+import Link from "../../elements/Link.astro"
+
+// assets
+import debnil from "../../../assets/images/debnil.jpg";
+---
+
+<Container variant={"xl"} class="!gap-6 !m-0 !mx-auto pt-24 md:pt-28 pb-12">
+    <div class="flex md:flex-row flex-col md:items-start gap-8 md:gap-12 w-full">
+        <div class="md:flex-2 flex flex-col items-start gap-5">
+            <Text variant={'xl'} class="text-base-900 max-w-2xl w-full">
+                AI/ML and Cybersecurity enthusiast building intelligent, secure systems across Deep Learning, space science, and real-time engineering.
+            </Text>
+            <div class="flex flex-wrap gap-3">
+                <Link variant={'button'} href="/contact">Get In Touch</Link>
+                <Link variant={'button'} href="https://drive.google.com/file/d/1ZhXW7zr5MqUx5kqbcHWDROtN_8eM53eW/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</Link>
+            </div>
+            <Heading tagName="h1" tagSize="h1" class="pt-2">Debnil Pal</Heading>
+        </div>
+        <div class="h-full md:h-[500px] flex-1 w-full md:mt-0">
+            <ImageContainer src={debnil} alt="Debnil Pal" />
+        </div>
+    </div>
+</Container>

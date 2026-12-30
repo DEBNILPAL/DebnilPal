@@ -1,0 +1,48 @@
+{
+  "slug": "resnet-deep-residual-learning",
+  "title": "Deep Residual Learning for Image Recognition",
+  "shortTitle": "ResNet (2015)",
+  "role": "ML Engineers",
+  "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+  "venue": "CVPR 2016",
+  "year": "2016",
+  "doi": "10.1109/CVPR.2016.90",
+  "doiUrl": "https://doi.org/10.1109/CVPR.2016.90",
+  "summary": "Introduced identity skip connections so networks learn residual functions F(x) = H(x) - x, enabling reliable training of 152+ layer deep networks.",
+  "whyItMatters": "Solved the degradation problem in ultra-deep neural networks; skip connections now appear in almost every modern vision and language architecture.",
+  "teacherIntro": "You might think: 'If a 20-layer brain is smart, a 56-layer brain should be even smarter!' Weirdly, when researchers stacked more layers, the network actually got WORSE even on the training data. ResNet fixed that with one tiny, genius line of code: adding a bypass wire that carries the input straight forward.",
+  "analogy": "Imagine a chain of 100 people copying a drawing. By person 100, the picture is unrecognizable. Now let each person start with a fresh photocopy of the original and only sketch the small improvement they noticed. That's a residual connection!",
+  "problemBefore": "In very deep networks, gradients shrunk or twisted as they traveled backward through dozens of layers, causing training accuracy to plateau and then degrade.",
+  "breakthrough": "Instead of forcing layers to rebuild the whole signal from scratch, ResNet adds the original input `x` directly to the layer's output: `y = F(x) + x`. Now layers only need to learn the small *difference* (residual).",
+  "deepDiveSections": [
+    {
+      "heading": "Why Learning 'Zero' Is Easy",
+      "body": "If an extra layer isn't helpful, pushing its weights toward zero turns `y = F(x) + x` into `y = x`. That guarantees a deeper ResNet can at least match a shallower one—no more degrading accuracy.",
+      "keyPoint": "Identity shortcuts act like safety rails that protect information flow across depth."
+    },
+    {
+      "heading": "The Gradient Highway",
+      "body": "When differentiating `y = F(x) + x`, the derivative of `x` is simply `1`. That means during backpropagation, learning signals can sprint straight back to early layers without dying out.",
+      "keyPoint": "Skip connections give backpropagation an express lane straight from the loss to the earliest layers."
+    }
+  ],
+  "tags": ["ML", "Computer Vision", "Deep Learning"],
+  "steps": [
+    { "label": "01", "title": "The Degradation Problem", "detail": "Simply stacking more layers caused training error to rise—not from overfitting, but because optimizing deep identity mappings was hard." },
+    { "label": "02", "title": "Residual Skip Connection", "detail": "Instead of directly fitting H(x), a residual block fits F(x) = H(x) - x and adds the input back via a parameter-free shortcut.", "formulaOrCode": "y = F(x, {W_i}) + x" },
+    { "label": "03", "title": "Clean Gradient Highway", "detail": "During backpropagation, gradients flow directly through the '+ x' identity path, preventing vanishing gradients across dozens or hundreds of layers." },
+    { "label": "04", "title": "Bottleneck Blocks at Scale", "detail": "Using 1×1 → 3×3 → 1×1 convolutions kept compute manageable while scaling depth to 50, 101, and 152 layers." }
+  ],
+  "flashcards": [
+    { "prompt": "What happens if F(x) learns zeros?", "answer": "The block becomes y = x (identity mapping), so deeper networks never perform worse than shallower ones." },
+    { "prompt": "Do skip connections add extra parameters?", "answer": "No—when tensor shapes match, it is just element-wise addition." }
+  ],
+  "visualResources": [
+    { "title": "CNN Explainer (Interactive)", "source": "Georgia Tech Polo Club", "url": "https://poloclub.github.io/cnn-explainer/", "description": "Interactive browser tool to watch convolutions, filters, and activations fire in real time." },
+    { "title": "Visualizing Loss Landscapes", "source": "NeurIPS Paper Visuals", "url": "https://losslandscape.com/", "description": "Stunning 3D visualizations showing how ResNet skip connections smooth chaotic loss surfaces." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS231n: CNN Architectures (ResNet)", "source": "Stanford University", "url": "https://cs231n.stanford.edu/", "description": "The gold-standard computer vision course explaining AlexNet, VGG, GoogLeNet, and ResNet." },
+    { "title": "MIT 6.S191: Deep Computer Vision", "source": "MIT", "url": "https://introtodeeplearning.com/", "description": "Clear visual lecture covering feature extraction, pooling, and deep residual networks." }
+  ]
+}

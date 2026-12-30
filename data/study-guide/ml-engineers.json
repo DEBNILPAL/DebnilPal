@@ -1,0 +1,145 @@
+{
+  "slug": "ml-engineers",
+  "role": "ML Engineers",
+  "category": "AI & Data",
+  "summary": "Bridge strong machine learning theory with PyTorch modeling, feature pipelines, and scalable model deployment.",
+  "estimatedDuration": "24–32 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "ML engineers train, validate, optimize, and deploy custom predictive models—from tabular risk scorers to computer vision and deep neural nets.",
+    "whyItMattersNow": "Whenever off-the-shelf APIs are too slow, expensive, private, or inaccurate, companies rely on ML engineers to train specialized models.",
+    "bestFor": "Students who enjoy math intuition, experimentation, Python/PyTorch, and tuning systems end to end.",
+    "coreMindset": "Respect data leakage, build strong simple baselines first, and judge models by real error analysis—not just one number.",
+    "prerequisites": [
+      "Python programming",
+      "High-school linear algebra, probability, and calculus basics"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Build rock-solid math and classical ML intuition.",
+      "whyThisMatters": "A clean logistic regression or tree baseline often beats sloppy deep learning—and teaches you real ML discipline.",
+      "topics": [
+        "Linear algebra, calculus gradients, probability & statistics",
+        "NumPy, Pandas, Scikit-learn, train/val/test discipline",
+        "Regression, logistic regression, trees, clustering, regularization",
+        "Leakage prevention, cross-validation, precision/recall/ROC-AUC"
+      ],
+      "milestone": "Train, validate, and interpret 3 end-to-end tabular ML models.",
+      "studyTip": "Always inspect the worst 10 predictions your model made—that's where the real insights hide."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Train deep neural networks and track experiments reproducibly.",
+      "whyThisMatters": "PyTorch fluency lets you read any modern paper and implement or fine-tune custom architectures confidently.",
+      "topics": [
+        "PyTorch tensors, autograd, custom Datasets/DataLoaders, training loops",
+        "CNNs, transfer learning, ResNet, ViT, sequence & transformer models",
+        "Gradient boosted trees (XGBoost/LightGBM) & hyperparameter tuning",
+        "Experiment tracking with MLflow / Weights & Biases"
+      ],
+      "milestone": "Train a custom CV/NLP model with reproducible metrics and error analysis.",
+      "studyTip": "Verify your model can overfit a tiny 10-sample batch first—it catches silent bugs instantly."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Take models from notebook to resilient low-latency production.",
+      "whyThisMatters": "A model inside a Jupyter notebook creates zero value until it serves reliable predictions under real load.",
+      "topics": [
+        "ONNX Runtime, TensorRT, quantization, pruning, mixed precision (AMP)",
+        "Feature stores, batch vs real-time serving, shadow deployments",
+        "Data/concept drift monitoring, retraining triggers, rollback safety",
+        "Distributed training basics (DDP, gradient accumulation)"
+      ],
+      "milestone": "Containerize an optimized ONNX/PyTorch model API with load tests.",
+      "studyTip": "Benchmark latency and memory on target hardware before committing to an architecture."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Deep Residual Learning — ResNet (He et al., 2016)",
+        "slug": "resnet-deep-residual-learning"
+      },
+      {
+        "title": "Attention Is All You Need (Vaswani et al., 2017)",
+        "slug": "attention-is-all-you-need"
+      },
+      {
+        "title": "Hidden Technical Debt in ML Systems (2015)",
+        "slug": "hidden-technical-debt-ml-systems"
+      }
+    ],
+    "projects": [
+      "Real-time object detection pipeline benchmarked in ONNX Runtime",
+      "Explainable risk-scoring API with SHAP + drift dashboard",
+      "Mini Transformer implemented from scratch in pure PyTorch"
+    ],
+    "companyQuestions": [
+      "Walk through the bias-variance trade-off and regularization.",
+      "How would you handle severe class imbalance (1:1000)?",
+      "Why did offline AUC improve while online conversion dropped?"
+    ],
+    "practiceModules": [
+      "fast.ai Practical Deep Learning",
+      "Karpathy 'Zero to Hero' Neural Network Series",
+      "Kaggle Tabular & Computer Vision Playground Tracks"
+    ],
+    "lectures": [
+      {
+        "title": "Stanford CS229: Machine Learning",
+        "source": "Stanford University",
+        "url": "https://cs229.stanford.edu/",
+        "description": "Classic rigorous foundation in supervised, unsupervised, and statistical learning."
+      },
+      {
+        "title": "Stanford CS231n: Deep Learning for Computer Vision",
+        "source": "Stanford University",
+        "url": "https://cs231n.stanford.edu/",
+        "description": "Iconic visual course covering CNNs, backprop, detection, and ViTs."
+      },
+      {
+        "title": "MIT 6.S191: Introduction to Deep Learning",
+        "source": "MIT",
+        "url": "https://introtodeeplearning.com/",
+        "description": "Fast, super-clear modern deep learning lecture series."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "CNN Explainer (Interactive)",
+        "source": "Georgia Tech",
+        "url": "https://poloclub.github.io/cnn-explainer/",
+        "description": "Click through every convolution and activation visually in the browser."
+      }
+    ],
+    "books": [
+      {
+        "title": "Hands-On Machine Learning (Scikit-Learn, Keras & TensorFlow)",
+        "author": "Aurélien Géron",
+        "whyRead": "Best end-to-end practical guide from linear regression and trees to deep neural networks.",
+        "officialUrl": "https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/",
+        "amazonUrl": "https://www.amazon.in/s?k=Hands%20On%20Machine%20Learning%20Aurelien%20Geron",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Hands%20On%20Machine%20Learning%20Aurelien%20Geron"
+      },
+      {
+        "title": "Dive into Deep Learning (d2l.ai)",
+        "author": "Zhang, Lipton, Li & Smola",
+        "whyRead": "Free interactive deep learning textbook with runnable PyTorch code and math side by side.",
+        "pdfUrl": "https://d2l.ai/",
+        "officialUrl": "https://d2l.ai/",
+        "amazonUrl": "https://www.amazon.in/s?k=Dive%20into%20Deep%20Learning%20Aston%20Zhang",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Dive%20into%20Deep%20Learning%20Aston%20Zhang"
+      },
+      {
+        "title": "Deep Learning",
+        "author": "Ian Goodfellow, Yoshua Bengio & Aaron Courville",
+        "whyRead": "The foundational mathematical textbook on neural networks, optimization, and representation learning.",
+        "pdfUrl": "https://www.deeplearningbook.org/",
+        "officialUrl": "https://www.deeplearningbook.org/",
+        "amazonUrl": "https://www.amazon.in/s?k=Deep%20Learning%20Ian%20Goodfellow",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Deep%20Learning%20Ian%20Goodfellow"
+      }
+    ]
+  }
+}

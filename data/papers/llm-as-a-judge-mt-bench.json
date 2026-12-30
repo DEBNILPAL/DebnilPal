@@ -1,0 +1,41 @@
+{
+  "slug": "llm-as-a-judge-mt-bench",
+  "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "shortTitle": "LLM-as-a-Judge (2023)",
+  "role": "AI Testing Engineers",
+  "authors": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, et al.",
+  "venue": "NeurIPS 2023 Datasets & Benchmarks",
+  "year": "2023",
+  "doi": "10.48550/arXiv.2306.05685",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2306.05685",
+  "summary": "Demonstrates how strong LLMs can reliably evaluate open-ended model outputs at scale—while cataloging critical judge biases and mitigations.",
+  "whyItMatters": "Core foundation for AI Testing Engineers building automated eval pipelines, regression suites, and quality gates for generative AI.",
+  "teacherIntro": "How do you grade an essay? With math, `2 + 2 = 4` is easy to check automatically. With AI chat answers, two completely different paragraphs can both be right! Hiring humans to grade 10,000 test prompts every week is slow and expensive—so this paper asks: 'Can a strong AI act as a fair grader, and where does it accidentally cheat?'",
+  "analogy": "Imagine a teaching assistant grading 500 student essays using a clear rubric. They're fast and match the professor over 80% of the time—*as long as* you remind them not to favor longer essays or whichever paper sits on top of the stack.",
+  "problemBefore": "Old metrics like BLEU and ROUGE only counted overlapping words, which completely failed to measure helpfulness, reasoning, or truthfulness on open-ended answers.",
+  "breakthrough": "The authors proved strong LLM judges align remarkably well with human crowds (Chatbot Arena) when paired with clear rubrics, chain-of-thought reasoning, and simple order-swapping to cancel bias.",
+  "deepDiveSections": [
+    {
+      "heading": "Three Biases Every AI Tester Must Catch",
+      "body": "1) Position bias: favoring Answer A just because it appears first. 2) Verbosity bias: rewarding longer answers even when fluffier. 3) Self-enhancement bias: favoring answers written by its own model family.",
+      "keyPoint": "Always test your grader—not just your model—using swapped pairs and human spot checks."
+    }
+  ],
+  "tags": ["AI Testing", "Eval", "LLM", "QA"],
+  "steps": [
+    { "label": "01", "title": "Define Multi-Turn Benchmarks", "detail": "Traditional exact-match metrics fail on open-ended answers. MT-Bench tests reasoning, coding, and writing across multi-turn prompts." },
+    { "label": "02", "title": "Pairwise & Rubric Grading", "detail": "A judge LLM compares two candidate responses (or scores 1–10) against explicit criteria like helpfulness, accuracy, and conciseness." },
+    { "label": "03", "title": "Audit Judge Biases", "detail": "Identifies three key failure modes: position bias, verbosity bias, and self-enhancement bias." },
+    { "label": "04", "title": "Mitigate & Calibrate vs Humans", "detail": "Swap answer orders to cancel position bias, add chain-of-thought justification, and measure agreement with human raters (over 80% for top judges)." }
+  ],
+  "flashcards": [
+    { "prompt": "What are the 3 main LLM judge biases?", "answer": "Position bias, verbosity bias, and self-enhancement bias." },
+    { "prompt": "Fastest fix for position bias?", "answer": "Grade every pair twice as (A, B) and (B, A) and only record a win when both agree." }
+  ],
+  "visualResources": [
+    { "title": "LLM Evaluation Guide", "source": "Promptfoo Docs", "url": "https://www.promptfoo.dev/docs/guides/llm-as-a-judge/", "description": "Practical examples of rubric prompts, assertions, and grading harnesses." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS324: Evaluation & Benchmarks", "source": "Stanford University", "url": "https://stanford-cs324.github.io/winter2022/", "description": "Explores how to measure model quality, bias, and robustness reliably." }
+  ]
+}

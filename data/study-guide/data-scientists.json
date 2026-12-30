@@ -1,0 +1,119 @@
+{
+  "slug": "data-scientists",
+  "role": "Data Scientists",
+  "category": "AI & Data",
+  "summary": "Combine statistics, causal thinking, experimentation, and predictive modeling to drive high-impact decisions.",
+  "estimatedDuration": "20–28 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Data scientists design experiments, uncover root causes, build forecasts and statistical models, and guide leadership decisions with evidence.",
+    "whyItMattersNow": "AI tools make writing code faster, which makes clear statistical thinking and catching subtle biases *more* valuable than ever.",
+    "bestFor": "Curious detectives who love asking 'why did this happen?', testing hypotheses, and explaining complex findings simply.",
+    "coreMindset": "Be skeptical of pretty numbers: check sample bias, confounders, and real-world impact before celebrating.",
+    "prerequisites": [
+      "Comfort with basic algebra & statistics",
+      "Basic Python or R + spreadsheet familiarity"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Turn raw datasets into trustworthy descriptive insights.",
+      "whyThisMatters": "Garbage in, garbage out—deep modeling fails if you misunderstand the underlying data.",
+      "topics": [
+        "SQL (joins, aggregations, window functions) & Python basics",
+        "Probability distributions, descriptive stats, sampling bias",
+        "Exploratory data analysis (EDA) with Pandas & visualization",
+        "Data cleaning, missing values, outlier investigation"
+      ],
+      "milestone": "Publish a clean EDA notebook with reproducible insights and charts.",
+      "studyTip": "Plot distributions before computing averages—averages hide skewed stories."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Test hypotheses rigorously and build predictive models.",
+      "whyThisMatters": "Running valid A/B tests and building interpretable models is the heart of day-to-day data science.",
+      "topics": [
+        "Hypothesis testing, p-values, confidence intervals, power analysis",
+        "A/B testing design, guardrail metrics, novelty effects",
+        "Feature engineering, XGBoost/LightGBM, time-series forecasting",
+        "Model explainability (SHAP, permutation importance)"
+      ],
+      "milestone": "Design a full A/B test plan and build a churn/demand model.",
+      "studyTip": "Always pre-define your success metric and sample size before peeking at experiment results."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Model causality, uncertainty, and business trade-offs.",
+      "whyThisMatters": "Senior data scientists answer 'what will happen if we change X?'—not just 'what happened last month?'",
+      "topics": [
+        "Causal inference: diff-in-diff, propensity scoring, uplift modeling",
+        "Bayesian inference basics and uncertainty quantification",
+        "Decision optimization & translating metrics into dollar impact",
+        "Executive storytelling with clear assumptions and limitations"
+      ],
+      "milestone": "Deliver a decision memo combining causal estimate + forecast sensitivity.",
+      "studyTip": "Practice summarizing any 20-slide analysis into 3 honest, crystal-clear bullet points."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "XGBoost: Scalable Tree Boosting (2016)",
+        "slug": "xgboost-scalable-tree-boosting"
+      },
+      {
+        "title": "Tidy Data (Hadley Wickham, 2014)",
+        "slug": "tidy-data-hadley-wickham"
+      }
+    ],
+    "projects": [
+      "A/B testing simulator with statistical power & peeking trap demos",
+      "Customer churn prediction with cost-sensitive threshold tuning",
+      "Multi-step retail demand forecasting pipeline"
+    ],
+    "companyQuestions": [
+      "How do you know an A/B test result isn't a false positive?",
+      "Correlation jumped—how do you test whether it's causal?",
+      "Walk me through diagnosing a sudden 12% drop in a north-star metric."
+    ],
+    "practiceModules": [
+      "Mode SQL & Analytics Case Studies",
+      "StatQuest Visual Probability & ML Series",
+      "Kaggle Feature Engineering & Time-Series Tracks"
+    ],
+    "lectures": [
+      {
+        "title": "MIT 18.05: Introduction to Probability & Statistics",
+        "source": "MIT",
+        "url": "https://ocw.mit.edu/",
+        "description": "Hands-on probability, Bayesian inference, and hypothesis testing."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Seeing Theory (Visual Probability)",
+        "source": "Brown University",
+        "url": "https://seeing-theory.brown.edu/",
+        "description": "Gorgeous interactive animations explaining distributions, Bayes, and regression."
+      }
+    ],
+    "books": [
+      {
+        "title": "An Introduction to Statistical Learning (ISLP)",
+        "author": "James, Witten, Hastie, Tibshirani & Taylor",
+        "whyRead": "The gold-standard statistics and ML book—legally free as an official PDF with Python labs.",
+        "pdfUrl": "https://www.statlearning.com/",
+        "officialUrl": "https://www.statlearning.com/",
+        "amazonUrl": "https://www.amazon.in/s?k=Introduction%20to%20Statistical%20Learning%20Python",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Introduction%20to%20Statistical%20Learning%20Python"
+      },
+      {
+        "title": "Practical Statistics for Data Scientists",
+        "author": "Peter Bruce, Andrew Bruce & Peter Gedeck",
+        "whyRead": "Concise, real-world coverage of sampling, hypothesis testing, A/B tests, and regression.",
+        "amazonUrl": "https://www.amazon.in/s?k=Practical%20Statistics%20for%20Data%20Scientists",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Practical%20Statistics%20for%20Data%20Scientists"
+      }
+    ]
+  }
+}

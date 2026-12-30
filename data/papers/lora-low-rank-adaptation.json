@@ -1,0 +1,46 @@
+{
+  "slug": "lora-low-rank-adaptation",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "shortTitle": "LoRA (2021)",
+  "role": "AI Engineers",
+  "authors": "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen",
+  "venue": "ICLR 2022",
+  "year": "2022",
+  "doi": "10.48550/arXiv.2106.09685",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2106.09685",
+  "summary": "Freezes pretrained model weights and trains tiny low-rank adapter matrices inside each layer—cutting fine-tuning memory and storage by up to 10,000×.",
+  "whyItMatters": "Made custom fine-tuning of huge LLMs and image models affordable on a single consumer or student GPU.",
+  "teacherIntro": "Imagine buying a giant encyclopedia. Now you want it to also teach your school's syllabus. Do you rewrite all 10,000 pages from scratch? No! You slip in a thin sticky-note booklet with just the updates. LoRA does the exact same thing for AI models.",
+  "analogy": "Picture a giant 1000×1000 spreadsheet of numbers. Instead of editing all 1,000,000 cells, you train two skinny strips (1000×4 and 4×1000). Multiply them together and you get your update using only 0.8% of the parameters.",
+  "problemBefore": "Full fine-tuning of a massive model required updating billions of weights. Storing a separate copy for every customer or task needed huge expensive GPU clusters.",
+  "breakthrough": "The authors noticed weight changes during adaptation have a low 'intrinsic rank.' So they froze the original weight matrix `W` and added two tiny trainable matrices `B × A`. At deployment, you can merge `B × A` right back into `W` with zero extra latency.",
+  "deepDiveSections": [
+    {
+      "heading": "Zero Extra Slowdown At Runtime",
+      "body": "Other adapter methods added extra layers that slowed down replies. LoRA simply adds `BA` directly to `W` once training finishes. Serving speed stays identical to the base model.",
+      "keyPoint": "Cheap to train, tiny to store, and zero slowdown when serving users."
+    },
+    {
+      "heading": "Swap Skills Like Cartridges",
+      "body": "You keep one base model on disk. Then you swap tiny 10 MB LoRA files for SQL, medicine, legal tone, or Hindi translation. One server can serve dozens of specialists easily.",
+      "keyPoint": "LoRA turns giant single-purpose models into modular multi-skill platforms."
+    }
+  ],
+  "tags": ["AI", "Fine-Tuning", "LLM", "Efficiency"],
+  "steps": [
+    { "label": "01", "title": "Freeze Base Weights", "detail": "Lock the huge pretrained weight matrix W so it never wastes optimizer memory." },
+    { "label": "02", "title": "Inject Low-Rank Matrices A & B", "detail": "Add two skinny trainable matrices with small rank r (for example, r = 8 or 16).", "formulaOrCode": "h = W·x + (B·A)·x" },
+    { "label": "03", "title": "Train Only Tiny Adapters", "detail": "Backprop updates only A and B. Memory drops sharply and training runs fast." },
+    { "label": "04", "title": "Merge For Zero-Overhead Serving", "detail": "Add W_merged = W + B·A before shipping. Inference speed stays exactly the same." }
+  ],
+  "flashcards": [
+    { "prompt": "What does rank 'r' control in LoRA?", "answer": "The width of the tiny adapter matrices. Higher r adds capacity; lower r saves memory." },
+    { "prompt": "Does LoRA slow down inference?", "answer": "No—once merged back into W, there is zero extra latency." }
+  ],
+  "visualResources": [
+    { "title": "PEFT / LoRA Conceptual Guide", "source": "Hugging Face", "url": "https://huggingface.co/docs/peft/conceptual_guides/lora", "description": "Clear visual diagrams showing frozen weights plus low-rank adapter matrices." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224N: Efficient Fine-Tuning (LoRA)", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224n/", "description": "Explains parameter-efficient fine-tuning and how LoRA compares to full tuning." }
+  ]
+}

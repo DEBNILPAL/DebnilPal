@@ -1,0 +1,97 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+import Link from "../components/elements/Link.astro";
+
+interface YoutubeItem {
+    title: string;
+    type: "Lecture" | "Notes" | "Course PDF" | "Series";
+    topic?: string;
+    date?: string;
+    description: string;
+    videoUrl?: string;
+    notesUrl?: string;
+    pdfUrl?: string;
+}
+
+interface YoutubeData {
+    channelUrl: string;
+    channelHandle: string;
+    items: YoutubeItem[];
+}
+
+const filePath = path.resolve(process.cwd(), "data", "youtube", "videos.json");
+let youtubeData: YoutubeData = { channelUrl: "", channelHandle: "", items: [] };
+if (fs.existsSync(filePath)) {
+    youtubeData = JSON.parse(fs.readFileSync(filePath, "utf-8")) as YoutubeData;
+}
+---
+
+<Layout
+    title="My YouTube Channel"
+    description="Lectures, study notes, and course PDFs from Debnil Pal's upcoming YouTube channel."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Lectures &bull; Notes &bull; Course PDFs
+            </span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">My YouTube Channel</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                A dedicated home for my upcoming video lectures, handwritten/typed notes, and downloadable course PDFs.
+            </Text>
+        </div>
+
+        {youtubeData.items.length === 0 ? (
+            <Container variant="lg">
+                <div class="flex flex-col gap-4">
+                    <div class="border-3 border-base-900 bg-base-100/80 text-base-900 p-8 md:p-14 text-center flex flex-col items-center gap-5">
+                        <span class="font-mono text-12 uppercase tracking-widest px-3 py-1 border border-base-700 text-base-700">
+                            Coming Soon
+                        </span>
+                        <Heading tagName="h2" tagSize="h4">Nothing Uploaded Yet</Heading>
+                        <Text variant="sm" class="text-base-800 max-w-xl">
+                            This section is reserved for my future YouTube lectures, companion notes, and course PDFs. Stay tuned!
+                        </Text>
+                        <div class="pt-2 flex flex-wrap gap-3 justify-center">
+                            {youtubeData.channelUrl && (
+                                <Link href={youtubeData.channelUrl} variant="button" newWindow>
+                                    Visit Channel &nearr;
+                                </Link>
+                            )}
+                            <Link href="/study-guide" variant="button">Explore Study Guide</Link>
+                            <Link href="/talks" variant="button">Curated Talks</Link>
+                        </div>
+                    </div>
+                    <ContainerBottom />
+                </div>
+            </Container>
+        ) : (
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {youtubeData.items.map((item) => (
+                    <article class="border-3 border-base-900 bg-base-100/80 text-base-900 p-6 flex flex-col justify-between gap-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between gap-2 font-mono text-12 uppercase text-base-700">
+                                <span class="border border-base-700 px-2 py-0.5">{item.type}</span>
+                                {item.date && <span>{item.date}</span>}
+                            </div>
+                            <h2 class="font-grunge text-32 uppercase leading-none text-base-900">{item.title}</h2>
+                            {item.topic && <span class="font-mono text-12 uppercase text-base-700">{item.topic}</span>}
+                            <p class="font-mono text-12 text-base-800 leading-relaxed">{item.description}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-base-600">
+                            {item.videoUrl && <Link href={item.videoUrl} variant="button" newWindow>Watch &nearr;</Link>}
+                            {item.notesUrl && <Link href={item.notesUrl} variant="button" newWindow>Notes &nearr;</Link>}
+                            {item.pdfUrl && <Link href={item.pdfUrl} variant="button" newWindow>PDF &nearr;</Link>}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        )}
+    </Container>
+</Layout>

@@ -1,0 +1,77 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../components/sections/writing/ArticleLayout.astro";
+
+export const getStaticPaths = (async () => {
+    const comparisons = (await getCollection("comparisons", ({ data }) => !data.isDraft))
+        .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+    return comparisons.map((item, index) => ({
+        params: { slug: item.data.slug },
+        props: {
+            item,
+            prev: index < comparisons.length - 1
+                ? { title: comparisons[index + 1].data.title, href: `/comparisons/${comparisons[index + 1].data.slug}` }
+                : null,
+            next: index > 0
+                ? { title: comparisons[index - 1].data.title, href: `/comparisons/${comparisons[index - 1].data.slug}` }
+                : null
+        }
+    }));
+}) satisfies GetStaticPaths;
+
+const { item, prev, next } = Astro.props;
+const { Content, headings } = await render(item);
+const { title, summary, topic, options, rows, verdict, tags, publishDate } = item.data;
+---
+
+<ArticleLayout
+    title={title}
+    description={summary}
+    sectionLabel="Comparison"
+    backHref="/comparisons"
+    backLabel="All Comparisons"
+    publishDate={publishDate}
+    tags={tags}
+    metaItems={[{ label: "Topic", value: topic }]}
+    headings={headings}
+    prev={prev}
+    next={next}
+>
+    <div slot="before-content" class="flex flex-col gap-6">
+        {rows.length > 0 && (
+            <div class="overflow-x-auto border-3 border-base-900 bg-base-100/85">
+                <table class="w-full border-collapse font-mono text-12 md:text-16">
+                    <thead>
+                        <tr class="bg-base-900 text-base-100 uppercase">
+                            <th class="p-4 text-left border-r border-base-700">Criterion</th>
+                            {options.map((opt) => (
+                                <th class="p-4 text-left border-r last:border-r-0 border-base-700">{opt}</th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {rows.map((row) => (
+                            <tr class="border-t border-base-600">
+                                <td class="p-4 font-bold text-base-900 border-r border-base-600">{row.criterion}</td>
+                                {options.map((_, i) => (
+                                    <td class="p-4 text-base-800 border-r last:border-r-0 border-base-600">
+                                        {row.values[i] ?? "—"}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        )}
+        {verdict && (
+            <div class="border-2 border-base-900 bg-base-200/80 p-5">
+                <p class="font-mono text-12 uppercase tracking-widest text-base-700 mb-1">Verdict</p>
+                <p class="font-mono text-16 text-base-900">{verdict}</p>
+            </div>
+        )}
+    </div>
+    <Content />
+</ArticleLayout>

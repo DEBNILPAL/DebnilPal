@@ -1,0 +1,54 @@
+{
+  "slug": "attention-is-all-you-need",
+  "title": "Attention Is All You Need",
+  "shortTitle": "Transformers (2017)",
+  "role": "AI Engineers",
+  "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin",
+  "venue": "NeurIPS 2017",
+  "year": "2017",
+  "doi": "10.48550/arXiv.1706.03762",
+  "doiUrl": "https://doi.org/10.48550/arXiv.1706.03762",
+  "summary": "Introduced the Transformer architecture, replacing recurrence and convolutions entirely with parallelizable self-attention mechanisms.",
+  "whyItMatters": "Virtually every modern LLM, vision transformer, multimodal model, and foundation model is built directly on the encoder-decoder or decoder-only Transformer introduced here.",
+  "teacherIntro": "Think about how you read a long sentence: you don't read word 1, throw it away, and try to remember everything inside one tiny bucket before reading word 20. Your eyes jump straight back to the exact words that explain the current word. This paper taught computers to read the exact same way—and it changed all of modern AI.",
+  "analogy": "Imagine a classroom where every student holds a sticky note asking a question (Query), a name badge describing what they know (Key), and a notebook with full details (Value). Instead of passing notes one desk at a time down the row, everyone looks around the room at once and copies notes from the classmates who match their question best.",
+  "problemBefore": "Before 2017, sequence models like RNNs and LSTMs had to process words strictly one after another—word 1, then word 2, then word 3. That made training painfully slow on GPUs, and by the time the model reached word 50, details from word 3 had started fading away.",
+  "breakthrough": "The authors boldly deleted recurrence completely. By stacking pure Multi-Head Self-Attention with residual connections and positional encodings, every word in a sentence can talk directly to every other word in a single parallel matrix step.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Order Needs To Be Added Manually",
+      "body": "When you process all words at the same time, 'Dog chases cat' and 'Cat chases dog' look like the exact same bag of words! To fix that, the paper adds a unique smooth wave pattern (positional encoding) to each word's vector so the model always knows who sits at position 1, position 2, and so on.",
+      "keyPoint": "Parallel attention has zero built-in sense of order, so positional encoding restores sequence structure."
+    },
+    {
+      "heading": "Query, Key, and Value — Like a Smart Search Engine",
+      "body": "Every word plays three roles at once. Its Query asks: 'Which other words help explain me?' Its Key advertises: 'Here is what I am about.' Its Value holds: 'Here is the actual meaning I pass along.' When a Query matches a Key strongly, that word's Value gets a high weight.",
+      "keyPoint": "Attention is literally a differentiable, learned lookup table inside the neural network."
+    },
+    {
+      "heading": "Why Multiple Heads Are Better Than One",
+      "body": "Suppose one word has both a grammar relationship (who is the subject?) and a meaning relationship (what does 'it' refer to?). Using multiple heads lets the model focus on several different clues at the same time, then combine them smoothly into a richer understanding.",
+      "keyPoint": "Each attention head learns its own spotlight—some track grammar, others track pronouns, tone, or long-range context."
+    }
+  ],
+  "tags": ["AI", "Deep Learning", "Transformers", "NLP"],
+  "steps": [
+    { "label": "01", "title": "Token Embeddings + Positional Encoding", "detail": "Input tokens are mapped to dense vectors. Because attention has no built-in sequence order, sine/cosine positional encodings are added to inject token position.", "formulaOrCode": "PE(pos, 2i) = sin(pos / 10000^(2i/d))" },
+    { "label": "02", "title": "Query, Key, Value Projections", "detail": "Each token embedding is linearly projected into three vectors: Query (what I'm looking for), Key (what I offer), and Value (what information I carry).", "formulaOrCode": "Q = XW_Q,  K = XW_K,  V = XW_V" },
+    { "label": "03", "title": "Scaled Dot-Product Attention", "detail": "Queries are scored against all Keys, scaled by sqrt(d_k) to prevent softmax saturation, normalized into attention weights, and multiplied with Values.", "formulaOrCode": "Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) · V" },
+    { "label": "04", "title": "Multi-Head + Residual & FFN", "detail": "Multiple attention heads capture different relationships in parallel, wrapped with residual connections, layer norm, and a position-wise feed-forward network.", "formulaOrCode": "MultiHead = Concat(head_1, ..., head_h) · W_O" }
+  ],
+  "flashcards": [
+    { "prompt": "Why divide by √d_k?", "answer": "Large dot products push softmax into flat regions with tiny gradients; scaling keeps variance near 1 so training stays healthy." },
+    { "prompt": "Why was it much faster than RNNs?", "answer": "All tokens are processed together in parallel matrix multiplications on GPUs instead of waiting one word at a time." }
+  ],
+  "visualResources": [
+    { "title": "The Illustrated Transformer", "source": "Jay Alammar", "url": "https://jalammar.github.io/illustrated-transformer/", "description": "One of the clearest step-by-step visual walkthroughs of Q/K/V and self-attention." },
+    { "title": "Transformer Explainer (Interactive)", "source": "Polo Club of Data Science", "url": "https://poloclub.github.io/transformer-explainer/", "description": "Live in-browser visual simulator showing GPT-2 token probabilities and attention heads." },
+    { "title": "Attention in Transformers (Visual Video)", "source": "3Blue1Brown", "url": "https://www.3blue1brown.com/lessons/attention", "description": "Crystal-clear geometric animations explaining how attention moves meaning between tokens." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224N: Transformers & Self-Attention", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224n/", "description": "Official lecture slides and syllabus covering attention, positional encoding, and pretrained LLMs." },
+    { "title": "MIT 6.S191: Recurrent Neural Networks & Transformers", "source": "MIT", "url": "https://introtodeeplearning.com/", "description": "Beginner-friendly MIT deep learning lecture explaining the jump from RNNs to Transformers." }
+  ]
+}

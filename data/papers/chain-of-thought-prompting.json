@@ -1,0 +1,41 @@
+{
+  "slug": "chain-of-thought-prompting",
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "shortTitle": "Chain-of-Thought (2022)",
+  "role": "AI Engineers",
+  "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou",
+  "venue": "NeurIPS 2022",
+  "year": "2022",
+  "doi": "10.48550/arXiv.2201.11903",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2201.11903",
+  "summary": "Demonstrated that showing just a few step-by-step reasoning examples dramatically unlocks math, commonsense, and symbolic reasoning in large models.",
+  "whyItMatters": "Created the modern 'think step by step' paradigm used across prompting, AI agents, and reasoning models today.",
+  "teacherIntro": "Think of a tough word problem in math class. If a teacher forces you to shout the final answer in 1 second, you'll probably guess wrong. Give yourself scratch paper to write steps 1, 2, and 3, and suddenly the answer is easy. Chain-of-Thought gives AI scratch paper.",
+  "analogy": "Mental math vs. notebook math: writing intermediate numbers keeps you from dropping a carry digit inside your head.",
+  "problemBefore": "Even giant LLMs failed surprisingly simple multi-step math word problems when prompted to output only the final number directly.",
+  "breakthrough": "By putting a few short examples that show intermediate steps right inside the prompt—no retraining at all!—accuracy jumped massively on reasoning benchmarks.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Extra Tokens Act Like Extra Brainpower",
+      "body": "A Transformer does a fixed amount of compute for each token it generates. Asking it to jump straight to the answer squeezes all thinking into one step. Generating intermediate sentences gives it extra compute steps to solve the puzzle piece by piece.",
+      "keyPoint": "More reasoning tokens literally give the model more computation time on hard questions."
+    }
+  ],
+  "tags": ["AI", "Prompting", "Reasoning", "LLM"],
+  "steps": [
+    { "label": "01", "title": "Direct Prompting Fails", "detail": "Asking straight for the final number forces all math and logic into one fragile step." },
+    { "label": "02", "title": "Show Worked Examples", "detail": "Provide 2–5 short examples that break a question into clear intermediate thoughts." },
+    { "label": "03", "title": "Generate Scratchpad Steps", "detail": "The model writes out its own step-by-step reasoning before concluding." },
+    { "label": "04", "title": "Extract Final Answer", "detail": "Read the clean final conclusion after the reasoning chain finishes." }
+  ],
+  "flashcards": [
+    { "prompt": "Does Chain-of-Thought require retraining?", "answer": "No. It works purely through prompting examples at inference time." },
+    { "prompt": "When does CoT help most?", "answer": "On multi-step math, logic, planning, and commonsense problems in large models." }
+  ],
+  "visualResources": [
+    { "title": "Prompt Engineering Guide — CoT", "source": "DAIR.AI", "url": "https://www.promptingguide.ai/techniques/cot", "description": "Side-by-side examples comparing direct answers vs chain-of-thought reasoning." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS324: Prompting & In-Context Learning", "source": "Stanford University", "url": "https://stanford-cs324.github.io/winter2022/", "description": "Covers few-shot prompting, chain-of-thought, and emergent LLM abilities." }
+  ]
+}

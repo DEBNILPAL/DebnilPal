@@ -1,0 +1,41 @@
+{
+  "slug": "hidden-technical-debt-ml-systems",
+  "title": "Hidden Technical Debt in Machine Learning Systems",
+  "shortTitle": "ML Technical Debt (2015)",
+  "role": "Forward Deployed Engineers",
+  "authors": "D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, Michael Young, Jean-François Crespo, Dan Dennison",
+  "venue": "NeurIPS 2015",
+  "year": "2015",
+  "doi": "10.5555/2969442.2969519",
+  "doiUrl": "https://dl.acm.org/doi/10.5555/2969442.2969519",
+  "summary": "Shows that actual ML model code is only a tiny box surrounded by massive data collection, glue code, monitoring, and feedback-loop infrastructure.",
+  "whyItMatters": "Essential reading for Forward Deployed and MLOps engineers shipping real systems where maintenance—not model accuracy—dominates cost.",
+  "teacherIntro": "When you're learning ML, it feels like 95% of the job is tweaking a model in a Jupyter notebook. Then you ship it to real users—and discover the model is actually a tiny black box inside a giant city of data pipes, monitoring alerts, configs, and weird edge cases. This famous Google paper shows you the whole map before you get burned.",
+  "analogy": "Think of a race car's engine (the ML model). The engine matters—but winning the race depends on the tires, brakes, telemetry, fuel lines, pit crew, and safety cage surrounding it.",
+  "problemBefore": "Teams chased +0.5% offline accuracy while ignoring fragile glue scripts, silent data drift, and undocumented dependencies that caused production outages.",
+  "breakthrough": "The paper gave engineers a crisp vocabulary—like CACE, pipeline jungles, and hidden feedback loops—to spot and pay down ML risks before systems collapse.",
+  "deepDiveSections": [
+    {
+      "heading": "CACE: Changing Anything Changes Everything",
+      "body": "In normal software, changing function A doesn't silently alter function B. In ML, every feature interacts through learned weights—so tweaking or dropping one column shifts how the entire model behaves.",
+      "keyPoint": "Treat data schemas, features, and configs with the same strict version control as source code."
+    }
+  ],
+  "tags": ["FDE", "MLOps", "Production", "Systems"],
+  "steps": [
+    { "label": "01", "title": "Boundary Erosion & Entanglement", "detail": "CACE principle: 'Changing Anything Changes Everything.' Adjusting one feature subtly shifts the weights and behavior of every other feature." },
+    { "label": "02", "title": "Glue Code & Pipeline Jungles", "detail": "Patchwork scripts connecting data sources and models accumulate fragile coupling that makes upgrading or testing painful." },
+    { "label": "03", "title": "Hidden Feedback Loops", "detail": "A model's predictions influence real-world user behavior, which feeds back into future training data and silently skews performance." },
+    { "label": "04", "title": "Configuration & Monitoring Debt", "detail": "Production reliability demands versioned configs, data-drift alerts, rollback plans, and slice-level evaluation—not just offline loss." }
+  ],
+  "flashcards": [
+    { "prompt": "What does CACE mean?", "answer": "Changing Anything Changes Everything—features in ML systems are tightly entangled through learned weights." },
+    { "prompt": "What is a hidden feedback loop?", "answer": "When a model's own predictions change real user behavior and end up biasing its future training data." }
+  ],
+  "visualResources": [
+    { "title": "MLOps Principles & Architecture Diagrams", "source": "ml-ops.org", "url": "https://ml-ops.org/content/mlops-principles", "description": "Visual diagrams showing the full lifecycle around an ML model in production." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS329S: Machine Learning Systems Design", "source": "Stanford University", "url": "https://stanford-cs329s.github.io/", "description": "Full Stanford course dedicated to shipping, monitoring, and maintaining real ML systems." }
+  ]
+}

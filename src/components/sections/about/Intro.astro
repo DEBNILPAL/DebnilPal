@@ -1,0 +1,34 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+
+// assets
+import debnil from "../../../assets/images/debnil.jpg";
+---
+
+<Container variant={'xl'}>
+    <Heading tagName="h1" tagSize="h1" class="text-center">Meet Debnil</Heading>
+    <div class="flex md:flex-row flex-col gap-16 md:items-center">
+        <div class="flex-1 flex flex-col gap-7">
+            <Text variant={'xl'} class="text-base-900">From designing machine learning models that understand data deeply to exploring ethical hacking techniques that strengthen security, I build technology that is responsible, transparent, and human-centric.</Text>
+            <Text variant={'sm'} class="text-base-900">I'm Debnil Pal, a Computer Science &amp; Engineering student at Heritage Institute of Technology, Kolkata (HITK) and Membership Head at the ACM HITK Student Chapter. My work spans Machine Learning &amp; Explainable AI (XAI), Deep Learning, Cybersecurity, Quantum Computing, and Competitive Programming—with a focus on precision and real-world impact.</Text>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <Link
+                    href="https://drive.google.com/file/d/1ZhXW7zr5MqUx5kqbcHWDROtN_8eM53eW/view?usp=sharing"
+                    variant="button"
+                    newWindow
+                >
+                    View Resume &nearr;
+                </Link>
+                <Link href="/contact" variant="button">Get In Touch</Link>
+            </div>
+        </div>
+        <div class="flex-1 md:h-[500px] w-full">
+            <ImageContainer src={debnil} alt="Debnil Pal"/>
+        </div>
+    </div>
+</Container>

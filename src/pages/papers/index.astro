@@ -1,0 +1,110 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Container from "../../components/elements/Container.astro";
+import Link from "../../components/elements/Link.astro";
+import TagBadge from "../../components/elements/TagBadge.astro";
+import NewsletterCta from "../../components/sections/home/NewsletterCta.astro";
+import { citedPapers } from "../../data/papersData";
+
+const customPapers = (await getCollection("papers", ({ data }) => !data.isDraft))
+    .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const roles = ["All", ...new Set(citedPapers.map((p) => p.role))];
+---
+
+<Layout
+    title="Papers"
+    description="Landmark research papers cited with official DOI links and interactive concept visualizers across AI, ML, Data, Web, Security, Databases, and Robotics."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Cited Research &bull; Official DOIs &bull; Interactive Visualizers
+            </span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Papers</Heading>
+            <Text variant="sm" class="text-base-800 max-w-3xl">
+                Full credit goes to the original authors and publishers. Every card opens an interactive walkthrough first—with the official DOI link right at the top so you can jump straight to the source paper.
+            </Text>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 border-y-2 border-base-900 py-4" id="paper-role-filters">
+            {roles.map((role, i) => (
+                <TagBadge label={role} active={i === 0} asButton dataValue={role} />
+            ))}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="papers-grid">
+            {citedPapers.map((paper) => (
+                <article
+                    data-role={paper.role}
+                    class="paper-card border-3 border-base-900 bg-base-100/80 p-6 md:p-8 flex flex-col justify-between gap-5"
+                >
+                    <div class="flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-12 uppercase text-base-700">
+                            <span class="border border-base-700 px-2 py-0.5">{paper.role}</span>
+                            <span>{paper.venue} &bull; {paper.year}</span>
+                        </div>
+                        <a href={`/papers/${paper.slug}`} class="hover:opacity-80 transition-opacity">
+                            <h2 class="font-grunge text-32 md:text-40 uppercase leading-none text-base-900">
+                                {paper.title}
+                            </h2>
+                        </a>
+                        <p class="font-mono text-12 text-base-700">{paper.authors}</p>
+                        <Text variant="sm" class="text-base-800">{paper.summary}</Text>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            {paper.tags.map((tag) => <TagBadge label={tag} />)}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-4 border-t border-base-600">
+                        <Link href={`/papers/${paper.slug}`} variant="button">Visualize &amp; Learn &rarr;</Link>
+                        <Link href={paper.doiUrl} variant="button" newWindow>DOI &nearr;</Link>
+                    </div>
+                </article>
+            ))}
+        </div>
+
+        {customPapers.length > 0 && (
+            <div class="flex flex-col gap-6 pt-8 border-t-2 border-base-900">
+                <Heading tagName="h2" tagSize="h4">My Written Paper Reviews</Heading>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {customPapers.map((paper) => (
+                        <div class="border-3 border-base-900 bg-base-100/80 p-6 flex flex-col gap-3">
+                            <h3 class="font-grunge text-32 uppercase text-base-900">{paper.data.title}</h3>
+                            <p class="font-mono text-12 text-base-800">{paper.data.summary}</p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <Link href={`/papers/${paper.data.slug}`} variant="button">Read Review</Link>
+                                {paper.data.paperUrl && <Link href={paper.data.paperUrl} variant="button" newWindow>Paper &nearr;</Link>}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        )}
+    </Container>
+
+    <NewsletterCta />
+</Layout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("#paper-role-filters button");
+    const cards = document.querySelectorAll<HTMLElement>(".paper-card");
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const role = btn.dataset.filterValue || "All";
+            buttons.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("bg-base-900", isActive);
+                b.classList.toggle("text-base-100", isActive);
+                b.classList.toggle("text-base-900", !isActive);
+            });
+            cards.forEach((card) => {
+                const match = role === "All" || card.dataset.role === role;
+                card.classList.toggle("hidden", !match);
+            });
+        });
+    });
+</script>

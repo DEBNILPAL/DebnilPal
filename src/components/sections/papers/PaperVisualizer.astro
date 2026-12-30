@@ -1,0 +1,226 @@
+---
+import type { PaperStep, PaperFlashcard } from "../../../data/papersData";
+
+interface Props {
+    steps: PaperStep[];
+    flashcards: PaperFlashcard[];
+    visualizerId: string;
+}
+
+const { steps, flashcards, visualizerId } = Astro.props;
+
+function escapeHtml(raw: string): string {
+    return raw
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function formatEquation(raw: string): string {
+    let out = escapeHtml(raw);
+    // Replace sqrt(...) with clean radical symbol
+    out = out.replace(/sqrt\(([^)]+)\)/g, "√($1)");
+    // Superscripts: ^(expr) or ^singleChar
+    out = out.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>");
+    out = out.replace(/\^([A-Za-z0-9+\-]+)/g, "<sup>$1</sup>");
+    // Subscripts: _{expr} or _word/char (excluding snake_case identifiers > 2 chars after _)
+    out = out.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
+    out = out.replace(/([A-Za-zŷΣΩ])_([A-Za-z0-9]{1,2})\b/g, "$1<sub>$2</sub>");
+    return out;
+}
+---
+
+<section
+    class="paper-viz border-3 border-base-900 bg-base-100/85 p-6 md:p-8 flex flex-col gap-8"
+    data-viz-id={visualizerId}
+>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-base-600 pb-4">
+        <div>
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Interactive Concept Visualizer</span>
+            <h2 class="font-grunge text-32 md:text-40 uppercase text-base-900 leading-none mt-1">
+                Step Through The Logic
+            </h2>
+        </div>
+        <div class="flex items-center gap-2">
+            <button
+                type="button"
+                data-viz-prev
+                class="font-mono text-12 uppercase px-3 py-1.5 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors cursor-pointer"
+            >
+                &larr; Prev
+            </button>
+            <button
+                type="button"
+                data-viz-play
+                class="font-mono text-12 uppercase px-3 py-1.5 border border-base-900 bg-base-900 text-base-100 hover:bg-transparent hover:text-base-900 transition-colors cursor-pointer"
+            >
+                &#9654; Auto-Play
+            </button>
+            <button
+                type="button"
+                data-viz-next
+                class="font-mono text-12 uppercase px-3 py-1.5 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors cursor-pointer"
+            >
+                Next &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- Animated Progress Bar -->
+    <div class="w-full h-2 bg-base-300 border border-base-700 overflow-hidden">
+        <div
+            data-viz-progress
+            class="h-full bg-base-900 transition-all duration-500 ease-out"
+            style={`width: ${Math.round(100 / Math.max(steps.length, 1))}%`}
+        ></div>
+    </div>
+
+    <!-- Interactive Pipeline Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {steps.map((step, index) => (
+            <button
+                type="button"
+                data-viz-step={index}
+                class:list={[
+                    "viz-step-card text-left border-2 p-4 flex flex-col gap-2 transition-all duration-300 cursor-pointer",
+                    index === 0
+                        ? "border-base-900 bg-base-900 text-base-100 scale-[1.02]"
+                        : "border-base-600 bg-base-100/70 text-base-900 hover:border-base-900"
+                ]}
+            >
+                <span class="font-mono text-12 uppercase tracking-widest opacity-70">{step.label}</span>
+                <span class="font-grunge text-24 uppercase leading-tight">{step.title}</span>
+            </button>
+        ))}
+    </div>
+
+    <!-- Active Stage Detail Panel -->
+    <div class="border-2 border-base-900 bg-base-200/75 p-6 flex flex-col gap-3 min-h-[140px] justify-center">
+        {steps.map((step, index) => (
+            <div data-viz-panel={index} class:list={["flex flex-col gap-3 transition-opacity duration-300", index === 0 ? "" : "hidden"]}>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-12 uppercase px-2 py-0.5 bg-base-900 text-base-100">
+                        Stage {step.label}
+                    </span>
+                    <h3 class="font-grunge text-32 uppercase text-base-900 leading-none">{step.title}</h3>
+                </div>
+                <p class="font-mono text-16 leading-relaxed text-base-900">{step.detail}</p>
+                {step.formulaOrCode && (
+                    <div
+                        class="math-equation font-mono text-16 md:text-20 bg-base-100 border-2 border-base-900 px-5 py-3 text-base-900 inline-block w-fit tracking-wide leading-relaxed"
+                        set:html={formatEquation(step.formulaOrCode)}
+                    />
+                )}
+            </div>
+        ))}
+    </div>
+
+    <!-- Interactive Recall Cards -->
+    {flashcards.length > 0 && (
+        <div class="flex flex-col gap-4 pt-2 border-t border-base-600">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Quick Recall — Click A Card To Reveal The Answer
+            </span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {flashcards.map((card) => (
+                    <button
+                        type="button"
+                        data-flashcard
+                        class="group text-left border-2 border-base-900 bg-base-100/70 p-5 flex flex-col gap-2 hover:bg-base-200 transition-colors cursor-pointer"
+                    >
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">Question</span>
+                        <span class="font-grunge text-24 uppercase text-base-900 leading-tight">{card.prompt}</span>
+                        <div data-flashcard-answer class="hidden mt-2 pt-2 border-t border-base-600 font-mono text-12 leading-relaxed text-base-900">
+                            {card.answer}
+                        </div>
+                        <span data-flashcard-hint class="font-mono text-[11px] uppercase tracking-widest text-base-600 mt-1">
+                            Click to reveal &darr;
+                        </span>
+                    </button>
+                ))}
+            </div>
+        </div>
+    )}
+</section>
+
+<script>
+    document.querySelectorAll<HTMLElement>(".paper-viz").forEach((root) => {
+        const stepButtons = root.querySelectorAll<HTMLButtonElement>("[data-viz-step]");
+        const panels = root.querySelectorAll<HTMLElement>("[data-viz-panel]");
+        const progress = root.querySelector<HTMLElement>("[data-viz-progress]");
+        const prevBtn = root.querySelector<HTMLButtonElement>("[data-viz-prev]");
+        const nextBtn = root.querySelector<HTMLButtonElement>("[data-viz-next]");
+        const playBtn = root.querySelector<HTMLButtonElement>("[data-viz-play]");
+
+        const total = stepButtons.length;
+        let current = 0;
+        let timer: number | null = null;
+
+        const show = (index: number) => {
+            current = ((index % total) + total) % total;
+            stepButtons.forEach((btn, i) => {
+                const active = i === current;
+                btn.classList.toggle("border-base-900", active);
+                btn.classList.toggle("bg-base-900", active);
+                btn.classList.toggle("text-base-100", active);
+                btn.classList.toggle("scale-[1.02]", active);
+                btn.classList.toggle("border-base-600", !active);
+                btn.classList.toggle("bg-base-100/70", !active);
+                btn.classList.toggle("text-base-900", !active);
+            });
+            panels.forEach((panel, i) => {
+                panel.classList.toggle("hidden", i !== current);
+            });
+            if (progress) {
+                progress.style.width = `${Math.round(((current + 1) / Math.max(total, 1)) * 100)}%`;
+            }
+        };
+
+        const stopAuto = () => {
+            if (timer !== null) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+            if (playBtn) playBtn.innerHTML = "&#9654; Auto-Play";
+        };
+
+        stepButtons.forEach((btn, i) => {
+            btn.addEventListener("click", () => {
+                stopAuto();
+                show(i);
+            });
+        });
+
+        prevBtn?.addEventListener("click", () => {
+            stopAuto();
+            show(current - 1);
+        });
+
+        nextBtn?.addEventListener("click", () => {
+            stopAuto();
+            show(current + 1);
+        });
+
+        playBtn?.addEventListener("click", () => {
+            if (timer !== null) {
+                stopAuto();
+            } else {
+                playBtn.innerHTML = "&#10074;&#10074; Pause";
+                timer = window.setInterval(() => show(current + 1), 2800);
+            }
+        });
+
+        root.querySelectorAll<HTMLButtonElement>("[data-flashcard]").forEach((card) => {
+            card.addEventListener("click", () => {
+                const ans = card.querySelector("[data-flashcard-answer]");
+                const hint = card.querySelector("[data-flashcard-hint]");
+                const isHidden = ans?.classList.contains("hidden");
+                ans?.classList.toggle("hidden", !isHidden);
+                if (hint) {
+                    hint.textContent = isHidden ? "Click to hide ↑" : "Click to reveal ↓";
+                }
+            });
+        });
+    });
+</script>

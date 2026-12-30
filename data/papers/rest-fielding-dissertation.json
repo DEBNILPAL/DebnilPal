@@ -1,0 +1,41 @@
+{
+  "slug": "rest-fielding-dissertation",
+  "title": "Architectural Styles and the Design of Network-based Software Architectures (REST)",
+  "shortTitle": "REST (2000)",
+  "role": "Web Technology",
+  "authors": "Roy Thomas Fielding",
+  "venue": "UC Irvine Doctoral Dissertation",
+  "year": "2000",
+  "doi": "10.5555/932295",
+  "doiUrl": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm",
+  "summary": "Formalized the REST architectural style and its constraints that enabled the World Wide Web and modern APIs to scale globally.",
+  "whyItMatters": "Understanding REST's true constraints—especially statelessness, caching, and uniform interface—turns ad-hoc HTTP endpoints into durable web systems.",
+  "teacherIntro": "Every time your phone loads Instagram, checks weather, or hits an AI API, it talks over HTTP. Why didn't the internet collapse under billions of users? Because Roy Fielding wrote down a clean set of design rules called REST that lets browsers, servers, and CDNs cooperate effortlessly.",
+  "analogy": "Think of ordering food with a complete ticket: every ticket states your table, your dish, and your allergies. Any chef in the kitchen can pick up the ticket and cook it without needing to remember your earlier conversation!",
+  "problemBefore": "Early networked apps invented custom protocols and kept hidden conversation state on specific servers, making scaling, caching, and upgrading clients fragile.",
+  "breakthrough": "REST defined simple constraints—client-server separation, stateless requests, cacheable responses, and a uniform HTTP interface—that let the web grow to planet scale.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Statelessness Is a Superpower",
+      "body": "When every HTTP request carries everything the server needs (like an auth token and parameters), you can put 100 identical servers behind a load balancer and any server can answer any user instantly.",
+      "keyPoint": "Stateless APIs scale horizontally without fragile sticky sessions."
+    }
+  ],
+  "tags": ["Web", "APIs", "HTTP", "Architecture"],
+  "steps": [
+    { "label": "01", "title": "Client-Server Separation", "detail": "Decouples UI concerns from storage/compute so web clients, mobile apps, and backend services evolve independently." },
+    { "label": "02", "title": "Statelessness", "detail": "Every HTTP request carries all context needed to process it; servers hold no hidden session state between calls." },
+    { "label": "03", "title": "Cacheability", "detail": "Responses declare whether browsers or CDNs can cache them, slashing latency and server load." },
+    { "label": "04", "title": "Uniform Interface & Layered System", "detail": "Resources use clean URIs and standard HTTP verbs (GET, POST, PUT, DELETE) through proxies, gateways, and CDNs." }
+  ],
+  "flashcards": [
+    { "prompt": "Why does statelessness help scaling?", "answer": "Any server behind a load balancer can process any request independently." },
+    { "prompt": "What does idempotency mean in HTTP?", "answer": "Repeating GET, PUT, or DELETE leaves the resource in the same state, making retries safe." }
+  ],
+  "visualResources": [
+    { "title": "MDN: An Overview of HTTP", "source": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", "description": "Visual diagrams of HTTP requests, responses, headers, proxies, and caching." }
+  ],
+  "lectures": [
+    { "title": "MIT 6.102 / 6.031: Software Construction", "source": "MIT", "url": "https://ocw.mit.edu/", "description": "Strong MIT foundations on clean API contracts, modularity, and reliable client-server software." }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "robotics-and-embedded",
+  "role": "Robotics & Embedded Engineers",
+  "category": "Hardware & Emerging",
+  "summary": "Go from blinking an LED on Arduino to ESP32 IoT telemetry, real-time firmware, ROS 2 autonomy, and SLAM.",
+  "estimatedDuration": "24–36 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Robotics and embedded engineers write the software and design the electronics that sense the physical world, make fast control decisions, and move motors, drones, and smart devices safely.",
+    "whyItMattersNow": "AI is moving off screens and into physical machines—drones, factory robots, agricultural sensors, wearables, and autonomous vehicles.",
+    "bestFor": "Hands-on makers who love wiring sensors, watching real hardware move, and blending C/C++, physics, and AI.",
+    "coreMindset": "Respect physical reality: sensors are noisy, batteries drain, timing matters, and safety fail-safes always come first.",
+    "prerequisites": [
+      "Basic C/C++ or Python interest",
+      "High-school physics (voltage, current, resistance)"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Master electronics fundamentals and microcontroller basics.",
+      "whyThisMatters": "Before robots navigate rooms, you need to reliably read sensors, drive motors, and debug pins without magic smoke.",
+      "topics": [
+        "Voltage, current, resistance, Ohm's law, breadboards, multimeters",
+        "Arduino C/C++: GPIO, PWM, ADC, interrupts, debounce logic",
+        "Serial protocols: UART, I2C, SPI, and reading sensors (IMU, ultrasonic)",
+        "Motor control basics (servo, DC + H-bridge, stepper)"
+      ],
+      "milestone": "Build an obstacle-avoiding Arduino rover with sensor logging.",
+      "studyTip": "Start testing circuits inside Wokwi simulator first—it saves burnt LEDs and speeds debugging."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Build connected, modular robots using ESP32, KiCad, and ROS 2.",
+      "whyThisMatters": "ROS 2 and ESP32 bridge hobby breadboards into real multi-sensor, networked robotics systems.",
+      "topics": [
+        "ESP32 + PlatformIO + MQTT telemetry dashboards",
+        "PID control loops for speed, angle, or line-following stability",
+        "PCB schematic & layout basics in KiCad",
+        "ROS 2 nodes, topics, services, TF2 transforms, and Gazebo simulation"
+      ],
+      "milestone": "Simulate a differential-drive robot in Gazebo with ROS 2 + PID.",
+      "studyTip": "Plot your sensor values live (Serial Plotter or Foxglove) whenever tuning a PID loop."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Deploy real-time, autonomous edge-AI robotic systems.",
+      "whyThisMatters": "Autonomy combines reliable real-time firmware, probabilistic state estimation, and efficient edge computer vision.",
+      "topics": [
+        "FreeRTOS multitasking, deterministic timing, DMA, and watchdogs",
+        "Sensor fusion (Kalman / Complementary filters), odometry, SLAM",
+        "Nav2 path planning & edge Computer Vision on Raspberry Pi / Jetson",
+        "Power budgets, EMI hygiene, fail-safes, and OTA firmware updates"
+      ],
+      "milestone": "Run autonomous mapping & navigation on a simulated or real robot.",
+      "studyTip": "Always test your emergency stop and watchdog timer before powering strong motors."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "SLAM: Part I (Durrant-Whyte & Bailey, 2006)",
+        "slug": "slam-part-1-robotics"
+      },
+      {
+        "title": "Deep Residual Learning — ResNet (He et al., 2016)",
+        "slug": "resnet-deep-residual-learning"
+      }
+    ],
+    "projects": [
+      "ESP32 Wi-Fi telemetry weather/air-quality node with MQTT dashboard",
+      "Self-balancing two-wheel robot using IMU + PID control",
+      "ROS 2 + LiDAR indoor mapping rover inside Gazebo"
+    ],
+    "companyQuestions": [
+      "Explain I2C vs SPI vs UART and when to pick each.",
+      "How do you tune a PID controller if the robot oscillates?",
+      "What causes loop-closure drift in SLAM, and how do you fix it?"
+    ],
+    "practiceModules": [
+      "Arduino Official Tutorials & Docs",
+      "ROS 2 Jazzy Official Step-by-Step Guides",
+      "Wokwi Online Arduino & ESP32 Simulator"
+    ],
+    "lectures": [
+      {
+        "title": "Stanford CS237A: Principles of Robot Autonomy",
+        "source": "Stanford University",
+        "url": "https://stanfordasl.github.io/cs237a/",
+        "description": "Hands-on Stanford course covering kinematics, control, localization, and SLAM."
+      },
+      {
+        "title": "MIT 6.4210 / Robotic Manipulation",
+        "source": "MIT",
+        "url": "https://manipulation.csail.mit.edu/",
+        "description": "Interactive MIT textbook & lectures with rich physics visualizations."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Wokwi Arduino & ESP32 Simulator",
+        "source": "Wokwi",
+        "url": "https://wokwi.com/",
+        "description": "Simulate real Arduino, ESP32, sensors, and circuits right in your browser."
+      }
+    ],
+    "books": [
+      {
+        "title": "Exploring Arduino",
+        "author": "Jeremy Blum",
+        "whyRead": "Friendly hands-on starting point covering circuits, sensors, motors, SPI/I2C, and wireless nodes.",
+        "officialUrl": "https://www.exploringarduino.com/",
+        "amazonUrl": "https://www.amazon.in/s?k=Exploring%20Arduino%20Jeremy%20Blum",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Exploring%20Arduino%20Jeremy%20Blum"
+      },
+      {
+        "title": "Probabilistic Robotics",
+        "author": "Sebastian Thrun, Wolfram Burgard & Dieter Fox",
+        "whyRead": "The classic graduate reference on Kalman filters, particle filters, localization, and SLAM.",
+        "officialUrl": "https://mitpress.mit.edu/9780262201629/probabilistic-robotics/",
+        "amazonUrl": "https://www.amazon.in/s?k=Probabilistic%20Robotics%20Sebastian%20Thrun",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Probabilistic%20Robotics%20Sebastian%20Thrun"
+      },
+      {
+        "title": "Robotic Manipulation (Free Online Textbook)",
+        "author": "Russ Tedrake (MIT)",
+        "whyRead": "Free MIT interactive textbook with rich physics intuition and Python/Drake examples.",
+        "pdfUrl": "https://manipulation.csail.mit.edu/",
+        "officialUrl": "https://manipulation.csail.mit.edu/"
+      }
+    ]
+  }
+}

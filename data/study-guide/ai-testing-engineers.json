@@ -1,0 +1,118 @@
+{
+  "slug": "ai-testing-engineers",
+  "role": "AI Testing Engineers",
+  "category": "AI & Data",
+  "summary": "Verify both deterministic software and probabilistic AI systems using eval harnesses, red-teaming, and regression gates.",
+  "estimatedDuration": "16–22 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "AI testing and evaluation engineers build automated benchmarks, golden datasets, LLM-as-a-Judge harnesses, and adversarial red-team suites to make sure AI products are trustworthy before launch.",
+    "whyItMattersNow": "AI models don't crash loudly with stack traces—they fail silently with confident wrong answers. Teams desperately need rigorous testers who can catch those failures early.",
+    "bestFor": "Sharp, skeptical thinkers who love breaking systems, spotting subtle edge cases, and building quality safety nets.",
+    "coreMindset": "Never ask 'Does it look good on 3 prompts?' Ask 'What breaks across 300 realistic, messy, adversarial prompts?'",
+    "prerequisites": [
+      "Basic Python or JavaScript",
+      "Comfort reading API responses and JSON"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Build rock-solid software testing instincts first.",
+      "whyThisMatters": "Before testing probabilistic AI, you must know how to reliably test regular APIs, UIs, and edge cases.",
+      "topics": [
+        "Test pyramid: unit, integration, contract, and E2E testing",
+        "Pytest fixtures, mocking, edge-case design, and assertions",
+        "Browser automation basics with Playwright",
+        "Bug reporting, reproduction steps, and severity triage"
+      ],
+      "milestone": "Write a reliable automated Pytest + Playwright suite for a web API.",
+      "studyTip": "Write every bug report so a teammate can reproduce it in under 60 seconds."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Test non-deterministic LLM, RAG, and ML outputs systematically.",
+      "whyThisMatters": "One prompt tweak can fix 2 cases and quietly break 10 others—automated evals catch regressions before users do.",
+      "topics": [
+        "Building golden datasets and rubric-based grading",
+        "RAG evaluation: context recall, faithfulness, answer relevance",
+        "LLM-as-a-Judge patterns, Promptfoo, and Ragas",
+        "ML slice testing, robustness, and regression tracking"
+      ],
+      "milestone": "Create an automated CI eval suite that scores every prompt/model change.",
+      "studyTip": "Separate retrieval failures ('didn't find the doc') from generation failures ('found it but hallucinated')."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Red-team AI safety, security, and production reliability.",
+      "whyThisMatters": "High-stakes AI apps must withstand prompt injections, data leaks, bias, and unexpected user behavior.",
+      "topics": [
+        "Prompt injection, jailbreaks, data exfiltration, and tool misuse testing",
+        "Bias, fairness, toxicity, and domain-specific compliance auditing",
+        "Adversarial input fuzzing, latency/load testing, chaos checks",
+        "Continuous online monitoring with human-in-the-loop calibration"
+      ],
+      "milestone": "Deliver a full AI red-team report with automated regression guards.",
+      "studyTip": "Regularly audit your automated LLM judge against real human labels to catch judge drift."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Judging LLM-as-a-Judge (Zheng et al., 2023)",
+        "slug": "llm-as-a-judge-mt-bench"
+      },
+      {
+        "title": "Hidden Technical Debt in ML Systems (2015)",
+        "slug": "hidden-technical-debt-ml-systems"
+      }
+    ],
+    "projects": [
+      "Automated RAG evaluation harness running on GitHub Actions",
+      "OWASP LLM Top 10 prompt-injection red-team test suite",
+      "Bias & calibration auditor comparing two open-weights models"
+    ],
+    "companyQuestions": [
+      "How do you write a failing test for a model whose output varies each run?",
+      "How do you catch position and verbosity bias in LLM judges?",
+      "Design a release gate before shipping a new system prompt to production."
+    ],
+    "practiceModules": [
+      "Promptfoo Tutorials & Red-Team Labs",
+      "Playwright Official Testing Academy",
+      "OWASP Top 10 for LLM Applications Checklist"
+    ],
+    "lectures": [
+      {
+        "title": "Stanford CS324: Evaluation & Safety",
+        "source": "Stanford University",
+        "url": "https://stanford-cs324.github.io/winter2022/",
+        "description": "Foundational lectures on benchmarking, harms, bias, and responsible LLM evaluation."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Promptfoo Visual Matrix Evals",
+        "source": "Promptfoo",
+        "url": "https://www.promptfoo.dev/docs/intro/",
+        "description": "Side-by-side pass/fail visual evaluation matrices across prompts and models."
+      }
+    ],
+    "books": [
+      {
+        "title": "Foundations of Software Testing",
+        "author": "Rex Black, Erik van Veenendaal & Dorothy Graham",
+        "whyRead": "Solid testing fundamentals, boundary analysis, test design, and defect reporting before AI evals.",
+        "amazonUrl": "https://www.amazon.in/s?k=Foundations%20of%20Software%20Testing%20ISTQB",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Foundations%20of%20Software%20Testing%20ISTQB"
+      },
+      {
+        "title": "AI Engineering (Evaluation & Safety Chapters)",
+        "author": "Chip Huyen",
+        "whyRead": "Clear modern playbook for golden datasets, LLM-as-a-Judge, RAG metrics, and regression gates.",
+        "officialUrl": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+        "amazonUrl": "https://www.amazon.in/s?k=AI%20Engineering%20Chip%20Huyen",
+        "flipkartUrl": "https://www.flipkart.com/search?q=AI%20Engineering%20Chip%20Huyen"
+      }
+    ]
+  }
+}

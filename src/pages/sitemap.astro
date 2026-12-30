@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+import { citedPapers } from "../data/papersData";
+import { studyTracks } from "../data/studyGuideData";
+
+const [works, articles, concepts, comparisons] = await Promise.all([
+    getCollection("works", ({ data }) => !data.isDraft),
+    getCollection("articles", ({ data }) => !data.isDraft),
+    getCollection("concepts", ({ data }) => !data.isDraft),
+    getCollection("comparisons", ({ data }) => !data.isDraft)
+]);
+
+const sections = [
+    {
+        title: "Core Pages",
+        links: [
+            { label: "Home", href: "/" },
+            { label: "Works", href: "/works" },
+            { label: "Study Guide", href: "/study-guide" },
+            { label: "Papers", href: "/papers" },
+            { label: "Concepts", href: "/concepts" },
+            { label: "Comparisons", href: "/comparisons" },
+            { label: "Articles", href: "/articles" },
+            { label: "Talks & Speaking", href: "/talks" },
+            { label: "My YouTube Channel", href: "/youtube" },
+            { label: "Uses & Tools", href: "/uses" },
+            { label: "Bookmarks", href: "/bookmarks" },
+            { label: "About", href: "/about" },
+            { label: "Contact", href: "/contact" },
+            { label: "Privacy Policy", href: "/privacy" }
+        ]
+    },
+    {
+        title: `Study Guides (${studyTracks.length})`,
+        links: studyTracks.map((t) => ({ label: t.role, href: `/study-guide/${t.slug}` }))
+    },
+    {
+        title: `Cited Papers (${citedPapers.length})`,
+        links: citedPapers.map((p) => ({ label: `${p.shortTitle} — ${p.title}`, href: `/papers/${p.slug}` }))
+    },
+    {
+        title: `Concepts (${concepts.length})`,
+        links: concepts.map((c) => ({ label: c.data.title, href: `/concepts/${c.data.slug}` }))
+    },
+    {
+        title: `Comparisons (${comparisons.length})`,
+        links: comparisons.map((c) => ({ label: c.data.title, href: `/comparisons/${c.data.slug}` }))
+    },
+    {
+        title: `Works & Projects (${works.length})`,
+        links: works.map((w) => ({ label: w.data.title, href: `/works/${w.data.slug}` }))
+    },
+    ...(articles.length > 0
+        ? [
+              {
+                  title: `Articles (${articles.length})`,
+                  links: articles.map((a) => ({ label: a.data.title, href: `/articles/${a.data.slug}` }))
+              }
+          ]
+        : [])
+];
+---
+
+<Layout
+    title="Sitemap"
+    description="Complete directory of all pages, study guides, cited research papers, concepts, comparisons, and projects on Debnil Pal's portfolio."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Site Directory</span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Sitemap</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                Every page, roadmap, cited paper, concept, comparison, and project organized in one place. Search engines can also read <a href="/sitemap-index.xml" class="underline underline-offset-4 text-base-900 hover:text-base-700">sitemap-index.xml</a>.
+            </Text>
+        </div>
+
+        <div class="flex flex-col gap-8">
+            {sections.map((section) => (
+                <section class="flex flex-col gap-3">
+                    <div class="border-3 border-base-900 bg-base-100/80 p-6 md:p-8 flex flex-col gap-5">
+                        <Heading tagName="h2" tagSize="h4" class="border-b border-base-600 pb-3">{section.title}</Heading>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-12 md:text-16">
+                            {section.links.map((link) => (
+                                <li>
+                                    <a
+                                        href={link.href}
+                                        class="block border border-base-700 bg-base-100/60 text-base-900 px-3 py-2 hover:bg-base-900 hover:text-base-100 transition-colors"
+                                    >
+                                        {link.label} &rarr;
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <ContainerBottom />
+                </section>
+            ))}
+        </div>
+    </Container>
+</Layout>

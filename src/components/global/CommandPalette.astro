@@ -1,0 +1,265 @@
+---
+import { getCollection } from "astro:content";
+import { talks, usesCategories, bookmarks } from "../../data/siteData";
+import { citedPapers } from "../../data/papersData";
+import { studyTracks } from "../../data/studyGuideData";
+
+const works = await getCollection("works", ({ data }) => !data.isDraft);
+const articles = await getCollection("articles", ({ data }) => !data.isDraft);
+const concepts = await getCollection("concepts", ({ data }) => !data.isDraft);
+const papers = await getCollection("papers", ({ data }) => !data.isDraft);
+const comparisons = await getCollection("comparisons", ({ data }) => !data.isDraft);
+
+interface SearchItem {
+    title: string;
+    subtitle: string;
+    type: string;
+    href: string;
+}
+
+const searchItems: SearchItem[] = [
+    { title: "Home", subtitle: "Portfolio landing & explore hub", type: "Page", href: "/" },
+    { title: "Works", subtitle: "AI/ML, Deep Learning, Cybersecurity & Web projects", type: "Page", href: "/works" },
+    { title: "Study Guide", subtitle: "Basic → Intermediate → Advanced → Booster roadmaps", type: "Page", href: "/study-guide" },
+    { title: "Articles", subtitle: "Long-form technical write-ups & deep dives", type: "Page", href: "/articles" },
+    { title: "Concepts", subtitle: "Concise topic-grouped explainers", type: "Page", href: "/concepts" },
+    { title: "Papers", subtitle: "Research paper reviews & summaries", type: "Page", href: "/papers" },
+    { title: "Comparisons", subtitle: "Side-by-side technical trade-off breakdowns", type: "Page", href: "/comparisons" },
+    { title: "Talks & Speaking", subtitle: "Conferences, workshops & guest lectures", type: "Page", href: "/talks" },
+    { title: "My YouTube Channel", subtitle: "Upcoming lectures, notes & course PDFs", type: "Page", href: "/youtube" },
+    { title: "Uses / Tools", subtitle: "Hardware, dev environment & ML/Security stack", type: "Page", href: "/uses" },
+    { title: "Bookmarks", subtitle: "Curated reading list, books & resources", type: "Page", href: "/bookmarks" },
+    { title: "About", subtitle: "Experience, education & story", type: "Page", href: "/about" },
+    { title: "Contact", subtitle: "Get in touch for collaborations & research", type: "Page", href: "/contact" },
+    { title: "Sitemap", subtitle: "Complete directory of all pages & content", type: "Page", href: "/sitemap" },
+    { title: "Privacy Policy", subtitle: "No tracking, no ads, local-only bookmarks", type: "Page", href: "/privacy" },
+
+    ...works.map((w) => ({
+        title: w.data.title,
+        subtitle: `${w.data.category} — ${w.data.description}`,
+        type: "Work",
+        href: `/works/${w.data.slug}`
+    })),
+    ...articles.map((a) => ({
+        title: a.data.title,
+        subtitle: `${a.data.category} — ${a.data.description}`,
+        type: "Article",
+        href: `/articles/${a.data.slug}`
+    })),
+    ...concepts.map((c) => ({
+        title: c.data.title,
+        subtitle: `${c.data.topic} — ${c.data.summary}`,
+        type: "Concept",
+        href: `/concepts/${c.data.slug}`
+    })),
+    ...studyTracks.map((t) => ({
+        title: `${t.role} Roadmap`,
+        subtitle: `${t.category} — Basic, Intermediate, Advanced, Booster`,
+        type: "Study Guide",
+        href: `/study-guide/${t.slug}`
+    })),
+    ...citedPapers.map((p) => ({
+        title: p.title,
+        subtitle: `${p.role} (${p.year}) — ${p.authors}`,
+        type: "Paper",
+        href: `/papers/${p.slug}`
+    })),
+    ...papers.map((p) => ({
+        title: p.data.title,
+        subtitle: `${p.data.venue || p.data.year} — ${p.data.summary}`,
+        type: "Paper",
+        href: `/papers/${p.data.slug}`
+    })),
+    ...comparisons.map((c) => ({
+        title: c.data.title,
+        subtitle: `${c.data.topic} — ${c.data.summary}`,
+        type: "Comparison",
+        href: `/comparisons/${c.data.slug}`
+    })),
+    ...talks.map((t) => ({
+        title: t.title,
+        subtitle: `${t.event} (${t.date})`,
+        type: "Talk",
+        href: "/talks"
+    })),
+    ...usesCategories.flatMap((cat) =>
+        cat.items.map((item) => ({
+            title: item.name,
+            subtitle: `${cat.category} — ${item.description}`,
+            type: "Uses",
+            href: "/uses"
+        }))
+    ),
+    ...bookmarks.map((b) => ({
+        title: b.title,
+        subtitle: `${b.category} — ${b.note}`,
+        type: "Bookmark",
+        href: b.url
+    }))
+];
+---
+
+<div
+    id="cmd-palette-backdrop"
+    class="hidden fixed inset-0 z-[100] bg-base-100/85 backdrop-blur-xs flex items-start justify-center pt-[12vh] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Global Search"
+>
+    <div class="w-full max-w-2xl border-3 border-base-900 bg-base-100 text-base-900 shadow-2xl flex flex-col max-h-[75vh]">
+        <div class="flex items-center gap-3 border-b-2 border-base-900 px-4 py-3">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700 shrink-0">&gt;_</span>
+            <input
+                id="cmd-palette-input"
+                type="text"
+                placeholder="Search pages, works, articles, concepts, papers, tools..."
+                autocomplete="off"
+                class="w-full bg-transparent font-mono text-16 text-base-900 placeholder:text-base-600 focus:outline-none"
+            />
+            <button
+                type="button"
+                id="cmd-palette-close"
+                class="font-mono text-12 uppercase px-2 py-1 border border-base-700 text-base-700 hover:bg-base-900 hover:text-base-100 cursor-pointer shrink-0"
+            >
+                ESC
+            </button>
+        </div>
+
+        <ul id="cmd-palette-results" class="overflow-y-auto divide-y divide-base-300 flex-1"></ul>
+
+        <div class="border-t-2 border-base-900 px-4 py-2 flex items-center justify-between font-mono text-12 text-base-700">
+            <span>↑↓ Navigate &bull; Enter Open</span>
+            <span>Ctrl+K / ⌘K</span>
+        </div>
+    </div>
+</div>
+
+<script define:vars={{ searchItems }}>
+    const backdrop = document.getElementById("cmd-palette-backdrop");
+    const input = document.getElementById("cmd-palette-input");
+    const results = document.getElementById("cmd-palette-results");
+    const closeBtn = document.getElementById("cmd-palette-close");
+
+    let filtered = searchItems.slice();
+    let activeIndex = 0;
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+        if (!results) return;
+        if (filtered.length === 0) {
+            results.innerHTML = `<li class="p-6 text-center font-mono text-12 text-base-700 uppercase">No matching results found.</li>`;
+            return;
+        }
+        results.innerHTML = filtered
+            .slice(0, 20)
+            .map((item, idx) => {
+                const isExternal = item.href.startsWith("http");
+                const activeClass = idx === activeIndex ? "bg-base-900 text-base-100" : "hover:bg-base-200 text-base-900";
+                const subClass = idx === activeIndex ? "text-base-300" : "text-base-700";
+                const badgeClass = idx === activeIndex ? "border-base-100 text-base-100" : "border-base-600 text-base-700";
+                return `
+                    <li>
+                        <a
+                            href="${escapeHtml(item.href)}"
+                            ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                            data-cmd-index="${idx}"
+                            class="flex items-center justify-between gap-4 px-4 py-3 transition-colors ${activeClass}"
+                        >
+                            <div class="min-w-0">
+                                <div class="font-grunge text-24 uppercase leading-tight truncate">${escapeHtml(item.title)}</div>
+                                <div class="font-mono text-12 truncate ${subClass}">${escapeHtml(item.subtitle)}</div>
+                            </div>
+                            <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border shrink-0 ${badgeClass}">${escapeHtml(item.type)}</span>
+                        </a>
+                    </li>
+                `;
+            })
+            .join("");
+    }
+
+    function filterItems(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+            filtered = searchItems.slice();
+        } else {
+            filtered = searchItems.filter(
+                (item) =>
+                    item.title.toLowerCase().includes(q) ||
+                    item.subtitle.toLowerCase().includes(q) ||
+                    item.type.toLowerCase().includes(q)
+            );
+        }
+        activeIndex = 0;
+        render();
+    }
+
+    function openPalette() {
+        if (!backdrop || !input) return;
+        backdrop.classList.remove("hidden");
+        input.value = "";
+        filterItems("");
+        setTimeout(() => input.focus(), 10);
+    }
+
+    function closePalette() {
+        backdrop?.classList.add("hidden");
+    }
+
+    window.addEventListener("open-search", openPalette);
+
+    document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (backdrop?.classList.contains("hidden")) {
+                openPalette();
+            } else {
+                closePalette();
+            }
+            return;
+        }
+        if (backdrop?.classList.contains("hidden")) return;
+
+        if (e.key === "Escape") {
+            e.preventDefault();
+            closePalette();
+        } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const max = Math.min(filtered.length, 20);
+            if (max > 0) {
+                activeIndex = (activeIndex + 1) % max;
+                render();
+            }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const max = Math.min(filtered.length, 20);
+            if (max > 0) {
+                activeIndex = (activeIndex - 1 + max) % max;
+                render();
+            }
+        } else if (e.key === "Enter") {
+            const target = filtered[activeIndex];
+            if (target) {
+                e.preventDefault();
+                if (target.href.startsWith("http")) {
+                    window.open(target.href, "_blank", "noopener,noreferrer");
+                } else {
+                    window.location.href = target.href;
+                }
+                closePalette();
+            }
+        }
+    });
+
+    input?.addEventListener("input", () => filterItems(input.value));
+    closeBtn?.addEventListener("click", closePalette);
+    backdrop?.addEventListener("click", (e) => {
+        if (e.target === backdrop) closePalette();
+    });
+</script>

@@ -1,0 +1,41 @@
+{
+  "slug": "tidy-data-hadley-wickham",
+  "title": "Tidy Data",
+  "shortTitle": "Tidy Data (2014)",
+  "role": "Data Analysts",
+  "authors": "Hadley Wickham",
+  "venue": "Journal of Statistical Software",
+  "year": "2014",
+  "doi": "10.18637/jss.v059.i10",
+  "doiUrl": "https://doi.org/10.18637/jss.v059.i10",
+  "summary": "Defines a standardized, relational data layout where every variable is a column, every observation is a row, and every type of observational unit is a table.",
+  "whyItMatters": "Saves huge amounts of data-cleaning time and lets visualization, SQL, Pandas, and modeling tools compose effortlessly.",
+  "teacherIntro": "You've probably heard that data analysts spend 80% of their time cleaning messy spreadsheets. Why? Because messy tables come in a hundred weird shapes, while clean tables all share one simple structure. This paper names that structure 'Tidy Data'—and once you see it, you can't unsee it.",
+  "analogy": "Think of a neat kitchen spice rack where every jar holds one spice (column) and every recipe card sits on one line (row). You can cook ten times faster when you don't have to hunt through random unlabeled boxes.",
+  "problemBefore": "People often design spreadsheets to look pretty for human eyes (like putting years across column headers), which breaks automated charts, SQL queries, and machine learning pipelines.",
+  "breakthrough": "By enforcing three simple rules, every data tool—Pandas, SQL, Power BI, ggplot, Polars—plugs straight into your dataset without endless custom reshaping.",
+  "deepDiveSections": [
+    {
+      "heading": "The Three Golden Rules",
+      "body": "1) Every variable gets its own column (e.g., `date`, `city`, `sales`). 2) Every observation gets its own row. 3) Every distinct type of entity gets its own table (keep customer info separate from individual orders).",
+      "keyPoint": "Pretty-to-read reports are for the end of analysis; tidy tables are for doing the analysis."
+    }
+  ],
+  "tags": ["Data Analytics", "Data Cleaning", "SQL", "Pandas"],
+  "steps": [
+    { "label": "01", "title": "Spot Messy Patterns", "detail": "Common messy datasets hide values in column headers, store multiple variables in one column, or mix different entity types in one table." },
+    { "label": "02", "title": "One Variable = One Column", "detail": "Melt/unpivot wide header values (like years or categories) into explicit categorical columns." },
+    { "label": "03", "title": "One Observation = One Row", "detail": "Ensure each row represents a single measurable record so grouping, filtering, and joins remain predictable." },
+    { "label": "04", "title": "One Unit Type = One Table", "detail": "Normalize repeated entity attributes into separate tables connected by clean keys—mirroring Codd's relational principles." }
+  ],
+  "flashcards": [
+    { "prompt": "What are the 3 rules of tidy data?", "answer": "1) Each variable is a column. 2) Each observation is a row. 3) Each type of observational unit is a table." },
+    { "prompt": "Why does 'wide' report format slow coding down?", "answer": "Values stuck inside column headers can't easily be grouped, filtered, or charted dynamically." }
+  ],
+  "visualResources": [
+    { "title": "Tidy Data Illustrated Guide", "source": "Openscapes / Allison Horst", "url": "https://openscapes.org/blog/2020-10-12-tidy-data/", "description": "Charming, memorable cartoon illustrations explaining all three tidy data rules." }
+  ],
+  "lectures": [
+    { "title": "MIT Missing Semester: Data Wrangling", "source": "MIT", "url": "https://missing.csail.mit.edu/2020/data-wrangling/", "description": "Practical MIT workshop on cleaning, transforming, and shaping real-world datasets." }
+  ]
+}

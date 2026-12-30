@@ -1,0 +1,132 @@
+{
+  "slug": "software-developers",
+  "role": "Software Developers",
+  "category": "Core Engineering",
+  "summary": "Master problem solving, data structures, clean architecture, testing, and distributed systems design.",
+  "estimatedDuration": "24–32 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Software developers turn real-world requirements into reliable, maintainable, well-tested applications and backend services.",
+    "whyItMattersNow": "Strong fundamentals in DSA, debugging, architecture, and systems outlast every hype cycle and make you effective in any tech stack.",
+    "bestFor": "Problem solvers who enjoy building clean logic, debugging tricky bugs, and designing systems that stay simple as they grow.",
+    "coreMindset": "Make it work, make it right, make it fast—and write code the next teammate can understand in 5 minutes.",
+    "prerequisites": [
+      "Basic high-school math & logic",
+      "Willingness to practice consistently (1–2 hrs/day)"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Write clean, working code and think algorithmically.",
+      "whyThisMatters": "Fluency in one language + core data structures unlocks interviews, open source, and every CS course.",
+      "topics": [
+        "One strong language deeply (Python, Java, C++, or Go)",
+        "Git workflows, debugging, CLI tools, and unit testing basics",
+        "Core Data Structures: arrays, hash maps, stacks, queues, linked lists",
+        "Time/space complexity (Big-O) and recursion"
+      ],
+      "milestone": "Solve 100 foundational DSA problems and build 2 CLI tools.",
+      "studyTip": "Explain your solution out loud before typing code—if you can't explain it simply, you don't know it yet."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Design maintainable services and collaborate like a pro.",
+      "whyThisMatters": "Production engineering is mostly about structuring code, handling errors, testing, and reading other people's code.",
+      "topics": [
+        "Trees, graphs, heaps, dynamic programming, greedy patterns",
+        "OOP, SOLID principles, design patterns, and clean code refactoring",
+        "SQL databases, API design, error handling, and logging",
+        "Docker basics, automated tests, and CI pipelines"
+      ],
+      "milestone": "Build a tested, containerized REST backend with PostgreSQL.",
+      "studyTip": "Read well-written open-source repositories—you learn 3x faster by studying real engineering code."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Architect reliable, high-throughput distributed systems.",
+      "whyThisMatters": "Senior engineers reason about failures, bottlenecks, concurrency, and trade-offs across multiple machines.",
+      "topics": [
+        "Concurrency, multithreading, locks, and async event loops",
+        "System Design: load balancers, sharding, replication, queues",
+        "Caching strategies (Redis), idempotency, retries, circuit breakers",
+        "Observability: metrics, structured logs, distributed tracing"
+      ],
+      "milestone": "Design & benchmark a rate-limited, fault-tolerant job queue service.",
+      "studyTip": "Every time you study a design, ask: 'What breaks if this server crashes right now?'"
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "MapReduce: Large Cluster Data Processing (2004)",
+        "slug": "mapreduce-large-clusters"
+      },
+      {
+        "title": "A Relational Model of Data (Codd, 1970)",
+        "slug": "relational-model-codd"
+      }
+    ],
+    "projects": [
+      "Mini key-value storage engine with write-ahead log (WAL)",
+      "Distributed task scheduler with retries and dead-letter queue",
+      "High-concurrency HTTP reverse proxy with rate limiting"
+    ],
+    "companyQuestions": [
+      "Design a URL shortener or Twitter feed handling 10M DAU.",
+      "How do you prevent race conditions in distributed workers?",
+      "Explain CAP theorem with real database trade-offs."
+    ],
+    "practiceModules": [
+      "NeetCode 150 / Blind 75 DSA Track",
+      "Exercism Language Mastery Tracks",
+      "System Design Primer Case Studies"
+    ],
+    "lectures": [
+      {
+        "title": "MIT 6.5840 (6.824): Distributed Systems",
+        "source": "MIT",
+        "url": "https://pdos.csail.mit.edu/6.824/",
+        "description": "World-famous lecture series covering MapReduce, Raft, replication, and fault tolerance."
+      },
+      {
+        "title": "MIT 6.006: Introduction to Algorithms",
+        "source": "MIT",
+        "url": "https://ocw.mit.edu/",
+        "description": "Crystal-clear algorithm design and complexity analysis lectures."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "VisuAlgo (Algorithm Animations)",
+        "source": "National University of Singapore",
+        "url": "https://visualgo.net/en",
+        "description": "Interactive step-by-step animations for sorting, trees, graphs, and dynamic programming."
+      }
+    ],
+    "books": [
+      {
+        "title": "Designing Data-Intensive Applications",
+        "author": "Martin Kleppmann",
+        "whyRead": "The single best book on distributed systems, replication, sharding, consistency, and reliability.",
+        "officialUrl": "https://dataintensive.net/",
+        "amazonUrl": "https://www.amazon.in/s?k=Designing%20Data%20Intensive%20Applications%20Martin%20Kleppmann",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Designing%20Data%20Intensive%20Applications%20Martin%20Kleppmann"
+      },
+      {
+        "title": "Introduction to Algorithms (CLRS)",
+        "author": "Cormen, Leiserson, Rivest & Stein",
+        "whyRead": "The classic reference for algorithms, complexity proofs, graphs, and dynamic programming.",
+        "officialUrl": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        "amazonUrl": "https://www.amazon.in/s?k=Introduction%20to%20Algorithms%20CLRS",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Introduction%20to%20Algorithms%20CLRS"
+      },
+      {
+        "title": "Clean Code",
+        "author": "Robert C. Martin",
+        "whyRead": "Practical habits for naming, refactoring, small functions, and readable software craftsmanship.",
+        "amazonUrl": "https://www.amazon.in/s?k=Clean%20Code%20Robert%20C%20Martin",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Clean%20Code%20Robert%20C%20Martin"
+      }
+    ]
+  }
+}

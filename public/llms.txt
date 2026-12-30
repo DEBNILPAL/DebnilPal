@@ -1,0 +1,58 @@
+# Debnil Pal — AI/ML, Deep Learning, Cybersecurity & Robotics Portfolio
+
+> Personal portfolio, engineering knowledge hub, and open learning library of Debnil Pal — Computer Science & Engineering student at Heritage Institute of Technology, Kolkata (HITK) and Membership Head at ACM HITK Student Chapter.
+
+## Official Profiles
+- GitHub: https://github.com/DEBNILPAL
+- LinkedIn: https://www.linkedin.com/in/debnil-pal-960502285
+- X (Twitter): https://x.com/Debnil_Pal
+- ORCID: https://orcid.org/0009-0006-1688-122X
+- Email: debnil.pal.04@gmail.com
+
+## Core Sections
+- `/` — Home (intro, Explore Hub, selected works, FAQ)
+- `/works` — Projects across AI/ML, Deep Learning, Computer Vision, FinTech, Data Analytics, and Web
+- `/study-guide` — 11 foundation-first engineering roadmaps (Basic → Intermediate → Advanced → Booster)
+- `/papers` — 18 landmark & recent research papers (1970–2025) with official DOIs, easy teacher-style explanations, interactive visualizers, and Stanford/MIT lecture citations
+- `/concepts` — Concise, easy-English technical explainers (FlashAttention, Embeddings, Quantization, PID Control, Zero Trust, ACID/MVCC)
+- `/comparisons` — Side-by-side technical trade-off matrices (RAG vs Fine-Tuning, SQL vs NoSQL vs Vector, I2C vs SPI vs UART, SSR vs SSG vs CSR, PyTorch vs ONNX vs TensorRT)
+- `/talks` — 18 curated talks, Stanford/MIT/Harvard courses, YouTube deep dives, and tech podcasts organized by topic
+- `/uses` — Workstation hardware, Robotics/Arduino/ESP32/ROS 2 stack, ML/AI, Cybersecurity, Web, Databases, Testing tools with official documentation links
+- `/youtube` — Upcoming lectures, notes, and course PDFs
+- `/about` — Background, leadership, experience, education, and verified certifications
+- `/bookmarks` — Privacy-first local-only saved reading list
+- `/sitemap` — Complete human-readable site directory
+- `/privacy` — Privacy policy and security posture
+
+## Study Guide Tracks (`/study-guide/<slug>`)
+- Web Technology (`/study-guide/web-technology`)
+- Software Developers (`/study-guide/software-developers`)
+- AI Engineers (`/study-guide/ai-engineers`)
+- ML Engineers (`/study-guide/ml-engineers`)
+- Data Scientists (`/study-guide/data-scientists`)
+- Data Analysts (`/study-guide/data-analysts`)
+- Forward Deployed Engineers (`/study-guide/forward-deployed-engineers`)
+- AI Testing Engineers (`/study-guide/ai-testing-engineers`)
+- Cybersecurity Engineers (`/study-guide/cybersecurity-engineers`)
+- Database Engineers (`/study-guide/database-engineers`)
+- Robotics & Embedded Engineers (`/study-guide/robotics-and-embedded`)
+
+## Featured Cited Papers (`/papers/<slug>`)
+- DeepSeek-R1 (2025) — `/papers/deepseek-r1-reasoning-2025`
+- GraphRAG (2024) — `/papers/graphrag-local-to-global-2024`
+- Direct Preference Optimization / DPO (2023) — `/papers/direct-preference-optimization`
+- Judging LLM-as-a-Judge (2023) — `/papers/llm-as-a-judge-mt-bench`
+- FlashAttention (2022) — `/papers/flash-attention-dao-2022`
+- Chain-of-Thought Prompting (2022) — `/papers/chain-of-thought-prompting`
+- LoRA (2021) — `/papers/lora-low-rank-adaptation`
+- Retrieval-Augmented Generation / RAG (2020) — `/papers/rag-knowledge-intensive-nlp`
+- Zero Trust Architecture / NIST SP 800-207 (2020) — `/papers/zero-trust-architecture-nist`
+- Attention Is All You Need (2017) — `/papers/attention-is-all-you-need`
+- XGBoost (2016) — `/papers/xgboost-scalable-tree-boosting`
+- ResNet (2016) — `/papers/resnet-deep-residual-learning`
+- Hidden Technical Debt in ML Systems (2015) — `/papers/hidden-technical-debt-ml-systems`
+- Tidy Data (2014) — `/papers/tidy-data-hadley-wickham`
+- SLAM Part I (2006) — `/papers/slam-part-1-robotics`
+- MapReduce (2004) — `/papers/mapreduce-large-clusters`
+- REST Dissertation (2000) — `/papers/rest-fielding-dissertation`
+- Relational Model / Codd (1970) — `/papers/relational-model-codd`

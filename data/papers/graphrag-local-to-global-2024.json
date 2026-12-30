@@ -1,0 +1,41 @@
+{
+  "slug": "graphrag-local-to-global-2024",
+  "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+  "shortTitle": "GraphRAG (2024)",
+  "role": "AI Engineers",
+  "authors": "Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, Jonathan Larson",
+  "venue": "Microsoft Research / arXiv 2024",
+  "year": "2024",
+  "doi": "10.48550/arXiv.2404.16130",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2404.16130",
+  "summary": "Builds a knowledge graph and community summaries over private documents so LLMs can answer broad, big-picture questions that plain chunk retrieval misses.",
+  "whyItMatters": "Solves one of classic RAG's biggest blind spots: connecting dots across hundreds of documents for global synthesis questions.",
+  "teacherIntro": "Normal RAG is great at sharp lookup questions like 'What is John's phone number?' But ask it 'What are the 3 biggest themes across all 500 emails this year?' and normal RAG fails! Why? Because grabbing 5 tiny paragraphs can't see the whole story. GraphRAG builds a map of how everything connects first.",
+  "analogy": "Imagine finding themes in a huge library. Normal RAG grabs 4 random torn pages. GraphRAG draws a mind-map of people, projects, and topics, groups related clusters into short chapter summaries, and reads those summaries to answer big questions.",
+  "problemBefore": "Top-K vector retrieval only finds chunks that look similar to the question words. It struggles with multi-hop reasoning and corpus-wide summary questions.",
+  "breakthrough": "GraphRAG extracts entities and relationships into a knowledge graph, clusters related nodes into hierarchical communities (Leiden), and pre-generates summaries for each cluster.",
+  "deepDiveSections": [
+    {
+      "heading": "Local vs Global Search",
+      "body": "Use plain RAG for exact, narrow facts. Use GraphRAG when answers require connecting multiple entities or summarizing themes across an entire collection of documents.",
+      "keyPoint": "Match your retrieval architecture to the shape of the user's question."
+    }
+  ],
+  "tags": ["AI", "RAG", "Knowledge Graph", "2024"],
+  "steps": [
+    { "label": "01", "title": "Extract Entities & Edges", "detail": "An LLM reads document chunks and pulls out key people, systems, concepts, and their relationships." },
+    { "label": "02", "title": "Build Knowledge Graph", "detail": "Connect all extracted entities into one searchable, structured graph across the whole corpus." },
+    { "label": "03", "title": "Detect Communities", "detail": "Use Leiden clustering to group tightly related nodes into multi-level topic communities." },
+    { "label": "04", "title": "Summarize & Answer Globally", "detail": "Pre-summarize each community. At query time, combine relevant community summaries into a rich global answer." }
+  ],
+  "flashcards": [
+    { "prompt": "When does GraphRAG beat plain RAG?", "answer": "On big-picture summary questions and multi-hop questions connecting facts across many documents." },
+    { "prompt": "What is the main trade-off?", "answer": "Higher upfront indexing cost because an LLM extracts entities and builds summaries." }
+  ],
+  "visualResources": [
+    { "title": "Microsoft GraphRAG Architecture", "source": "Microsoft Research", "url": "https://microsoft.github.io/graphrag/", "description": "Official diagrams and visual walkthrough of the full GraphRAG indexing and query pipeline." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224W: Machine Learning with Graphs", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224w/", "description": "Covers knowledge graphs, community detection, and graph-based reasoning." }
+  ]
+}

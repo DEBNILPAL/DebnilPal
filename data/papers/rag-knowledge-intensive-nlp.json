@@ -1,0 +1,48 @@
+{
+  "slug": "rag-knowledge-intensive-nlp",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "shortTitle": "RAG (2020)",
+  "role": "AI Engineers",
+  "authors": "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, et al.",
+  "venue": "NeurIPS 2020",
+  "year": "2020",
+  "doi": "10.48550/arXiv.2005.11401",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2005.11401",
+  "summary": "Combines a parametric sequence-to-sequence generator with a non-parametric dense vector index so models ground answers in live retrieved documents.",
+  "whyItMatters": "RAG is the core blueprint for enterprise AI assistants, hallucination reduction, and knowledge updates without expensive full retraining.",
+  "teacherIntro": "Think of a closed-book exam versus an open-book exam. A normal LLM tries to answer every question purely from memory (closed-book). If a rule changed yesterday or it half-remembers a fact, it guesses. RAG gives the AI an open textbook and teaches it to look up the right paragraph BEFORE writing the answer.",
+  "analogy": "Imagine a sharp student taking an open-book test with a super-fast librarian sitting beside them. You ask a question; the librarian immediately pulls the top 3 relevant pages; the student reads those exact pages and writes a clean, cited reply.",
+  "problemBefore": "Updating facts inside a trained LLM meant retraining or fine-tuning billions of weights—expensive, slow, and hard to verify. Worse, when models weren't sure, they sounded confident while making things up (hallucinating).",
+  "breakthrough": "The authors fused two memories: the language model's weights (parametric memory) for fluency and reasoning, plus a live searchable vector database (non-parametric memory) for up-to-date, verifiable facts.",
+  "deepDiveSections": [
+    {
+      "heading": "Two Types of Memory Working Together",
+      "body": "Parametric memory is what the model learned during training—great for grammar, logic, and tone. Non-parametric memory is your external document folder turned into searchable vectors. You can swap or edit a PDF today and the AI knows it immediately.",
+      "keyPoint": "Updating your knowledge base becomes a database update instead of a multi-GPU training job."
+    },
+    {
+      "heading": "Why Vector Search Beats Plain Keyword Matching",
+      "body": "If you ask 'How do I fix a flat tire?' and a document says 'Repairing a punctured wheel', plain keyword search misses it. Dense embeddings turn both phrases into nearby points in meaning-space, so the retriever finds the right passage anyway.",
+      "keyPoint": "Embeddings match intent and meaning—not just identical spelling."
+    }
+  ],
+  "tags": ["AI", "RAG", "LLM", "Search"],
+  "steps": [
+    { "label": "01", "title": "Embed & Index Documents", "detail": "External documents are split into chunks, encoded with a dense passage encoder, and stored in an Approximate Nearest Neighbor (ANN) index (e.g., FAISS/HNSW)." },
+    { "label": "02", "title": "Encode User Query", "detail": "At inference time, the user's question is embedded into the same vector space using the query encoder.", "formulaOrCode": "sim(q, d) = dot(E_q(q), E_d(d))" },
+    { "label": "03", "title": "Top-K Retrieval", "detail": "The retriever fetches the top-K most relevant passages based on vector similarity—freshly updatable without retraining the generator." },
+    { "label": "04", "title": "Grounded Generation", "detail": "The generator conditions on both the original query and retrieved passages to synthesize a factual, citable answer." }
+  ],
+  "flashcards": [
+    { "prompt": "Parametric vs non-parametric memory?", "answer": "Parametric memory lives inside model weights; non-parametric memory lives in an external searchable document index." },
+    { "prompt": "Main practical benefit in production?", "answer": "Instant knowledge updates and source citations that help verify answers and reduce hallucinations." }
+  ],
+  "visualResources": [
+    { "title": "Visualizing Embeddings & Vector Search", "source": "Jay Alammar", "url": "https://jalammar.github.io/illustrated-word2vec/", "description": "Intuitive visual guide showing how meaning is mapped into vectors you can search." },
+    { "title": "RAG Explained Visually", "source": "Pinecone Learn", "url": "https://www.pinecone.io/learn/retrieval-augmented-generation/", "description": "Clear diagrams walking through chunking, embedding, indexing, and retrieval." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224N: Question Answering & Retrieval", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224n/", "description": "Covers dense passage retrieval, open-domain QA, and grounding language models." },
+    { "title": "Stanford CS324: Large Language Models", "source": "Stanford University", "url": "https://stanford-cs324.github.io/winter2022/", "description": "Foundational course exploring LLM capabilities, limitations, and factual grounding." }
+  ]
+}

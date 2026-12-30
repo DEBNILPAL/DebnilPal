@@ -1,0 +1,26 @@
+---
+// components
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Container from "../../elements/Container.astro";
+import Link from "../../elements/Link.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+
+// assets
+import debnil from "../../../assets/images/debnil.jpg";
+---
+
+<Container variant={'xl'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">About</Heading>
+    <div class="flex lg:flex-row lg:gap-16 gap-10 flex-col">
+        <div class="flex flex-col items-start gap-6 lg:pt-6 text-base-900 lg:flex-1">
+            <Text variant={'xl'}>I'm Debnil Pal, a creator who believes technology should not only solve problems but also inspire change.</Text>
+            <Text variant={'sm'}>My work lies at the crossroads of AI, cybersecurity, and innovation, where creativity meets logic. I build tools, design systems, and explore research that empower humans to work smarter with technology.</Text>
+            <Text variant={'sm'}>Currently pursuing Computer Science &amp; Engineering at Heritage Institute of Technology, Kolkata (HITK) and serving as Membership Head at the ACM HITK Student Chapter, I enjoy blending Deep Learning with security, space science, and competitive programming.</Text>
+            <Link variant={'button'} href="/about">More about me</Link>
+        </div>
+        <div class="w-full lg:h-[500px] h-auto lg:flex-1">
+            <ImageContainer src={debnil} alt="Debnil Pal" />
+        </div>
+    </div>
+</Container>

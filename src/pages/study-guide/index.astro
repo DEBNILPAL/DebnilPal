@@ -1,0 +1,89 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Container from "../../components/elements/Container.astro";
+import TagBadge from "../../components/elements/TagBadge.astro";
+import NewsletterCta from "../../components/sections/home/NewsletterCta.astro";
+import { studyTracks } from "../../data/studyGuideData";
+
+const categories = ["All", ...new Set(studyTracks.map((t) => t.category))];
+---
+
+<Layout
+    title="Study Guide"
+    description="Step-by-step study guides with Basic, Intermediate, Advanced, and Booster levels for Web, Software, AI, ML, Data, FDE, AI Testing, Cybersecurity, Databases, and Robotics."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Basic &rarr; Intermediate &rarr; Advanced &rarr; Booster
+            </span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Study Guide</Heading>
+            <Text variant="sm" class="text-base-800 max-w-3xl">
+                Structured, foundation-first roadmaps for modern engineering roles. Every track climbs through 3 mastery levels plus a <strong>Booster</strong> pack of cited research papers (linking first to my interactive visualizers), projects, company questions, and practice modules.
+            </Text>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 border-y-2 border-base-900 py-4" id="guide-filters">
+            {categories.map((cat, i) => (
+                <TagBadge label={cat} active={i === 0} asButton dataValue={cat} />
+            ))}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="guide-grid">
+            {studyTracks.map((track) => (
+                <a
+                    href={`/study-guide/${track.slug}`}
+                    data-category={track.category}
+                    class="guide-card group border-3 border-base-900 bg-base-100/80 p-6 flex flex-col justify-between gap-5 hover:bg-base-900 hover:text-base-100 transition-colors"
+                >
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 font-mono text-12 uppercase text-base-700 group-hover:text-base-300">
+                            <span>{track.category}</span>
+                            <span>{track.estimatedDuration}</span>
+                        </div>
+                        <h2 class="font-grunge text-32 md:text-40 uppercase leading-none text-base-900 group-hover:text-base-100">
+                            {track.role}
+                        </h2>
+                        <p class="font-mono text-12 leading-relaxed text-base-800 group-hover:text-base-200">
+                            {track.summary}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] uppercase tracking-wider">
+                            <span class="border border-current px-2 py-0.5">Basic</span>
+                            <span class="border border-current px-2 py-0.5">Intermediate</span>
+                            <span class="border border-current px-2 py-0.5">Advanced</span>
+                            <span class="border border-current px-2 py-0.5 font-bold">Booster</span>
+                        </div>
+                    </div>
+                    <span class="font-mono text-12 uppercase tracking-widest pt-3 border-t border-base-600 group-hover:border-base-300">
+                        Start Roadmap &rarr;
+                    </span>
+                </a>
+            ))}
+        </div>
+    </Container>
+
+    <NewsletterCta />
+</Layout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("#guide-filters button");
+    const cards = document.querySelectorAll<HTMLElement>(".guide-card");
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const cat = btn.dataset.filterValue || "All";
+            buttons.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("bg-base-900", isActive);
+                b.classList.toggle("text-base-100", isActive);
+                b.classList.toggle("text-base-900", !isActive);
+            });
+            cards.forEach((card) => {
+                const match = cat === "All" || card.dataset.category === cat;
+                card.classList.toggle("hidden", !match);
+            });
+        });
+    });
+</script>

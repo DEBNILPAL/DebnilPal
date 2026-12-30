@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+---
+
+<Layout
+    title="Bookmarks"
+    description="Your personal saved Study Guides, Papers, Concepts, Comparisons, Articles, and Works on Debnil Pal's portfolio."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Saved Reading List (Stored In Your Browser)</span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Bookmarks</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                Click <strong>&#9734; Bookmark</strong> on any Study Guide, Paper, Concept, Comparison, Article, or Work to save it here. Only items you bookmark will appear on this page.
+            </Text>
+        </div>
+
+        <div id="bm-toolbar" class="hidden flex-wrap items-center justify-between gap-4 border-y-2 border-base-900 py-4">
+            <div id="bm-filters" class="flex flex-wrap gap-2"></div>
+            <button
+                type="button"
+                id="bm-clear-all"
+                class="font-mono text-12 uppercase tracking-wider px-3 py-1.5 border border-base-700 text-base-700 hover:bg-base-900 hover:text-base-100 hover:border-base-900 transition-colors cursor-pointer"
+            >
+                Clear All
+            </button>
+        </div>
+
+        <div id="bm-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+        <div id="bm-empty" class="flex flex-col gap-4">
+            <div class="border-3 border-base-900 bg-base-100/80 p-8 md:p-12 text-center flex flex-col items-center gap-5">
+                <span class="font-mono text-12 uppercase tracking-widest px-3 py-1 border border-base-700 text-base-700">
+                    Nothing Saved Yet
+                </span>
+                <Heading tagName="h2" tagSize="h4">Your Bookmark Shelf Is Empty</Heading>
+                <Text variant="sm" class="text-base-800 max-w-2xl">
+                    Explore any Study Guide, Paper, Concept, or Comparison and click <strong>&#9734; Bookmark</strong> to save it for later—private to your own browser.
+                </Text>
+                <div class="pt-2 flex flex-wrap gap-3 justify-center">
+                    <a href="/study-guide" class="font-grunge px-6 py-2 border-2 border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 text-24 uppercase tracking-wide transition-colors">
+                        Browse Study Guides
+                    </a>
+                    <a href="/papers" class="font-grunge px-6 py-2 border-2 border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 text-24 uppercase tracking-wide transition-colors">
+                        Browse Papers
+                    </a>
+                    <a href="/concepts" class="font-grunge px-6 py-2 border-2 border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 text-24 uppercase tracking-wide transition-colors">
+                        Browse Concepts
+                    </a>
+                </div>
+            </div>
+            <ContainerBottom />
+        </div>
+    </Container>
+</Layout>
+
+<script>
+    const STORAGE_KEY = "debnil_portfolio_bookmarks";
+    const toolbar = document.getElementById("bm-toolbar");
+    const filtersEl = document.getElementById("bm-filters");
+    const grid = document.getElementById("bm-grid");
+    const empty = document.getElementById("bm-empty");
+    const clearAllBtn = document.getElementById("bm-clear-all");
+
+    let activeType = "All";
+
+    function escapeHtml(str: string): string {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function readBookmarks(): Array<{ title: string; href: string; type: string; summary: string; savedAt: string }> {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function writeBookmarks(items: Array<{ title: string; href: string; type: string; summary: string; savedAt: string }>) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {
+            // Ignore storage errors
+        }
+    }
+
+    function renderBookmarks() {
+        const all = readBookmarks();
+        if (!grid || !empty || !toolbar || !filtersEl) return;
+
+        if (all.length === 0) {
+            toolbar.classList.add("hidden");
+            toolbar.classList.remove("flex");
+            grid.innerHTML = "";
+            empty.classList.remove("hidden");
+            return;
+        }
+
+        empty.classList.add("hidden");
+        toolbar.classList.remove("hidden");
+        toolbar.classList.add("flex");
+
+        const types = ["All", ...new Set(all.map((b) => b.type))];
+        if (!types.includes(activeType)) activeType = "All";
+
+        filtersEl.innerHTML = types
+            .map((t) => {
+                const isActive = t === activeType;
+                return `<button type="button" data-bm-filter="${escapeHtml(t)}" class="font-mono text-12 uppercase tracking-wider px-2.5 py-1 border border-base-900 cursor-pointer transition-colors ${isActive ? "bg-base-900 text-base-100" : "text-base-900 hover:bg-base-900 hover:text-base-100"}">${escapeHtml(t)}</button>`;
+            })
+            .join("");
+
+        filtersEl.querySelectorAll<HTMLButtonElement>("[data-bm-filter]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeType = btn.dataset.bmFilter || "All";
+                renderBookmarks();
+            });
+        });
+
+        const visible = activeType === "All" ? all : all.filter((b) => b.type === activeType);
+        grid.innerHTML = visible
+            .map((item) => {
+                const dateLabel = item.savedAt
+                    ? new Date(item.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+                    : "Saved";
+                return `
+                    <article class="border-3 border-base-900 bg-base-100/80 text-base-900 p-6 flex flex-col justify-between gap-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between gap-2 font-mono text-12 uppercase text-base-700">
+                                <span class="border border-base-700 px-2 py-0.5">${escapeHtml(item.type)}</span>
+                                <span>${escapeHtml(dateLabel)}</span>
+                            </div>
+                            <a href="${escapeHtml(item.href)}" class="text-base-900 hover:text-base-700 transition-colors">
+                                <h2 class="font-grunge text-32 uppercase leading-none">${escapeHtml(item.title)}</h2>
+                            </a>
+                            ${item.summary ? `<p class="font-mono text-12 text-base-800 leading-relaxed">${escapeHtml(item.summary)}</p>` : ""}
+                        </div>
+                        <div class="flex items-center justify-between gap-3 pt-3 border-t border-base-600 font-mono text-12 uppercase">
+                            <a href="${escapeHtml(item.href)}" class="text-base-900 underline underline-offset-4 hover:text-base-700">Open &rarr;</a>
+                            <button type="button" data-bm-remove="${escapeHtml(item.href)}" class="text-base-700 hover:text-base-900 cursor-pointer">Remove &times;</button>
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
+
+        grid.querySelectorAll<HTMLButtonElement>("[data-bm-remove]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.bmRemove;
+                writeBookmarks(readBookmarks().filter((b) => b.href !== target));
+                renderBookmarks();
+            });
+        });
+    }
+
+    clearAllBtn?.addEventListener("click", () => {
+        writeBookmarks([]);
+        activeType = "All";
+        renderBookmarks();
+    });
+
+    renderBookmarks();
+</script>

@@ -1,0 +1,50 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const experience = [
+    { 
+        title: "Membership Head",
+        place: "ACM HITK Student Chapter (Heritage Institute of Technology)",
+        period: "Campus Leadership",
+        text: "Serving as Membership Head for the ACM Student Chapter at Heritage Institute of Technology, Kolkata, fostering student engagement in computing, algorithms, and technical events."
+    },
+    { 
+        title: "Machine Learning Intern",
+        place: "ML Internship & Project Completion",
+        period: "Verified Certification",
+        text: "Completed Machine Learning training and internship project work, building predictive models, data pipelines, and applied ML solutions with Python, Scikit-learn, and PyTorch."
+    },
+    { 
+        title: "Cybersecurity & Ethical Hacking Intern",
+        place: "Cybersecurity Internship & Internshala",
+        period: "Verified Certification",
+        text: "Completed Cybersecurity internship and Ethical Hacking training, focusing on system vulnerabilities, network security, threat modeling, and anomaly detection."
+    },
+    { 
+        title: "AI/ML & Full-Stack Builder",
+        place: "Open Source & Hackathons (GitHub: DEBNILPAL)",
+        period: "2024 - Present",
+        text: "Building and shipping projects across AI/ML, Computer Vision (lunar boulder & landslide detection), FinTech risk scoring, compliance tooling (CompliSource), and web platforms."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Experience &amp; Leadership</Heading>
+    <div class="flex flex-col gap-4">  
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                experience.map((i) => (
+                    <ResumeDropdown title={i.title} place={i.place} period={i.period} text={i.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+
+</Container>

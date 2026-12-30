@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../components/sections/writing/ArticleLayout.astro";
+
+export const getStaticPaths = (async () => {
+    const articles = (await getCollection("articles", ({ data }) => !data.isDraft))
+        .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+    return articles.map((article, index) => ({
+        params: { slug: article.data.slug },
+        props: {
+            article,
+            prev: index < articles.length - 1
+                ? { title: articles[index + 1].data.title, href: `/articles/${articles[index + 1].data.slug}` }
+                : null,
+            next: index > 0
+                ? { title: articles[index - 1].data.title, href: `/articles/${articles[index - 1].data.slug}` }
+                : null
+        }
+    }));
+}) satisfies GetStaticPaths;
+
+const { article, prev, next } = Astro.props;
+const { Content, headings } = await render(article);
+const { title, description, publishDate, updatedDate, readingTime, tags, category } = article.data;
+---
+
+<ArticleLayout
+    title={title}
+    description={description}
+    sectionLabel="Article"
+    backHref="/articles"
+    backLabel="All Articles"
+    publishDate={publishDate}
+    updatedDate={updatedDate}
+    readingTime={readingTime}
+    tags={tags}
+    metaItems={[{ label: "Category", value: category }]}
+    headings={headings}
+    prev={prev}
+    next={next}
+>
+    <Content />
+</ArticleLayout>

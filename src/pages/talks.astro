@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+import Link from "../components/elements/Link.astro";
+import TagBadge from "../components/elements/TagBadge.astro";
+import { talks } from "../data/siteData";
+
+const categories = ["All", ...new Set(talks.map((t) => t.category))];
+const grouped = categories
+    .filter((c) => c !== "All")
+    .map((category) => ({
+        category,
+        items: talks.filter((t) => t.category === category)
+    }));
+---
+
+<Layout
+    title="Talks & Podcasts"
+    description="Curated famous talks, Stanford & MIT lectures, and top tech podcasts organized by topic for students and engineers."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Organized By Topic &bull; YouTube, Stanford, MIT &amp; Podcasts
+            </span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Talks</Heading>
+            <Text variant="sm" class="text-base-800 max-w-3xl">
+                Handpicked lectures, classic talks, and podcasts that genuinely help students and engineers level up—organized cleanly by interest so you can jump straight into what fits you.
+            </Text>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 border-y-2 border-base-900 py-4" id="talk-filters">
+            {categories.map((cat, i) => (
+                <TagBadge label={cat} active={i === 0} asButton dataValue={cat} />
+            ))}
+        </div>
+
+        <div class="flex flex-col gap-12" id="talks-sections">
+            {grouped.map((group) => (
+                <section data-talk-section={group.category} class="flex flex-col gap-4">
+                    <div class="border-b-2 border-base-900 pb-3 flex flex-wrap items-baseline justify-between gap-2">
+                        <Heading tagName="h2" tagSize="h4">{group.category}</Heading>
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                            {group.items.length} {group.items.length === 1 ? "pick" : "picks"}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {group.items.map((talk) => (
+                            <article class="border-3 border-base-900 bg-base-100/80 text-base-900 p-6 flex flex-col justify-between gap-5">
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-12 uppercase text-base-700">
+                                        <span class="border border-base-700 px-2 py-0.5">{talk.type}</span>
+                                        <span>{talk.date}</span>
+                                    </div>
+                                    <h3 class="font-grunge text-32 uppercase leading-none text-base-900">
+                                        {talk.title}
+                                    </h3>
+                                    <p class="font-mono text-12 text-base-700 uppercase tracking-wider">
+                                        {talk.speaker} &bull; {talk.event}
+                                    </p>
+                                    <p class="font-mono text-12 text-base-800 leading-relaxed">
+                                        {talk.summary}
+                                    </p>
+                                    <div class="border-l-4 border-base-900 bg-base-200/75 px-3 py-2 font-mono text-12 text-base-900">
+                                        <strong>Why watch:</strong> {talk.whyWatch}
+                                    </div>
+                                    {talk.tags.length > 0 && (
+                                        <div class="flex flex-wrap gap-1.5 pt-1">
+                                            {talk.tags.map((tag) => <TagBadge label={tag} />)}
+                                        </div>
+                                    )}
+                                </div>
+                                <div class="flex flex-wrap gap-2 pt-3 border-t border-base-600">
+                                    {talk.videoUrl && (
+                                        <Link href={talk.videoUrl} variant="button" newWindow>
+                                            {talk.type === "Podcast" ? "Listen / Watch ↗" : "Watch / Open ↗"}
+                                        </Link>
+                                    )}
+                                    {talk.slidesUrl && <Link href={talk.slidesUrl} variant="button" newWindow>Slides &nearr;</Link>}
+                                    {talk.repoUrl && <Link href={talk.repoUrl} variant="button" newWindow>Repo &nearr;</Link>}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                    <ContainerBottom />
+                </section>
+            ))}
+        </div>
+    </Container>
+</Layout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("#talk-filters button");
+    const sections = document.querySelectorAll<HTMLElement>("[data-talk-section]");
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const target = btn.dataset.filterValue || "All";
+            buttons.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("bg-base-900", isActive);
+                b.classList.toggle("text-base-100", isActive);
+                b.classList.toggle("text-base-900", !isActive);
+            });
+            sections.forEach((sec) => {
+                const match = target === "All" || sec.dataset.talkSection === target;
+                sec.classList.toggle("hidden", !match);
+            });
+        });
+    });
+</script>

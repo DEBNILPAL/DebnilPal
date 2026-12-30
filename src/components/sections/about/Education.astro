@@ -1,0 +1,84 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import Link from "../../elements/Link.astro";
+
+// content
+const education = [
+    { 
+        title: "B.Tech in Computer Science and Engineering",
+        place: "Heritage Institute of Technology, Kolkata (HITK)",
+        period: "Undergraduate",
+        text: "Focusing on Artificial Intelligence, Machine Learning, Deep Learning, Cybersecurity, Algorithms, and Competitive Programming."
+    },
+    {
+        title: "Secondary and Higher Secondary Education",
+        place: "Prafullanagar Vidyamandir (H.S)",
+        period: "School Education",
+        text: "Completed Secondary and Higher Secondary education at Prafullanagar Vidyamandir (H.S)."
+    }
+];
+
+const certifications = [
+    {
+        title: "Machine Learning Internship & Project Completion",
+        place: "ML Training & Internship Program",
+        period: "Verified Credential",
+        text: "Completed hands-on Machine Learning training and project work covering predictive modeling, data pipelines, and applied ML with Python, Scikit-learn, and PyTorch."
+    },
+    {
+        title: "Cybersecurity Internship & Training",
+        place: "Cybersecurity Training Program",
+        period: "Verified Credential",
+        text: "Completed Cybersecurity internship and training focused on threat modeling, network security, system hardening, and anomaly detection."
+    },
+    {
+        title: "Ethical Hacking Certification",
+        place: "Internshala Trainings",
+        period: "Verified Credential",
+        text: "Certified in Ethical Hacking covering reconnaissance, web vulnerability assessment, OWASP concepts, and defensive security fundamentals."
+    },
+    {
+        title: "Python Programming Certification",
+        place: "Internshala Trainings",
+        period: "Verified Credential",
+        text: "Certified in Python Programming covering core language fundamentals, OOP, data handling, and scripting for automation and ML."
+    }
+];
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Education</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {education.map((i) => (
+                <ResumeDropdown title={i.title} place={i.place} period={i.period} text={i.text} />
+            ))}
+        </Container>
+        <ContainerBottom /> 
+    </div>
+</Container>
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Certifications</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {certifications.map((c) => (
+                <ResumeDropdown title={c.title} place={c.place} period={c.period} text={c.text} />
+            ))}
+            <div class="pt-4 flex justify-center">
+                <Link
+                    href="https://www.linkedin.com/in/debnil-pal-960502285/details/certifications/"
+                    variant="button"
+                    newWindow
+                >
+                    View All On LinkedIn &nearr;
+                </Link>
+            </div>
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>

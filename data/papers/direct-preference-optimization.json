@@ -1,0 +1,41 @@
+{
+  "slug": "direct-preference-optimization",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "shortTitle": "DPO (2023)",
+  "role": "AI Engineers",
+  "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn",
+  "venue": "NeurIPS 2023",
+  "year": "2023",
+  "doi": "10.48550/arXiv.2305.18290",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2305.18290",
+  "summary": "Aligns LLMs directly on human preference pairs (chosen vs rejected) using one simple classification loss—removing the fragile reward model and PPO loop.",
+  "whyItMatters": "Became the go-to alignment technique for open-source LLMs because it is simpler, faster, and far more stable than classic RLHF with PPO.",
+  "teacherIntro": "Old AI alignment needed three moving parts: a reference model, a separate reward judge model, and a tricky reinforcement learning loop (PPO). It crashed easily and took tons of GPU memory. DPO looked at the math and smiled: 'We can skip the extra judge completely and train in one clean step!'",
+  "analogy": "Think of taste-testing two cups of coffee: one 'chosen' (better) and one 'rejected' (worse). Instead of building a complicated scoring machine first, DPO simply nudges your recipe closer to the better cup and further from the worse cup.",
+  "problemBefore": "Classic RLHF required tuning many fragile hyperparameters and running multiple big models in GPU memory at the same time.",
+  "breakthrough": "The authors proved mathematically that a simple binary cross-entropy style loss over `(prompt, chosen, rejected)` pairs solves the exact same alignment goal without training a separate reward model or running PPO.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Engineers Love DPO",
+      "body": "Simple systems break less. DPO runs like normal supervised fine-tuning. It needs less VRAM, fewer hyperparameters, and reproduces consistently across teams.",
+      "keyPoint": "Whenever math simplifies a 3-stage pipeline into 1 clean loss, engineering wins big."
+    }
+  ],
+  "tags": ["AI", "Alignment", "RLHF", "LLM"],
+  "steps": [
+    { "label": "01", "title": "Collect Preference Pairs", "detail": "Gather examples where humans (or strong judges) pick one chosen reply over one rejected reply." },
+    { "label": "02", "title": "Keep A Frozen Reference", "detail": "Compare your updated model's probabilities against the starting model so it never drifts wildly." },
+    { "label": "03", "title": "Apply Direct DPO Loss", "detail": "Increase probability of the chosen reply and push down the rejected reply in one smooth step." },
+    { "label": "04", "title": "Ship Cleaner Aligned Model", "detail": "Resulting responses are more helpful, concise, and aligned—no PPO loop needed." }
+  ],
+  "flashcards": [
+    { "prompt": "What two components does DPO remove?", "answer": "It removes the separate reward model and the complex PPO reinforcement learning loop." },
+    { "prompt": "What data format does DPO train on?", "answer": "Triples of (prompt, chosen response, rejected response)." }
+  ],
+  "visualResources": [
+    { "title": "Preference Tuning Explained Visually", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/pref-tuning", "description": "Side-by-side diagrams comparing RLHF/PPO with DPO training pipelines." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224N: Post-Training & DPO", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224n/", "description": "Explains human preference alignment from RLHF to Direct Preference Optimization." }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "flash-attention-dao-2022",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "shortTitle": "FlashAttention (2022)",
+  "role": "ML Engineers",
+  "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré",
+  "venue": "NeurIPS 2022",
+  "year": "2022",
+  "doi": "10.48550/arXiv.2205.14135",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2205.14135",
+  "summary": "Reorders Transformer attention math to keep work inside fast GPU SRAM instead of slow HBM memory, giving exact results much faster with far less memory.",
+  "whyItMatters": "Unlocked long-context LLMs (32k, 128k, 1M+ tokens) by removing the huge quadratic memory bottleneck of standard attention.",
+  "teacherIntro": "Most people think GPUs are slow because math is hard. Actually, modern GPUs do math insanely fast. What slows them down is carrying numbers back and forth between big slow memory and tiny fast memory. FlashAttention stops those wasted trips completely.",
+  "analogy": "Imagine cooking at a kitchen counter (fast SRAM) while your fridge sits down the hall (slow HBM). Walking to the fridge for every single spoon of salt takes forever. Bring a small tray of ingredients to the counter once, finish the dish, and save tons of time.",
+  "problemBefore": "Standard attention built a giant N×N matrix and wrote it out to slow GPU memory (HBM). Double the context length, and memory usage jumped 4×. Long documents ran straight out of VRAM.",
+  "breakthrough": "Tri Dao tiled Q, K, and V into small blocks that fit right inside fast on-chip SRAM. Using an online softmax trick, it computes the exact same answer without ever saving the giant N×N matrix to HBM.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Exact Attention Matters",
+      "body": "Earlier papers tried *approximating* attention to save memory. Those shortcuts often hurt accuracy. FlashAttention uses zero approximation. You get the exact same mathematical output, just way faster.",
+      "keyPoint": "Respecting hardware memory hierarchies gives speedups for free—with zero accuracy loss."
+    },
+    {
+      "heading": "The Online Softmax Trick",
+      "body": "Normally, softmax needs to see the entire row at once to divide by the sum. By tracking a running max and running sum per tile, FlashAttention updates scores smoothly as each small block arrives.",
+      "keyPoint": "Tiling + rescaling turns a giant memory pass into tiny, blazing-fast chip-level steps."
+    }
+  ],
+  "tags": ["ML", "GPU", "CUDA", "Transformers"],
+  "steps": [
+    { "label": "01", "title": "Notice The Memory Bottleneck", "detail": "Reading and writing the giant N×N attention matrix to slow HBM takes far longer than the actual math." },
+    { "label": "02", "title": "Split Into Small Tiles", "detail": "Break Q, K, and V into small blocks that fit comfortably inside tiny, super-fast SRAM on the GPU." },
+    { "label": "03", "title": "Online Softmax Rescaling", "detail": "Compute partial attention per tile. Track running max and sum so results stay mathematically exact." },
+    { "label": "04", "title": "Recompute In Backward Pass", "detail": "Store only tiny summary stats instead of the huge matrix. Recompute tiles on the fly during backprop." }
+  ],
+  "flashcards": [
+    { "prompt": "What does 'IO-aware' mean?", "answer": "Designing algorithms around how fast data moves between slow memory (HBM) and fast memory (SRAM)." },
+    { "prompt": "Is FlashAttention approximate or exact?", "answer": "100% exact. It produces the same result as standard attention." }
+  ],
+  "visualResources": [
+    { "title": "FlashAttention Visual Explanation", "source": "Hugging Face Blog", "url": "https://huggingface.co/docs/text-generation-inference/en/conceptual/flash_attention", "description": "Clear visual breakdown of SRAM tiling vs slow HBM memory access." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS336 / Systems for LLMs", "source": "Stanford University", "url": "https://stanford-cs336.github.io/", "description": "Deep hands-on course on GPU memory, kernels, FlashAttention, and training LLMs efficiently." }
+  ]
+}

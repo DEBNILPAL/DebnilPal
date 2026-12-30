@@ -1,0 +1,41 @@
+{
+  "slug": "relational-model-codd",
+  "title": "A Relational Model of Data for Large Shared Data Banks",
+  "shortTitle": "Relational Model (1970)",
+  "role": "Database Engineers",
+  "authors": "Edgar F. Codd",
+  "venue": "Communications of the ACM",
+  "year": "1970",
+  "doi": "10.1145/362384.362685",
+  "doiUrl": "https://doi.org/10.1145/362384.362685",
+  "summary": "Separates logical data representation (tables/relations) from physical disk storage, laying the mathematical foundation for SQL and every modern RDBMS.",
+  "whyItMatters": "PostgreSQL, MySQL, Oracle, and SQLite all exist because Codd proved declarative queries over normalized relations beat brittle pointer-based storage.",
+  "teacherIntro": "Before 1970, fetching data meant writing brittle code that walked hard-coded pointers on tape and disk—move one file and every app broke! Codd said: 'Let users ask for *what* they want using simple tables, and let the database figure out *how* to fetch it fast.' That single idea created SQL.",
+  "analogy": "Ordering off a restaurant menu: you say 'I'd like a Margherita pizza' (declarative query). You don't walk into the kitchen telling the chef which cabinet holds the flour or which oven rack to use (physical storage).",
+  "problemBefore": "Application code was tightly tangled with physical storage layouts. Reorganizing disks or adding indexes forced engineers to rewrite thousands of queries.",
+  "breakthrough": "Data Independence! Represent data mathematically as rows and columns linked by keys, then let a smart query optimizer pick the fastest index or join strategy behind the scenes.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Normalization Protects Data Truth",
+      "body": "If you copy a student's phone number into 50 different course rows and they change numbers, updating only 49 leaves a bug! Normalization stores each fact in *one* place and links tables with keys.",
+      "keyPoint": "One fact, one place—prevent contradictions by design."
+    }
+  ],
+  "tags": ["Databases", "SQL", "Architecture"],
+  "steps": [
+    { "label": "01", "title": "Data Independence", "detail": "Applications query *what* data they want—not *where* bytes live on disk—so indexes and storage engines can change freely." },
+    { "label": "02", "title": "Relations as Tables", "detail": "Data is modeled mathematically as sets of tuples (rows) with typed attributes (columns) and unique primary keys." },
+    { "label": "03", "title": "Normalization", "detail": "Eliminates update, insert, and delete anomalies by storing each fact once and linking via foreign keys." },
+    { "label": "04", "title": "Relational Algebra & Optimization", "detail": "Operations like Select, Project, and Join compose cleanly, letting query optimizers pick the fastest execution plan." }
+  ],
+  "flashcards": [
+    { "prompt": "Why is data independence so valuable?", "answer": "You can add indexes, partition tables, or swap hardware without rewriting application SQL queries." },
+    { "prompt": "What do primary & foreign keys guarantee?", "answer": "Unique row identity and valid links across related tables." }
+  ],
+  "visualResources": [
+    { "title": "Use The Index, Luke", "source": "Markus Winand", "url": "https://use-the-index-luke.com/", "description": "Interactive, crystal-clear visual guide explaining B-Trees and SQL query performance." }
+  ],
+  "lectures": [
+    { "title": "MIT 6.830: Database Systems", "source": "MIT", "url": "https://ocw.mit.edu/", "description": "MIT graduate-level lectures on relational algebra, query optimization, transactions, and storage." }
+  ]
+}

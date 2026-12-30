@@ -1,0 +1,113 @@
+---
+import { getCollection } from "astro:content";
+import Container from "../../elements/Container.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import { talks, bookmarks } from "../../../data/siteData";
+import { citedPapers } from "../../../data/papersData";
+import { studyTracks } from "../../../data/studyGuideData";
+
+const [works, articles, concepts, papers, comparisons] = await Promise.all([
+    getCollection("works", ({ data }) => !data.isDraft),
+    getCollection("articles", ({ data }) => !data.isDraft),
+    getCollection("concepts", ({ data }) => !data.isDraft),
+    getCollection("papers", ({ data }) => !data.isDraft),
+    getCollection("comparisons", ({ data }) => !data.isDraft)
+]);
+
+const tracks = [
+    {
+        index: "01",
+        title: "Study Guide",
+        href: "/study-guide",
+        count: studyTracks.length,
+        description: "Basic → Intermediate → Advanced → Booster roadmaps for 11 engineering roles."
+    },
+    {
+        index: "02",
+        title: "Papers",
+        href: "/papers",
+        count: papers.length + citedPapers.length,
+        description: "Landmark papers with official DOI links and interactive concept visualizers."
+    },
+    {
+        index: "03",
+        title: "Articles",
+        href: "/articles",
+        count: articles.length,
+        description: "Long-form write-ups on AI/ML, Deep Learning, Cybersecurity, and engineering."
+    },
+    {
+        index: "04",
+        title: "Concepts",
+        href: "/concepts",
+        count: concepts.length,
+        description: "Focused, topic-grouped explainers built for quick intuition and depth."
+    },
+    {
+        index: "05",
+        title: "Comparisons",
+        href: "/comparisons",
+        count: comparisons.length,
+        description: "Side-by-side technical trade-off tables for architectures, tools, and systems."
+    },
+    {
+        index: "06",
+        title: "Works",
+        href: "/works",
+        count: works.length,
+        description: "Shipped projects across ML, Computer Vision, Data Analytics, and Web."
+    }
+];
+---
+
+<Container variant="xl">
+    <div class="flex flex-col gap-4 text-center items-center">
+        <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+            Start Here &bull; Choose Your Format
+        </span>
+        <Heading tagName="h2" tagSize="h2" class="text-center">Explore</Heading>
+        <Text variant="sm" class="text-base-800 max-w-2xl">
+            Browse projects, technical writing, explainers, paper reviews, trade-off comparisons, and resources—or press <kbd class="px-1.5 py-0.5 border border-base-700 text-base-900">Ctrl+K</kbd> to search everything instantly.
+        </Text>
+    </div>
+
+    <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tracks.map((track) => (
+                <a
+                    href={track.href}
+                    class="group border-3 border-base-900 bg-base-100/75 p-6 flex flex-col justify-between gap-6 hover:bg-base-900 hover:text-base-100 transition-colors"
+                >
+                    <div class="flex items-start justify-between gap-4">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700 group-hover:text-base-300">
+                            {track.index}
+                        </span>
+                        <span class="font-mono text-12 uppercase tracking-wider px-2 py-0.5 border border-base-700 text-base-700 group-hover:border-base-100 group-hover:text-base-100">
+                            {track.count > 0 ? `${track.count} entries` : "Ready"}
+                        </span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="font-grunge text-40 md:text-48 uppercase leading-none text-base-900 group-hover:text-base-100">
+                            {track.title}
+                        </h3>
+                        <p class="font-mono text-12 leading-relaxed text-base-800 group-hover:text-base-200">
+                            {track.description}
+                        </p>
+                    </div>
+                    <span class="font-mono text-12 uppercase tracking-widest underline underline-offset-4 text-base-900 group-hover:text-base-100">
+                        Open {track.title} &rarr;
+                    </span>
+                </a>
+            ))}
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-2 font-mono text-12 uppercase tracking-widest text-base-800">
+            <a href="/uses" class="text-base-900 hover:text-base-700 underline underline-offset-4">Uses &amp; Tools</a>
+            <a href="/bookmarks" class="text-base-900 hover:text-base-700 underline underline-offset-4">Bookmarks</a>
+            <a href="/sitemap" class="text-base-900 hover:text-base-700 underline underline-offset-4">Sitemap</a>
+            <a href="/privacy" class="text-base-900 hover:text-base-700 underline underline-offset-4">Privacy</a>
+        </div>
+        <ContainerBottom />
+    </div>
+</Container>

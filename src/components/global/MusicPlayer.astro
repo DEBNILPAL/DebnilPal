@@ -1,0 +1,280 @@
+---
+/**
+ * Vinyl Music Player Component
+ * ----------------------------
+ * Music settings are read from `.env` via `PUBLIC_MUSIC_*` variables,
+ * with fallback defaults defined right here in the frontmatter.
+ * To change the default background music in the future:
+ *   1. Edit `.env` (recommended): update PUBLIC_MUSIC_URL, PUBLIC_MUSIC_TITLE, PUBLIC_MUSIC_ARTIST, PUBLIC_MUSIC_VOLUME
+ *   2. Or edit the fallback values below directly.
+ * To change per-project hover/tap songs:
+ *   Edit `audioTrack` and `audioTitle` in each project's markdown file under `src/content/*.md`.
+ */
+import { Image } from "astro:assets";
+import vinylDisk from "../../assets/work-card/vinyldisk.png";
+
+interface Props {
+  hoverOnly?: boolean;
+}
+
+const { hoverOnly = false } = Astro.props;
+
+const musicEnabled = (import.meta.env.PUBLIC_MUSIC_ENABLED ?? "true") !== "false";
+const musicUrl     = import.meta.env.PUBLIC_MUSIC_URL     || "/music/carol-of-the-bells.ogg";
+const musicTitle   = hoverOnly
+  ? "Hover A Project"
+  : (import.meta.env.PUBLIC_MUSIC_TITLE || "Carol of the Bells (Instrumental)");
+const musicArtist  = hoverOnly
+  ? "Project preview audio"
+  : (import.meta.env.PUBLIC_MUSIC_ARTIST || "Technetium · Creative Commons");
+const rawVolume    = Number(import.meta.env.PUBLIC_MUSIC_VOLUME ?? "0.35");
+const musicVolume  = Number.isFinite(rawVolume) ? Math.min(1, Math.max(0, rawVolume)) : 0.35;
+---
+
+{musicEnabled && (
+  <aside
+    id="music-player"
+    data-hover-only={String(hoverOnly)}
+    aria-label="Portfolio Music Player"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-base-900 text-base-100 border-2 border-base-100 px-3.5 py-2.5 shadow-lg max-w-[310px]"
+  >
+    <div id="music-vinyl" class="w-10 h-10 shrink-0 rounded-full overflow-hidden">
+      <Image src={vinylDisk} alt="Vinyl Record" width={40} height={40} class="w-full h-full object-cover" />
+    </div>
+
+    <div class="flex flex-col min-w-0 flex-1">
+      <span
+        id="music-track-title"
+        data-default-title={musicTitle}
+        class="font-mono text-xs font-bold uppercase tracking-wider truncate text-base-100"
+      >
+        {musicTitle}
+      </span>
+      <span
+        id="music-track-artist"
+        data-default-artist={musicArtist}
+        class="font-mono text-[11px] truncate text-base-100/70"
+      >
+        {musicArtist}
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        id="music-toggle"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+        title="Play / Pause"
+        class="w-8 h-8 flex items-center justify-center border border-base-100/50 hover:bg-base-100 hover:text-base-900 transition-colors cursor-pointer font-mono text-xs"
+      >
+        <span id="music-icon-play">&#9654;</span>
+        <span id="music-icon-pause" class="hidden">&#10074;&#10074;</span>
+      </button>
+
+      <button
+        id="music-mute"
+        type="button"
+        aria-label="Mute music"
+        aria-pressed="false"
+        title="Mute / Unmute"
+        class="w-8 h-8 flex items-center justify-center border border-base-100/50 hover:bg-base-100 hover:text-base-900 transition-colors cursor-pointer font-mono text-xs"
+      >
+        <span id="music-icon-vol">&#128266;</span>
+        <span id="music-icon-muted" class="hidden">&#128263;</span>
+      </button>
+    </div>
+
+    <audio id="portfolio-audio" src={hoverOnly ? "" : musicUrl} loop preload={hoverOnly ? "none" : "auto"} data-volume={musicVolume}></audio>
+    <audio id="project-preview-audio" loop preload="none"></audio>
+  </aside>
+)}
+
+<script>
+  const bgAudio = document.getElementById("portfolio-audio") as HTMLAudioElement | null;
+  const previewAudio = document.getElementById("project-preview-audio") as HTMLAudioElement | null;
+  const toggleBtn = document.getElementById("music-toggle") as HTMLButtonElement | null;
+  const muteBtn = document.getElementById("music-mute") as HTMLButtonElement | null;
+  const vinyl = document.getElementById("music-vinyl");
+  const titleEl = document.getElementById("music-track-title");
+  const artistEl = document.getElementById("music-track-artist");
+  const iconPlay = document.getElementById("music-icon-play");
+  const iconPause = document.getElementById("music-icon-pause");
+  const iconVol = document.getElementById("music-icon-vol");
+  const iconMuted = document.getElementById("music-icon-muted");
+
+  const playerEl = document.getElementById("music-player");
+  const hoverOnly = playerEl?.dataset.hoverOnly === "true";
+
+  if (bgAudio && previewAudio && toggleBtn && muteBtn && titleEl && artistEl) {
+    const defaultVol = Number(bgAudio.dataset.volume ?? "0.35");
+    const volume = Number.isFinite(defaultVol) ? defaultVol : 0.35;
+    bgAudio.volume = volume;
+    previewAudio.volume = Math.min(1, volume + 0.1);
+
+    const defaultTitle = titleEl.dataset.defaultTitle ?? "Background Track";
+    const defaultArtist = artistEl.dataset.defaultArtist ?? "";
+
+    let pausedByUser = false;
+    let isPreviewing = false;
+    let activeCard: HTMLElement | null = null;
+
+    const syncUi = (playing: boolean) => {
+      toggleBtn.setAttribute("aria-pressed", String(playing));
+      toggleBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+      iconPlay?.classList.toggle("hidden", playing);
+      iconPause?.classList.toggle("hidden", !playing);
+      vinyl?.classList.toggle("animate-spin", playing);
+    };
+
+    const syncMuteUi = (muted: boolean) => {
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+      iconVol?.classList.toggle("hidden", muted);
+      iconMuted?.classList.toggle("hidden", !muted);
+    };
+
+    const setTrackLabel = (title: string, artist: string) => {
+      titleEl.textContent = title;
+      artistEl.textContent = artist;
+    };
+
+    const START_OFFSET_SECONDS = 15;
+    let bgOffsetApplied = false;
+
+    const seekToOffset = (audio: HTMLAudioElement, offset = START_OFFSET_SECONDS) => {
+      const apply = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > offset + 1) {
+          try {
+            audio.currentTime = offset;
+          } catch {
+            // Ignore seek errors on unsupported streams
+          }
+        }
+      };
+      if (audio.readyState >= 1) {
+        apply();
+      } else {
+        audio.addEventListener("loadedmetadata", apply, { once: true });
+      }
+    };
+
+    const startBackground = async () => {
+      if (hoverOnly || pausedByUser || isPreviewing) return;
+      if (!bgOffsetApplied) {
+        bgOffsetApplied = true;
+        seekToOffset(bgAudio, START_OFFSET_SECONDS);
+      }
+      try {
+        await bgAudio.play();
+        syncUi(true);
+      } catch {
+        // Browser blocked unmuted autoplay until first user gesture
+        syncUi(false);
+      }
+    };
+
+    if (!hoverOnly) {
+      // Attempt autoplay immediately when Home opens; if blocked, start on first interaction
+      startBackground();
+      const unlockOnGesture = () => {
+        if (!pausedByUser && !isPreviewing && bgAudio.paused) {
+          startBackground();
+        }
+      };
+      window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+      window.addEventListener("keydown", unlockOnGesture, { once: true });
+    }
+
+    // Play / Pause button
+    toggleBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const current = isPreviewing ? previewAudio : bgAudio;
+      if (current.paused) {
+        pausedByUser = false;
+        try {
+          await current.play();
+          syncUi(true);
+        } catch {
+          syncUi(false);
+        }
+      } else {
+        pausedByUser = true;
+        bgAudio.pause();
+        previewAudio.pause();
+        syncUi(false);
+      }
+    });
+
+    // Mute / Unmute button
+    muteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nextMuted = !bgAudio.muted;
+      bgAudio.muted = nextMuted;
+      previewAudio.muted = nextMuted;
+      syncMuteUi(nextMuted);
+    });
+
+    // Featured Works & Works cards: play unique song on hover or tap
+    const startProjectPreview = async (card: HTMLElement) => {
+      const trackUrl = card.dataset.audioTrack;
+      if (!trackUrl) return;
+      if (activeCard === card && !previewAudio.paused) return;
+
+      activeCard = card;
+      isPreviewing = true;
+      bgAudio.pause();
+
+      if (previewAudio.getAttribute("src") !== trackUrl) {
+        previewAudio.setAttribute("src", trackUrl);
+      }
+      seekToOffset(previewAudio, START_OFFSET_SECONDS);
+
+      const projectTitle = card.dataset.projectTitle || "Project";
+      const trackTitle = card.dataset.audioTitle || "Project Track";
+      setTrackLabel(trackTitle, `Project: ${projectTitle}`);
+
+      try {
+        await previewAudio.play();
+        syncUi(true);
+      } catch {
+        syncUi(false);
+      }
+    };
+
+    const stopProjectPreview = () => {
+      if (!isPreviewing) return;
+      isPreviewing = false;
+      activeCard = null;
+      previewAudio.pause();
+      previewAudio.currentTime = 0;
+      setTrackLabel(defaultTitle, defaultArtist);
+      if (!pausedByUser) {
+        startBackground();
+      } else {
+        syncUi(false);
+      }
+    };
+
+    document.querySelectorAll<HTMLElement>(".work-card[data-audio-track]").forEach((card) => {
+      if (!card.dataset.audioTrack) return;
+
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") {
+          startProjectPreview(card);
+        }
+      });
+
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") {
+          stopProjectPreview();
+        }
+      });
+
+      // On touch devices, tapping starts/switches the project's song immediately
+      card.addEventListener("touchstart", () => {
+        startProjectPreview(card);
+      }, { passive: true });
+    });
+  }
+</script>

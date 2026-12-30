@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../components/sections/writing/ArticleLayout.astro";
+
+export const getStaticPaths = (async () => {
+    const concepts = (await getCollection("concepts", ({ data }) => !data.isDraft))
+        .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+    return concepts.map((concept, index) => ({
+        params: { slug: concept.data.slug },
+        props: {
+            concept,
+            prev: index < concepts.length - 1
+                ? { title: concepts[index + 1].data.title, href: `/concepts/${concepts[index + 1].data.slug}` }
+                : null,
+            next: index > 0
+                ? { title: concepts[index - 1].data.title, href: `/concepts/${concepts[index - 1].data.slug}` }
+                : null
+        }
+    }));
+}) satisfies GetStaticPaths;
+
+const { concept, prev, next } = Astro.props;
+const { Content, headings } = await render(concept);
+const { title, summary, topic, difficulty, tags, publishDate, readingTime } = concept.data;
+---
+
+<ArticleLayout
+    title={title}
+    description={summary}
+    sectionLabel="Concept"
+    backHref="/concepts"
+    backLabel="All Concepts"
+    publishDate={publishDate}
+    readingTime={readingTime}
+    tags={tags}
+    metaItems={[
+        { label: "Topic", value: topic },
+        { label: "Level", value: difficulty }
+    ]}
+    headings={headings}
+    prev={prev}
+    next={next}
+>
+    <Content />
+</ArticleLayout>

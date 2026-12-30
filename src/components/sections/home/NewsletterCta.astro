@@ -1,0 +1,41 @@
+---
+import Container from "../../elements/Container.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+import { newsletterConfig } from "../../../data/siteData";
+---
+
+{newsletterConfig.enabled && (
+    <Container variant="lg">
+        <div class="flex flex-col gap-4">
+            <div class="border-3 border-base-900 bg-base-100/80 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex flex-col gap-3 text-center md:text-left max-w-xl">
+                    <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                        Newsletter &amp; Feed
+                    </span>
+                    <Heading tagName="h2" tagSize="h4">{newsletterConfig.heading}</Heading>
+                    <Text variant="sm" class="text-base-800">
+                        {newsletterConfig.description}
+                    </Text>
+                </div>
+                <div class="flex flex-wrap gap-3 justify-center shrink-0">
+                    {newsletterConfig.url ? (
+                        <Link href={newsletterConfig.url} variant="button" newWindow>
+                            {newsletterConfig.buttonLabel}
+                        </Link>
+                    ) : (
+                        <Link href="/contact" variant="button">
+                            Connect / Follow
+                        </Link>
+                    )}
+                    <Link href="/privacy" variant="button">
+                        Privacy
+                    </Link>
+                </div>
+            </div>
+            <ContainerBottom />
+        </div>
+    </Container>
+)}

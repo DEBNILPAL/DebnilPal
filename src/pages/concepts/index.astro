@@ -1,0 +1,97 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Container from "../../components/elements/Container.astro";
+import TagBadge from "../../components/elements/TagBadge.astro";
+import EmptyState from "../../components/elements/EmptyState.astro";
+import NewsletterCta from "../../components/sections/home/NewsletterCta.astro";
+
+const concepts = (await getCollection("concepts", ({ data }) => !data.isDraft))
+    .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const topics = ["All", ...new Set(concepts.map((c) => c.data.topic))];
+---
+
+<Layout
+    title="Concepts"
+    description="Short, focused explainers covering AI/ML, Deep Learning, Cybersecurity, and systems concepts by Debnil Pal."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Topic-Grouped Explainers</span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Concepts</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                Concise mental models and first-principles explainers grouped by topic and difficulty.
+            </Text>
+        </div>
+
+        {concepts.length === 0 ? (
+            <EmptyState
+                title="No Concepts Added Yet"
+                message="Use Concepts for short, sharp explainers (like attention mechanisms, cryptography primitives, or systems internals). Copy the template below, add your explainer, and set isDraft: false."
+                hint="src/content/concepts/_template.md"
+                ctaHref="/articles"
+                ctaLabel="Go to Articles"
+            />
+        ) : (
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-wrap gap-2 border-y-2 border-base-900 py-4" id="concept-filters">
+                    {topics.map((topic, i) => (
+                        <TagBadge label={topic} active={i === 0} asButton dataValue={topic} />
+                    ))}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="concepts-grid">
+                    {concepts.map((concept) => (
+                        <a
+                            href={`/concepts/${concept.data.slug}`}
+                            data-topic={concept.data.topic}
+                            class="concept-card group border-3 border-base-900 bg-base-100/80 p-6 flex flex-col justify-between gap-4 hover:bg-base-900 hover:text-base-100 transition-colors"
+                        >
+                            <div class="flex flex-col gap-3">
+                                <div class="flex items-center justify-between gap-2 font-mono text-12 uppercase text-base-700 group-hover:text-base-300">
+                                    <span>{concept.data.topic}</span>
+                                    <span class="border border-current px-1.5 py-0.5 text-[10px]">{concept.data.difficulty}</span>
+                                </div>
+                                <h2 class="font-grunge text-32 uppercase leading-none text-base-900 group-hover:text-base-100">
+                                    {concept.data.title}
+                                </h2>
+                                <p class="font-mono text-12 leading-relaxed text-base-800 group-hover:text-base-200">
+                                    {concept.data.summary}
+                                </p>
+                            </div>
+                            <span class="font-mono text-12 uppercase tracking-widest pt-2 border-t border-base-600 group-hover:border-base-300">
+                                {concept.data.readingTime || "Explore"} &rarr;
+                            </span>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        )}
+    </Container>
+
+    <NewsletterCta />
+</Layout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("#concept-filters button");
+    const cards = document.querySelectorAll<HTMLElement>(".concept-card");
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const topic = btn.dataset.filterValue || "All";
+            buttons.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("bg-base-900", isActive);
+                b.classList.toggle("text-base-100", isActive);
+                b.classList.toggle("text-base-900", !isActive);
+            });
+            cards.forEach((card) => {
+                const match = topic === "All" || card.dataset.topic === topic;
+                card.classList.toggle("hidden", !match);
+            });
+        });
+    });
+</script>

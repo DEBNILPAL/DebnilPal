@@ -1,0 +1,129 @@
+{
+  "slug": "ai-engineers",
+  "role": "AI Engineers",
+  "category": "AI & Data",
+  "summary": "Learn to build reliable, grounded, production-grade LLM, RAG, multimodal, and agentic AI applications.",
+  "estimatedDuration": "18–26 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "AI engineers connect foundation models (LLMs, vision, audio) with real product data, tools, APIs, evaluation pipelines, and safety guardrails.",
+    "whyItMattersNow": "Companies don't just want model demos—they need reliable AI products that cite sources, handle failures gracefully, stay cheap, and pass eval tests.",
+    "bestFor": "Builders who love combining software engineering with cutting-edge LLMs, RAG, and agentic workflows.",
+    "coreMindset": "Treat LLMs like powerful but unpredictable components: ground them with data, measure them with evals, and guard them with strict schemas.",
+    "prerequisites": [
+      "Comfort with Python & APIs",
+      "Basic understanding of JSON, HTTP, and Git"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Build your first solid LLM-powered features cleanly.",
+      "whyThisMatters": "Understanding tokens, context windows, and structured outputs avoids 90% of beginner AI bugs.",
+      "topics": [
+        "Python, async APIs, JSON schemas, and structured outputs",
+        "How tokens, embeddings, context windows, and temperature work",
+        "Prompt engineering patterns: few-shot, CoT, tool calling",
+        "FastAPI backend + simple chat/extraction interface"
+      ],
+      "milestone": "Ship a structured-output document extractor with schema validation.",
+      "studyTip": "Never parse raw prose with regex when structured JSON output is available."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Master RAG, evaluation, and multi-step orchestration.",
+      "whyThisMatters": "Most real business AI problems are retrieval and evaluation problems in disguise.",
+      "topics": [
+        "Chunking strategies, hybrid search (BM25 + dense vectors), reranking",
+        "Vector databases (pgvector, Qdrant, FAISS) & HNSW indexing",
+        "Tool use, MCP servers, and stateful agent loops (LangGraph)",
+        "Automated evaluation metrics: faithfulness, recall, latency"
+      ],
+      "milestone": "Build a citation-backed RAG assistant evaluated on a golden QA set.",
+      "studyTip": "Start with a 30-question golden test set BEFORE tweaking prompts or chunk sizes."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Optimize cost, latency, safety, and scale in production.",
+      "whyThisMatters": "Production AI engineers ship systems that are fast, affordable, auditable, and defended against prompt injection.",
+      "topics": [
+        "Inference optimization: KV cache, quantization, vLLM, batching",
+        "LoRA/QLoRA fine-tuning vs RAG vs prompt optimization",
+        "Guardrails, prompt-injection defense, and PII redaction",
+        "LLM observability, tracing, fallback routing, and A/B evals"
+      ],
+      "milestone": "Deploy a monitored multi-model AI gateway with eval gates in CI.",
+      "studyTip": "Always measure token cost and P95 latency alongside output quality."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Attention Is All You Need (Vaswani et al., 2017)",
+        "slug": "attention-is-all-you-need"
+      },
+      {
+        "title": "Retrieval-Augmented Generation (Lewis et al., 2020)",
+        "slug": "rag-knowledge-intensive-nlp"
+      },
+      {
+        "title": "Judging LLM-as-a-Judge (Zheng et al., 2023)",
+        "slug": "llm-as-a-judge-mt-bench"
+      }
+    ],
+    "projects": [
+      "Hybrid-search research copilot with verifiable inline citations",
+      "Self-evaluating coding/review agent with sandboxed tool calls",
+      "Local quantized LLM assistant using Ollama / vLLM + FastAPI"
+    ],
+    "companyQuestions": [
+      "When do you choose RAG over fine-tuning (or both)?",
+      "How do you measure and reduce hallucinations systematically?",
+      "How do you mitigate prompt injection in tool-using agents?"
+    ],
+    "practiceModules": [
+      "Hugging Face NLP & Agents Course",
+      "Promptfoo Evaluation & Red-Teaming Labs",
+      "DeepLearning.AI Short Courses (RAG, Eval, Agents)"
+    ],
+    "lectures": [
+      {
+        "title": "Stanford CS224N: NLP with Deep Learning",
+        "source": "Stanford University",
+        "url": "https://web.stanford.edu/class/cs224n/",
+        "description": "Deep intuition on word vectors, Transformers, pretraining, and LLMs."
+      },
+      {
+        "title": "Stanford CS324: Large Language Models",
+        "source": "Stanford University",
+        "url": "https://stanford-cs324.github.io/winter2022/",
+        "description": "Covers LLM capabilities, scaling, safety, and real-world engineering."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Transformer Explainer (Interactive)",
+        "source": "Polo Club",
+        "url": "https://poloclub.github.io/transformer-explainer/",
+        "description": "Watch token probabilities and attention heads live in your browser."
+      }
+    ],
+    "books": [
+      {
+        "title": "AI Engineering",
+        "author": "Chip Huyen",
+        "whyRead": "Practical modern blueprint for building, evaluating, optimizing, and shipping LLM & RAG apps.",
+        "officialUrl": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+        "amazonUrl": "https://www.amazon.in/s?k=AI%20Engineering%20Chip%20Huyen",
+        "flipkartUrl": "https://www.flipkart.com/search?q=AI%20Engineering%20Chip%20Huyen"
+      },
+      {
+        "title": "Build a Large Language Model (From Scratch)",
+        "author": "Sebastian Raschka",
+        "whyRead": "Walks line by line through building and pretraining a working GPT-style Transformer in PyTorch.",
+        "officialUrl": "https://github.com/rasbt/LLMs-from-scratch",
+        "amazonUrl": "https://www.amazon.in/s?k=Build%20a%20Large%20Language%20Model%20From%20Scratch%20Sebastian%20Raschka",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Build%20a%20Large%20Language%20Model%20From%20Scratch%20Sebastian%20Raschka"
+      }
+    ]
+  }
+}

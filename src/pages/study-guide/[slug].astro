@@ -1,0 +1,281 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/elements/Container.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Link from "../../components/elements/Link.astro";
+import BookmarkButton from "../../components/elements/BookmarkButton.astro";
+import { studyTracks } from "../../data/studyGuideData";
+
+export const getStaticPaths = (async () => {
+    return studyTracks.map((track, index) => ({
+        params: { slug: track.slug },
+        props: {
+            track,
+            prev: index > 0 ? studyTracks[index - 1] : null,
+            next: index < studyTracks.length - 1 ? studyTracks[index + 1] : null
+        }
+    }));
+}) satisfies GetStaticPaths;
+
+const { track, prev, next } = Astro.props;
+---
+
+<Layout
+    title={`Study Guide — ${track.role}`}
+    description={track.summary}
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-12">
+        <div class="flex flex-col gap-5 border-b-2 border-base-900 pb-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <Link href="/study-guide" variant="inline" class="text-12 uppercase tracking-widest">
+                    &larr; All Study Guides
+                </Link>
+                <span class="font-mono text-12 uppercase tracking-widest px-3 py-1 border border-base-700 text-base-700">
+                    {track.category} &bull; {track.estimatedDuration}
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <Heading tagName="h1" tagSize="h2" class="break-words">{track.role}</Heading>
+                <BookmarkButton
+                    title={`${track.role} Study Guide`}
+                    href={`/study-guide/${track.slug}`}
+                    type="Study Guide"
+                    summary={track.summary}
+                />
+            </div>
+            <Text variant="sm" class="text-base-800 max-w-3xl">{track.summary}</Text>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+                {track.roleAnalysis && (
+                    <a href="#role-analysis" class="font-mono text-12 uppercase px-3 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors">0. Role Analysis</a>
+                )}
+                <a href="#level-basic" class="font-mono text-12 uppercase px-3 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors">1. Basic</a>
+                <a href="#level-intermediate" class="font-mono text-12 uppercase px-3 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors">2. Intermediate</a>
+                <a href="#level-advanced" class="font-mono text-12 uppercase px-3 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors">3. Advanced</a>
+                <a href="#level-booster" class="font-mono text-12 uppercase px-3 py-1 border-2 border-base-900 bg-base-900 text-base-100 hover:bg-transparent hover:text-base-900 transition-colors">4. Booster Pack</a>
+            </div>
+        </div>
+
+        <!-- 0. Deep Role Analysis -->
+        {track.roleAnalysis && (
+            <section id="role-analysis" class="border-3 border-base-900 bg-base-100/85 p-6 md:p-8 flex flex-col gap-6 scroll-mt-28">
+                <div class="border-b border-base-600 pb-3">
+                    <span class="font-mono text-12 uppercase tracking-widest text-base-700">Before You Start</span>
+                    <Heading tagName="h2" tagSize="h4">Understanding This Role</Heading>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 font-mono text-12 md:text-16">
+                    <div class="border border-base-700 p-4 bg-base-100/60">
+                        <strong class="uppercase text-12 tracking-widest text-base-700 block mb-1">What They Actually Do</strong>
+                        <p class="text-base-900 leading-relaxed">{track.roleAnalysis.whatTheyDo}</p>
+                    </div>
+                    <div class="border border-base-700 p-4 bg-base-100/60">
+                        <strong class="uppercase text-12 tracking-widest text-base-700 block mb-1">Why It Matters Now</strong>
+                        <p class="text-base-900 leading-relaxed">{track.roleAnalysis.whyItMattersNow}</p>
+                    </div>
+                    <div class="border border-base-700 p-4 bg-base-100/60">
+                        <strong class="uppercase text-12 tracking-widest text-base-700 block mb-1">Who It Fits Best</strong>
+                        <p class="text-base-900 leading-relaxed">{track.roleAnalysis.bestFor}</p>
+                    </div>
+                    <div class="border border-base-700 p-4 bg-base-100/60">
+                        <strong class="uppercase text-12 tracking-widest text-base-700 block mb-1">Core Mindset</strong>
+                        <p class="text-base-900 leading-relaxed">{track.roleAnalysis.coreMindset}</p>
+                    </div>
+                </div>
+                {track.roleAnalysis.prerequisites.length > 0 && (
+                    <div class="border-l-4 border-base-900 bg-base-200/80 px-4 py-3 font-mono text-12 md:text-16 text-base-900">
+                        <strong>Prerequisites Before Day 1:</strong> {track.roleAnalysis.prerequisites.join(" • ")}
+                    </div>
+                )}
+            </section>
+        )}
+
+        <!-- Levels 1 - 3: Basic, Intermediate, Advanced -->
+        <div class="flex flex-col gap-8">
+            {track.levels.map((lvl, idx) => (
+                <section
+                    id={`level-${lvl.level.toLowerCase()}`}
+                    class="border-3 border-base-900 bg-base-100/80 p-6 md:p-8 flex flex-col gap-5 scroll-mt-28"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-600 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-12 uppercase px-2.5 py-1 bg-base-900 text-base-100">
+                                Level 0{idx + 1}
+                            </span>
+                            <Heading tagName="h2" tagSize="h4">{lvl.level}</Heading>
+                        </div>
+                    </div>
+                    <p class="font-mono text-16 text-base-900 font-semibold">{lvl.goal}</p>
+                    {lvl.whyThisMatters && (
+                        <p class="font-mono text-12 md:text-16 text-base-700 italic">{lvl.whyThisMatters}</p>
+                    )}
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-12 md:text-16 text-base-800">
+                        {lvl.topics.map((topic) => (
+                            <li class="border border-base-600 bg-base-100/60 p-3 flex items-start gap-2">
+                                <span class="text-base-900 font-bold shrink-0">&#9632;</span>
+                                <span>{topic}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border-l-4 border-base-900 bg-base-200/75 px-4 py-3 font-mono text-12 md:text-16 text-base-900">
+                            <strong>Milestone:</strong> {lvl.milestone}
+                        </div>
+                        {lvl.studyTip && (
+                            <div class="border-l-4 border-base-700 bg-base-100/70 px-4 py-3 font-mono text-12 md:text-16 text-base-800">
+                                <strong>Study Tip:</strong> {lvl.studyTip}
+                            </div>
+                        )}
+                    </div>
+                </section>
+            ))}
+        </div>
+
+        <!-- Level 4: Booster Pack -->
+        <section
+            id="level-booster"
+            class="border-3 border-base-900 bg-base-900 text-base-100 p-6 md:p-10 flex flex-col gap-8 scroll-mt-28"
+        >
+            <div class="flex flex-col gap-2 border-b border-base-300/40 pb-4">
+                <span class="font-mono text-12 uppercase tracking-widest opacity-80">Level 04 &bull; Go Beyond The Basics</span>
+                <Heading tagName="h2" tagSize="h3" class="!text-base-100">Booster Pack</Heading>
+                <p class="font-mono text-12 md:text-16 opacity-90">
+                    Research papers open inside my <strong>Papers</strong> section first so you can visualize the logic, then jump straight to the official DOI link if you want to read the source.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                    <h3 class="font-grunge text-24 uppercase">Research Papers</h3>
+                    <ul class="flex flex-col gap-2 font-mono text-12 md:text-16">
+                        {track.booster.papers.map((paper) => (
+                            <li>
+                                <a href={`/papers/${paper.slug}`} class="underline underline-offset-4 hover:opacity-75 transition-opacity">
+                                    {paper.title} &rarr;
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                    <h3 class="font-grunge text-24 uppercase">Capstone Projects</h3>
+                    <ul class="flex flex-col gap-2 font-mono text-12 md:text-16 list-disc list-inside">
+                        {track.booster.projects.map((p) => <li>{p}</li>)}
+                    </ul>
+                </div>
+
+                <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                    <h3 class="font-grunge text-24 uppercase">Company Questions</h3>
+                    <ul class="flex flex-col gap-2 font-mono text-12 md:text-16 list-disc list-inside">
+                        {track.booster.companyQuestions.map((q) => <li>{q}</li>)}
+                    </ul>
+                </div>
+
+                <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                    <h3 class="font-grunge text-24 uppercase">Practice Modules</h3>
+                    <ul class="flex flex-col gap-2 font-mono text-12 md:text-16 list-disc list-inside">
+                        {track.booster.practiceModules.map((m) => <li>{m}</li>)}
+                    </ul>
+                </div>
+
+                {track.booster.lectures && track.booster.lectures.length > 0 && (
+                    <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                        <h3 class="font-grunge text-24 uppercase">Stanford &amp; MIT Lectures</h3>
+                        <ul class="flex flex-col gap-3 font-mono text-12 md:text-16">
+                            {track.booster.lectures.map((lec) => (
+                                <li>
+                                    <a href={lec.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-75 font-bold">
+                                        {lec.title} ({lec.source}) &nearr;
+                                    </a>
+                                    <span class="block text-12 opacity-80 mt-0.5">{lec.description}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {track.booster.visualResources && track.booster.visualResources.length > 0 && (
+                    <div class="border-2 border-base-100 p-5 flex flex-col gap-3">
+                        <h3 class="font-grunge text-24 uppercase">Visual Websites</h3>
+                        <ul class="flex flex-col gap-3 font-mono text-12 md:text-16">
+                            {track.booster.visualResources.map((vis) => (
+                                <li>
+                                    <a href={vis.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-75 font-bold">
+                                        {vis.title} ({vis.source}) &nearr;
+                                    </a>
+                                    <span class="block text-12 opacity-80 mt-0.5">{vis.description}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+            </div>
+
+            {track.booster.books && track.booster.books.length > 0 && (
+                <div class="flex flex-col gap-4 pt-6 border-t border-base-300/40">
+                    <div>
+                        <h3 class="font-grunge text-32 uppercase leading-none">Recommended Books</h3>
+                        <p class="font-mono text-12 opacity-80 mt-1">
+                            Official free softcopies / online editions where legally published by authors, plus hardcopy buy links.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {track.booster.books.map((book) => (
+                            <div class="border-2 border-base-100 p-5 flex flex-col justify-between gap-4">
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="font-grunge text-24 uppercase leading-tight">{book.title}</span>
+                                    <span class="font-mono text-12 uppercase tracking-wider opacity-75">by {book.author}</span>
+                                    <p class="font-mono text-12 opacity-90 leading-relaxed mt-1">{book.whyRead}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 pt-3 border-t border-base-100/30 font-mono text-[11px] uppercase tracking-wider">
+                                    {book.pdfUrl && (
+                                        <a href={book.pdfUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-base-100 text-base-900 border border-base-100 hover:bg-transparent hover:text-base-100 transition-colors">
+                                            Free PDF / Read &nearr;
+                                        </a>
+                                    )}
+                                    {book.officialUrl && (
+                                        <a href={book.officialUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 border border-base-100 hover:bg-base-100 hover:text-base-900 transition-colors">
+                                            Official &nearr;
+                                        </a>
+                                    )}
+                                    {book.amazonUrl && (
+                                        <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 border border-base-100 hover:bg-base-100 hover:text-base-900 transition-colors">
+                                            Amazon &nearr;
+                                        </a>
+                                    )}
+                                    {book.flipkartUrl && (
+                                        <a href={book.flipkartUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 border border-base-100 hover:bg-base-100 hover:text-base-900 transition-colors">
+                                            Flipkart &nearr;
+                                        </a>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </section>
+
+        <!-- Prev / Next Track -->
+        <nav aria-label="Study guide navigation" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+            <div>
+                {prev && (
+                    <a href={`/study-guide/${prev.slug}`} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                        <span class="font-mono text-12 uppercase text-base-700 group-hover:text-base-300 block mb-1">&larr; Previous Track</span>
+                        <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{prev.role}</span>
+                    </a>
+                )}
+            </div>
+            <div class="md:text-right">
+                {next && (
+                    <a href={`/study-guide/${next.slug}`} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                        <span class="font-mono text-12 uppercase text-base-700 group-hover:text-base-300 block mb-1">Next Track &rarr;</span>
+                        <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{next.role}</span>
+                    </a>
+                )}
+            </div>
+        </nav>
+    </Container>
+</Layout>

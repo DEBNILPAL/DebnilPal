@@ -1,0 +1,42 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const services = [
+    { 
+        title: "AI/ML Solutions & Model Deployment",
+        text: "End-to-end machine learning workflows with Python, PyTorch, Scikit-learn, Pandas/NumPy, FastAPI, and Dockerized MLOps pipelines."
+    },
+    { 
+        title: "Deep Learning & Computer Vision",
+        text: "CNNs, Transformers, Object Detection, and Explainable AI (XAI) applied to real-world domains including lunar surface imagery and automated analysis."
+    },
+    { 
+        title: "Cybersecurity & Anomaly Detection",
+        text: "Network security, threat modeling, cryptography, and ML-driven anomaly detection to build safer, more resilient digital systems."
+    },
+    { 
+        title: "Web Development & Engineering",
+        text: "Performance-focused web applications and hackathon prototypes using TypeScript, JavaScript, React, Node.js, and Astro."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Core Expertise</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                services.map((service, index) => (
+                    <Dropdown title=`${index + 1}. ${service.title}` text={service.text} />  
+                ))
+            }       
+        </Container>
+        <ContainerBottom />    
+    </div>
+
+</Container>

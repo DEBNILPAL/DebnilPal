@@ -1,0 +1,279 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/elements/Container.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Link from "../../components/elements/Link.astro";
+import TagBadge from "../../components/elements/TagBadge.astro";
+import BookmarkButton from "../../components/elements/BookmarkButton.astro";
+import PaperVisualizer from "../../components/sections/papers/PaperVisualizer.astro";
+import ArticleLayout from "../../components/sections/writing/ArticleLayout.astro";
+import { citedPapers } from "../../data/papersData";
+
+export const getStaticPaths = (async () => {
+    const customPapers = await getCollection("papers", ({ data }) => !data.isDraft);
+
+    const citedRoutes = citedPapers.map((paper, index) => ({
+        params: { slug: paper.slug },
+        props: {
+            kind: "cited" as const,
+            citedPaper: paper,
+            prev: index > 0 ? citedPapers[index - 1] : null,
+            next: index < citedPapers.length - 1 ? citedPapers[index + 1] : null,
+            mdPaper: null
+        }
+    }));
+
+    const customRoutes = customPapers.map((paper) => ({
+        params: { slug: paper.data.slug },
+        props: {
+            kind: "custom" as const,
+            citedPaper: null,
+            prev: null,
+            next: null,
+            mdPaper: paper
+        }
+    }));
+
+    return [...citedRoutes, ...customRoutes];
+}) satisfies GetStaticPaths;
+
+const { kind, citedPaper, prev, next, mdPaper } = Astro.props;
+let Content: any = null;
+let headings: any[] = [];
+if (kind === "custom" && mdPaper) {
+    const rendered = await render(mdPaper);
+    Content = rendered.Content;
+    headings = rendered.headings;
+}
+---
+
+{kind === "cited" && citedPaper ? (
+    <Layout
+        title={`Paper — ${citedPaper.title}`}
+        description={citedPaper.summary}
+    >
+        <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <Link href="/papers" variant="inline" class="text-12 uppercase tracking-widest">
+                    &larr; All Cited Papers
+                </Link>
+                <span class="font-mono text-12 uppercase tracking-widest px-3 py-1 border border-base-700 text-base-700">
+                    {citedPaper.role} &bull; {citedPaper.year}
+                </span>
+            </div>
+
+            <!-- 1. Attribution & Official DOI Banner (Always First!) -->
+            <div class="border-3 border-base-900 bg-base-900 text-base-100 p-6 md:p-10 flex flex-col gap-5">
+                <span class="font-mono text-12 uppercase tracking-widest opacity-80">
+                    Original Publication &amp; Attribution &bull; Credit To Authors &amp; Publisher
+                </span>
+                <Heading tagName="h1" tagSize="h3" class="!text-base-100 break-words">
+                    {citedPaper.title}
+                </Heading>
+                <p class="font-mono text-12 md:text-16 opacity-90">
+                    <strong>Authors:</strong> {citedPaper.authors}
+                </p>
+                <p class="font-mono text-12 uppercase tracking-wider opacity-80">
+                    Venue: {citedPaper.venue} ({citedPaper.year}) &bull; DOI: {citedPaper.doi}
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a
+                        href={citedPaper.doiUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-grunge text-24 uppercase px-6 py-2 bg-base-100 text-base-900 border-2 border-base-100 hover:bg-transparent hover:text-base-100 transition-colors"
+                    >
+                        Read Official Paper (DOI) &nearr;
+                    </a>
+                    <a
+                        href="/study-guide"
+                        class="font-grunge text-24 uppercase px-6 py-2 border-2 border-base-100 text-base-100 hover:bg-base-100 hover:text-base-900 transition-colors"
+                    >
+                        Back To Study Guide
+                    </a>
+                    <BookmarkButton
+                        title={citedPaper.title}
+                        href={`/papers/${citedPaper.slug}`}
+                        type="Paper"
+                        summary={citedPaper.summary}
+                        variant="light"
+                    />
+                </div>
+            </div>
+
+            <!-- 2. Easy Teacher Intro & Everyday Analogy -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border-3 border-base-900 bg-base-100/85 p-6 flex flex-col gap-3">
+                    <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                        Explained Simply (Like In Class)
+                    </span>
+                    <Heading tagName="h2" tagSize="h5">Start Here</Heading>
+                    <Text variant="sm" class="text-base-900">{citedPaper.teacherIntro || citedPaper.summary}</Text>
+                </div>
+                {citedPaper.analogy && (
+                    <div class="border-3 border-base-900 bg-base-200/80 p-6 flex flex-col gap-3">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                            Real-World Analogy
+                        </span>
+                        <Heading tagName="h2" tagSize="h5">Picture This</Heading>
+                        <Text variant="sm" class="text-base-900">{citedPaper.analogy}</Text>
+                    </div>
+                )}
+            </div>
+
+            <!-- 3. Problem Before vs The Breakthrough -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {citedPaper.problemBefore && (
+                    <div class="border-2 border-base-700 bg-base-100/75 p-6 flex flex-col gap-2">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">Before This Paper</span>
+                        <Text variant="sm" class="text-base-900">{citedPaper.problemBefore}</Text>
+                    </div>
+                )}
+                {citedPaper.breakthrough && (
+                    <div class="border-2 border-base-900 bg-base-100/85 p-6 flex flex-col gap-2">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">The Big Breakthrough</span>
+                        <Text variant="sm" class="text-base-900">{citedPaper.breakthrough}</Text>
+                    </div>
+                )}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                {citedPaper.tags.map((tag) => <TagBadge label={tag} />)}
+            </div>
+
+            <!-- 4. Interactive Animated Concept Visualizer -->
+            <PaperVisualizer
+                visualizerId={citedPaper.slug}
+                steps={citedPaper.steps}
+                flashcards={citedPaper.flashcards}
+            />
+
+            <!-- 5. Deep-Dive Teacher Walkthrough -->
+            {citedPaper.deepDiveSections?.length > 0 && (
+                <section class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-1 border-b-2 border-base-900 pb-3">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                            Step-By-Step Understanding
+                        </span>
+                        <Heading tagName="h2" tagSize="h4">Deep Dive Explanation</Heading>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {citedPaper.deepDiveSections.map((sec, idx) => (
+                            <div class="border-2 border-base-900 bg-base-100/80 p-6 flex flex-col gap-3">
+                                <span class="font-mono text-12 uppercase text-base-700">Note 0{idx + 1}</span>
+                                <h3 class="font-grunge text-24 md:text-32 uppercase text-base-900 leading-tight">{sec.heading}</h3>
+                                <p class="font-mono text-12 md:text-16 leading-relaxed text-base-800">{sec.body}</p>
+                                {sec.keyPoint && (
+                                    <div class="mt-auto border-l-4 border-base-900 bg-base-200/80 px-3 py-2 font-mono text-12 text-base-900">
+                                        <strong>Key Takeaway:</strong> {sec.keyPoint}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            <!-- 6. Cited Visual Websites & Stanford / MIT Lectures -->
+            {(citedPaper.visualResources?.length > 0 || citedPaper.lectures?.length > 0) && (
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {citedPaper.visualResources?.length > 0 && (
+                        <section class="border-3 border-base-900 bg-base-100/80 p-6 flex flex-col gap-4">
+                            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                                Learn Visually
+                            </span>
+                            <Heading tagName="h2" tagSize="h5">Interactive Visual Guides</Heading>
+                            <div class="flex flex-col gap-3">
+                                {citedPaper.visualResources.map((res) => (
+                                    <a
+                                        href={res.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group border border-base-700 bg-base-100/60 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors flex flex-col gap-1"
+                                    >
+                                        <span class="font-mono text-12 uppercase tracking-wider text-base-700 group-hover:text-base-300">{res.source} &nearr;</span>
+                                        <span class="font-grunge text-24 uppercase leading-tight text-base-900 group-hover:text-base-100">{res.title}</span>
+                                        <span class="font-mono text-12 text-base-800 group-hover:text-base-200">{res.description}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
+                    {citedPaper.lectures?.length > 0 && (
+                        <section class="border-3 border-base-900 bg-base-100/80 p-6 flex flex-col gap-4">
+                            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                                University Courses
+                            </span>
+                            <Heading tagName="h2" tagSize="h5">Stanford &amp; MIT Lectures</Heading>
+                            <div class="flex flex-col gap-3">
+                                {citedPaper.lectures.map((lec) => (
+                                    <a
+                                        href={lec.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group border border-base-700 bg-base-100/60 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors flex flex-col gap-1"
+                                    >
+                                        <span class="font-mono text-12 uppercase tracking-wider text-base-700 group-hover:text-base-300">{lec.source} &nearr;</span>
+                                        <span class="font-grunge text-24 uppercase leading-tight text-base-900 group-hover:text-base-100">{lec.title}</span>
+                                        <span class="font-mono text-12 text-base-800 group-hover:text-base-200">{lec.description}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+                </div>
+            )}
+
+            <!-- Prev / Next Navigation -->
+            <nav aria-label="Paper navigation" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t-2 border-base-900">
+                <div>
+                    {prev && (
+                        <a href={`/papers/${prev.slug}`} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                            <span class="font-mono text-12 uppercase text-base-700 group-hover:text-base-300 block mb-1">&larr; Previous Paper</span>
+                            <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{prev.shortTitle}</span>
+                        </a>
+                    )}
+                </div>
+                <div class="md:text-right">
+                    {next && (
+                        <a href={`/papers/${next.slug}`} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                            <span class="font-mono text-12 uppercase text-base-700 group-hover:text-base-300 block mb-1">Next Paper &rarr;</span>
+                            <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{next.shortTitle}</span>
+                        </a>
+                    )}
+                </div>
+            </nav>
+        </Container>
+    </Layout>
+) : mdPaper && Content && (
+    <ArticleLayout
+        title={mdPaper.data.title}
+        description={mdPaper.data.summary}
+        sectionLabel="Paper Review"
+        backHref="/papers"
+        backLabel="All Papers"
+        publishDate={mdPaper.data.publishDate}
+        tags={mdPaper.data.tags}
+        metaItems={[
+            { label: "Authors", value: mdPaper.data.authors },
+            { label: "Venue", value: mdPaper.data.venue || "Research" },
+            { label: "Year", value: mdPaper.data.year }
+        ]}
+        headings={headings}
+    >
+        <div slot="before-content" class="border-2 border-base-900 bg-base-100/80 p-6 flex flex-col gap-4">
+            <p class="font-mono text-12 uppercase tracking-widest text-base-700">Original Paper</p>
+            <p class="font-mono text-16 font-semibold text-base-900">{mdPaper.data.paperTitle}</p>
+            <div class="flex flex-wrap gap-3">
+                {mdPaper.data.paperUrl && <Link href={mdPaper.data.paperUrl} variant="button" newWindow>Open Paper &nearr;</Link>}
+                {mdPaper.data.codeUrl && <Link href={mdPaper.data.codeUrl} variant="button" newWindow>Code Repo &nearr;</Link>}
+                {mdPaper.data.demoUrl && <Link href={mdPaper.data.demoUrl} variant="button" newWindow>Demo &nearr;</Link>}
+            </div>
+        </div>
+        <Content />
+    </ArticleLayout>
+)}

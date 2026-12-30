@@ -1,0 +1,122 @@
+{
+  "slug": "web-technology",
+  "role": "Web Technology",
+  "category": "Core Engineering",
+  "summary": "Go from semantic HTML and HTTP fundamentals to modern full-stack web performance, accessibility, and edge deployment.",
+  "estimatedDuration": "16–24 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Web engineers design, build, secure, and optimize the sites, dashboards, and APIs people use directly in their browsers every day.",
+    "whyItMattersNow": "Even AI products, robotics dashboards, and analytics tools are delivered through the browser—making strong web engineering universally valuable.",
+    "bestFor": "Students who love instant visual feedback, clean interfaces, and shipping apps anyone can open via a single link.",
+    "coreMindset": "Think from the user's screen backward to the server: fast, accessible, responsive, and secure by default.",
+    "prerequisites": [
+      "Curiosity about how websites load",
+      "Basic comfort using a text editor (VS Code) and browser",
+      "No prior CS degree required"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Understand how browsers, HTTP, and core web languages work together.",
+      "whyThisMatters": "Skipping fundamentals makes frameworks feel like confusing magic. Master raw HTML, CSS, and JS first and every framework becomes easy.",
+      "topics": [
+        "HTML5 semantics, forms, and accessible landmarks",
+        "CSS3 Flexbox, Grid, responsive design, and variables",
+        "JavaScript fundamentals: DOM, events, closures, async/await",
+        "HTTP/HTTPS basics, status codes, DNS, and browser DevTools"
+      ],
+      "milestone": "Build a responsive, accessible multi-page portfolio with zero layout overflows.",
+      "studyTip": "Open browser DevTools (F12) on sites you love and inspect their HTML, CSS, and Network tab."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Build interactive, type-safe applications and clean APIs.",
+      "whyThisMatters": "Real jobs require maintainable codebases, API integrations, authentication, and clean data flow.",
+      "topics": [
+        "TypeScript for safe frontend and backend code",
+        "Modern frameworks (Astro, React, or Next.js) & routing",
+        "REST APIs, authentication (sessions, JWT, OAuth2), and CORS",
+        "State management, caching headers, and Web Storage"
+      ],
+      "milestone": "Ship a full-stack CRUD web app with auth, validation, and responsive UI.",
+      "studyTip": "Type every API response explicitly in TypeScript—your future self will thank you."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Engineer fast, secure, globally scalable web platforms.",
+      "whyThisMatters": "Speed and security separate student demos from production software used by thousands of real users.",
+      "topics": [
+        "Core Web Vitals (LCP, CLS, INP), bundling, and lazy loading",
+        "SSR vs SSG vs ISR vs Islands Architecture",
+        "Web Security: CSP, XSS/CSRF prevention, HSTS, rate limiting",
+        "CI/CD, automated Playwright E2E testing, and observability"
+      ],
+      "milestone": "Harden and deploy a production site scoring 95+ Lighthouse across all categories.",
+      "studyTip": "Test your own site like an attacker: inspect headers, CSP violations, and form inputs."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Architectural Styles & REST (Fielding, 2000)",
+        "slug": "rest-fielding-dissertation"
+      },
+      {
+        "title": "Zero Trust Architecture (NIST SP 800-207)",
+        "slug": "zero-trust-architecture-nist"
+      }
+    ],
+    "projects": [
+      "Offline-first PWA note app with Service Workers",
+      "Real-time collaborative whiteboard with WebSockets",
+      "Security-hardened URL shortener with analytics & rate limiting"
+    ],
+    "companyQuestions": [
+      "What happens step by step when you type a URL and press Enter?",
+      "How do CSP, SameSite cookies, and CSRF tokens stop attacks?",
+      "Explain SSR vs SSG vs CSR and when to pick each."
+    ],
+    "practiceModules": [
+      "MDN Web Docs Interactive Tracks",
+      "Frontend Mentor Real-World UI Challenges",
+      "PortSwigger Web Security Academy (XSS/CSRF labs)"
+    ],
+    "lectures": [
+      {
+        "title": "MIT Missing Semester of Your CS Education",
+        "source": "MIT",
+        "url": "https://missing.csail.mit.edu/",
+        "description": "Master shell, Git, editors, debugging, and developer tooling fast."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Flexbox Froggy & Grid Garden",
+        "source": "Codepip",
+        "url": "https://flexboxfroggy.com/",
+        "description": "Playful visual games that make CSS Flexbox and Grid click permanently."
+      }
+    ],
+    "books": [
+      {
+        "title": "Eloquent JavaScript",
+        "author": "Marijn Haverbeke",
+        "whyRead": "Modern, crystal-clear foundation for JavaScript, the DOM, async code, and browser projects.",
+        "pdfUrl": "https://eloquentjavascript.net/",
+        "officialUrl": "https://eloquentjavascript.net/",
+        "amazonUrl": "https://www.amazon.in/s?k=Eloquent%20JavaScript%20Marijn%20Haverbeke",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Eloquent%20JavaScript%20Marijn%20Haverbeke"
+      },
+      {
+        "title": "You Don't Know JS Yet (Series)",
+        "author": "Kyle Simpson",
+        "whyRead": "Deeply explains closures, scope, prototypes, and async internals most developers gloss over.",
+        "pdfUrl": "https://github.com/getify/You-Dont-Know-JS",
+        "officialUrl": "https://github.com/getify/You-Dont-Know-JS",
+        "amazonUrl": "https://www.amazon.in/s?k=You%20Dont%20Know%20JS%20Yet%20Kyle%20Simpson",
+        "flipkartUrl": "https://www.flipkart.com/search?q=You%20Dont%20Know%20JS%20Yet%20Kyle%20Simpson"
+      }
+    ]
+  }
+}

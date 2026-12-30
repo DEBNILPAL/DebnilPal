@@ -1,0 +1,45 @@
+---
+import Container from "./Container.astro";
+import ContainerBottom from "./ContainerBottom.astro";
+import Heading from "./Heading.astro";
+import Text from "./Text.astro";
+import Link from "./Link.astro";
+
+interface Props {
+    title: string;
+    message: string;
+    hint?: string;
+    ctaHref?: string;
+    ctaLabel?: string;
+}
+
+const {
+    title,
+    message,
+    hint,
+    ctaHref = "/",
+    ctaLabel = "Back Home"
+} = Astro.props;
+---
+
+<Container variant="lg">
+    <div class="flex flex-col gap-4">
+        <div class="border-3 border-base-900 bg-base-100/80 p-8 md:p-12 text-center flex flex-col items-center gap-5">
+            <span class="font-mono text-12 uppercase tracking-widest px-3 py-1 border border-base-700 text-base-700">
+                Author-Ready Section
+            </span>
+            <Heading tagName="h2" tagSize="h4">{title}</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">{message}</Text>
+            {hint && (
+                <code class="font-mono text-12 text-base-900 bg-base-200 border border-base-600 px-4 py-2 break-all">
+                    {hint}
+                </code>
+            )}
+            <div class="pt-2 flex flex-wrap gap-3 justify-center">
+                <Link href={ctaHref} variant="button">{ctaLabel}</Link>
+                <Link href="/sitemap" variant="button">Sitemap</Link>
+            </div>
+        </div>
+        <ContainerBottom />
+    </div>
+</Container>

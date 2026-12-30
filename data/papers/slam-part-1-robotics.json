@@ -1,0 +1,42 @@
+{
+  "slug": "slam-part-1-robotics",
+  "title": "Simultaneous Localization and Mapping: Part I",
+  "shortTitle": "SLAM (2006)",
+  "role": "Robotics & Embedded",
+  "authors": "Hugh Durrant-Whyte, Tim Bailey",
+  "venue": "IEEE Robotics & Automation Magazine",
+  "year": "2006",
+  "doi": "10.1109/MRA.2006.1638022",
+  "doiUrl": "https://doi.org/10.1109/MRA.2006.1638022",
+  "summary": "Formulates the probabilistic chicken-and-egg problem where a robot builds a map of an unknown environment while simultaneously tracking its own pose inside it.",
+  "whyItMatters": "Backbone of autonomous vehicles, drones, indoor mobile robots, Mars rovers, and AR/VR spatial tracking.",
+  "teacherIntro": "Imagine waking up inside a dark maze with a flashlight and a blank notebook. To draw an accurate map, you need to know where you're standing. To know where you're standing, you need a map! SLAM is the math that lets robots solve BOTH puzzles at the exact same time—even with noisy sensors.",
+  "analogy": "Walking through a new city at night while sketching landmarks. Every time your wheels slip slightly, your sketch drifts—until you walk back past a familiar clock tower and instantly snap your whole map back into alignment (loop closure!).",
+  "problemBefore": "Early robots needed expensive external GPS or pre-painted markers on the floor just to know where they were.",
+  "breakthrough": "By tracking probability distributions over *both* robot pose and landmark positions simultaneously, filters like EKF and Particle Filters fuse noisy wheel encoders with LiDAR/camera sightings smoothly.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Loop Closure Feels Like Magic",
+      "body": "Small measurement errors add up silently over a long corridor. The moment the robot recognizes 'Hey, I've seen this exact corner before!', SLAM pulls the whole breadcrumb trail straight so the walls line up cleanly.",
+      "keyPoint": "Loop closure eliminates accumulated odometry drift across the entire map."
+    }
+  ],
+  "tags": ["Robotics", "SLAM", "ROS 2", "Control"],
+  "steps": [
+    { "label": "01", "title": "Predict Pose (Odometry)", "detail": "Wheel encoders or an IMU predict how far the robot moved since the last timestep, growing pose uncertainty." },
+    { "label": "02", "title": "Observe Landmarks", "detail": "LiDAR, radar, or cameras detect nearby features/obstacles relative to the robot's current frame." },
+    { "label": "03", "title": "Data Association & Update", "detail": "Matches new sensor sightings to existing map landmarks using probabilistic filters (EKF / Particle Filter / Graph SLAM)." },
+    { "label": "04", "title": "Loop Closure", "detail": "When the robot revisits a previously seen place, accumulated drift snaps back into global geometric consistency." }
+  ],
+  "flashcards": [
+    { "prompt": "Why is SLAM a chicken-and-egg problem?", "answer": "Localization needs a map and mapping needs your pose—so SLAM estimates both together probabilistically." },
+    { "prompt": "What does loop closure fix?", "answer": "It snaps accumulated drift back into consistency when recognizing a previously visited place." }
+  ],
+  "visualResources": [
+    { "title": "Interactive Kalman Filter Explanation", "source": "KalmanFilter.net", "url": "https://www.kalmanfilter.net/", "description": "Visual, numerical examples building intuition for state estimation from scratch." }
+  ],
+  "lectures": [
+    { "title": "MIT 16.412J / Robotics Autonomy", "source": "MIT", "url": "https://ocw.mit.edu/", "description": "MIT coursework on perception, probabilistic localization, and autonomous navigation." },
+    { "title": "Stanford CS237A: Principles of Robot Autonomy", "source": "Stanford University", "url": "https://stanfordasl.github.io/cs237a/", "description": "Hands-on Stanford course covering kinematics, control, localization, and SLAM." }
+  ]
+}

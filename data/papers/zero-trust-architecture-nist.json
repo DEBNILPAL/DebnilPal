@@ -1,0 +1,41 @@
+{
+  "slug": "zero-trust-architecture-nist",
+  "title": "Zero Trust Architecture (NIST SP 800-207)",
+  "shortTitle": "Zero Trust (2020)",
+  "role": "Cybersecurity",
+  "authors": "Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly",
+  "venue": "NIST Special Publication",
+  "year": "2020",
+  "doi": "10.6028/NIST.SP.800-207",
+  "doiUrl": "https://doi.org/10.6028/NIST.SP.800-207",
+  "summary": "Replaces implicit network-perimeter trust with continuous, per-request authentication, authorization, and least-privilege access verification.",
+  "whyItMatters": "The foundational standard for modern cloud, enterprise, and API security where remote work and hybrid deployments erase traditional castle-and-moat borders.",
+  "teacherIntro": "Old-school security worked like a castle with a moat: hard wall outside, total freedom inside. If one attacker snuck across the drawbridge (say, via a phishing email), they could roam anywhere inside! Zero Trust throws out that assumption and checks your badge at EVERY single door.",
+  "analogy": "Think of a high-security bank. Walking into the lobby doesn't let you stroll into the vault. Every doorway asks: Who are you? Is your badge valid right now? Are you actually supposed to be in *this* room?",
+  "problemBefore": "With cloud apps, remote laptops, and APIs everywhere, there is no single 'inside' network anymore. One stolen VPN password used to give attackers lateral movement across an entire company.",
+  "breakthrough": "NIST formalized 'Never trust implicitly, always verify explicitly'—separating the brain that decides access (Policy Decision Point) from the guard at every doorway (Policy Enforcement Point).",
+  "deepDiveSections": [
+    {
+      "heading": "PDP and PEP Working Like Brain and Bouncer",
+      "body": "The Policy Decision Point (PDP) checks identity, device health, location, and risk signals to answer YES or NO. The Policy Enforcement Point (PEP) sits right in front of the API or database and obeys that decision instantly.",
+      "keyPoint": "Every single request earns its own temporary, least-privilege permission."
+    }
+  ],
+  "tags": ["Cybersecurity", "Zero Trust", "Architecture", "NIST"],
+  "steps": [
+    { "label": "01", "title": "Assume Breach", "detail": "Location inside the corporate network no longer grants trust. Every request—internal or external—is verified explicitly." },
+    { "label": "02", "title": "Policy Decision Point (PDP)", "detail": "A central policy engine evaluates identity, device posture, risk signals, and least-privilege rules for every session." },
+    { "label": "03", "title": "Policy Enforcement Point (PEP)", "detail": "Sits directly in front of every resource/service, allowing, denying, or terminating connections based on the PDP's decision." },
+    { "label": "04", "title": "Continuous Monitoring & Telemetry", "detail": "Access is never permanent: anomaly detection, logs, and posture checks dynamically revoke or step up authentication if risk spikes." }
+  ],
+  "flashcards": [
+    { "prompt": "Core motto of Zero Trust?", "answer": "Never trust implicitly, always verify explicitly—per request, with least privilege." },
+    { "prompt": "PDP vs PEP?", "answer": "PDP decides whether access should be allowed; PEP enforces that decision right at the resource." }
+  ],
+  "visualResources": [
+    { "title": "OWASP Cheat Sheet Series", "source": "OWASP", "url": "https://cheatsheetseries.owasp.org/", "description": "Actionable visual checklists for securing web apps, auth, APIs, and headers." }
+  ],
+  "lectures": [
+    { "title": "MIT 6.858: Computer Systems Security", "source": "MIT", "url": "https://css.csail.mit.edu/6.858/", "description": "MIT's iconic course covering web security, privilege separation, TLS, and threat modeling." }
+  ]
+}

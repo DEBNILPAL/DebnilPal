@@ -1,0 +1,122 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Container from "../../components/elements/Container.astro";
+import TagBadge from "../../components/elements/TagBadge.astro";
+import EmptyState from "../../components/elements/EmptyState.astro";
+import NewsletterCta from "../../components/sections/home/NewsletterCta.astro";
+
+const articles = (await getCollection("articles", ({ data }) => !data.isDraft))
+    .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const categories = ["All", ...new Set(articles.map((a) => a.data.category))];
+const formatDate = (d: Date) =>
+    d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+---
+
+<Layout
+    title="Articles"
+    description="Long-form technical articles on AI/ML, Deep Learning, Cybersecurity, and engineering by Debnil Pal."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Long-Form Writing</span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Articles</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                Deep dives on machine learning systems, computer vision, cybersecurity, and production engineering.
+            </Text>
+        </div>
+
+        {articles.length === 0 ? (
+            <EmptyState
+                title="No Articles Published Yet"
+                message="This section is wired up with category filtering, instant search, reading time, table of contents, copy-link, previous/next navigation, and RSS. Copy the template below, write your own article, and set isDraft: false."
+                hint="src/content/articles/_template.md"
+                ctaHref="/works"
+                ctaLabel="Explore Works"
+            />
+        ) : (
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-y-2 border-base-900 py-4">
+                    <div class="flex flex-wrap gap-2" id="article-filters">
+                        {categories.map((cat, i) => (
+                            <TagBadge label={cat} active={i === 0} asButton dataValue={cat} />
+                        ))}
+                    </div>
+                    <input
+                        id="article-search"
+                        type="search"
+                        placeholder="Filter articles..."
+                        class="bg-base-100/80 border-2 border-base-900 px-3 py-1.5 font-mono text-12 text-base-900 placeholder:text-base-600 focus:outline-none md:w-64"
+                    />
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="articles-grid">
+                    {articles.map((article) => (
+                        <a
+                            href={`/articles/${article.data.slug}`}
+                            data-category={article.data.category}
+                            data-search={`${article.data.title} ${article.data.description} ${article.data.tags.join(" ")}`.toLowerCase()}
+                            class="article-card group border-3 border-base-900 bg-base-100/80 p-6 flex flex-col justify-between gap-5 hover:bg-base-900 hover:text-base-100 transition-colors"
+                        >
+                            <div class="flex flex-col gap-3">
+                                <div class="flex items-center justify-between gap-2 font-mono text-12 uppercase tracking-wider text-base-700 group-hover:text-base-300">
+                                    <span>{article.data.category}</span>
+                                    <span>{formatDate(article.data.publishDate)}</span>
+                                </div>
+                                <h2 class="font-grunge text-32 md:text-40 uppercase leading-none text-base-900 group-hover:text-base-100">
+                                    {article.data.title}
+                                </h2>
+                                <p class="font-mono text-12 leading-relaxed text-base-800 group-hover:text-base-200">
+                                    {article.data.description}
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-base-600 group-hover:border-base-300 font-mono text-12">
+                                <span>{article.data.readingTime || "Read article"}</span>
+                                <span class="uppercase tracking-widest">Read &rarr;</span>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        )}
+    </Container>
+
+    <NewsletterCta />
+</Layout>
+
+<script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("#article-filters button");
+    const searchInput = document.getElementById("article-search") as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>(".article-card");
+
+    let activeCategory = "All";
+
+    function applyFilters() {
+        const query = (searchInput?.value || "").trim().toLowerCase();
+        cards.forEach((card) => {
+            const cat = card.dataset.category || "";
+            const haystack = card.dataset.search || "";
+            const matchCat = activeCategory === "All" || cat === activeCategory;
+            const matchSearch = !query || haystack.includes(query);
+            card.classList.toggle("hidden", !(matchCat && matchSearch));
+        });
+    }
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.filterValue || "All";
+            filterButtons.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("bg-base-900", isActive);
+                b.classList.toggle("text-base-100", isActive);
+                b.classList.toggle("text-base-900", !isActive);
+            });
+            applyFilters();
+        });
+    });
+
+    searchInput?.addEventListener("input", applyFilters);
+</script>

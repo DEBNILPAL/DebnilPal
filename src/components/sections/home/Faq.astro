@@ -1,0 +1,46 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+
+// content
+const faq = [
+    { 
+        title: "What areas of AI & ML do you focus on?",
+        text: "I focus on Machine Learning, Deep Learning (PyTorch, CNNs, Transformers, Object Detection), Computer Vision, Explainable AI (XAI), and deploying production-ready models with FastAPI and Docker."
+    },
+    { 
+        title: "How does Cybersecurity fit into your work?",
+        text: "I explore Ethical Hacking, Network Security, Threat Modeling, Cryptography, and Anomaly Detection—combining AI with security practices to build resilient, trustworthy systems."
+    },
+    { 
+        title: "What else are you researching or exploring?",
+        text: "Alongside AI/ML and security, I explore Quantum Computing, Blockchain, and Space Tech + ML integration (such as boulder and landslide detection on lunar imagery), and sharpen problem-solving through Competitive Programming."
+    },
+    { 
+        title: "Are you open to collaborations, internships, or research?",
+        text: "Yes! I'm always open to collaborating on AI/ML projects, hackathons, open-source initiatives, and research. Feel free to reach out via email or LinkedIn."
+    },
+    { 
+        title: "Where can I verify your projects and credentials?",
+        text: "My source code and active repositories are on GitHub (DEBNILPAL), my certifications and profile are on LinkedIn, and my researcher record is registered on ORCID (0009-0006-1688-122X)."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">FAQ</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                faq.map((q, index) => (
+                    <Dropdown title=`${index + 1}. ${q.title}`  text={q.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />        
+    </div>
+    
+</Container>

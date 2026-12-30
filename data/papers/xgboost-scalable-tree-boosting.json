@@ -1,0 +1,47 @@
+{
+  "slug": "xgboost-scalable-tree-boosting",
+  "title": "XGBoost: A Scalable Tree Boosting System",
+  "shortTitle": "XGBoost (2016)",
+  "role": "Data Scientists",
+  "authors": "Tianqi Chen, Carlos Guestrin",
+  "venue": "KDD 2016",
+  "year": "2016",
+  "doi": "10.1145/2939672.2939785",
+  "doiUrl": "https://doi.org/10.1145/2939672.2939785",
+  "summary": "Combines regularized gradient boosting with sparsity-aware split finding and cache-conscious parallel tree construction for tabular data at scale.",
+  "whyItMatters": "Still the dominant baseline and production workhorse for structured/tabular datasets in finance, healthcare, risk scoring, and competitions.",
+  "teacherIntro": "Ever wonder why data scientists still reach for XGBoost over giant neural networks when working with Excel-style tables? Because XGBoost builds a team of small, smart decision trees where every new tree focuses strictly on fixing the exact mistakes made by the previous trees—and it runs blazingly fast.",
+  "analogy": "Imagine studying for a math exam by taking a practice test, listing ONLY the problems you got wrong, practicing those specifically, and repeating 100 times with a tiny step size so you don't memorize blindly.",
+  "problemBefore": "Single decision trees overfit badly, while older gradient boosting tools were slow on big datasets, struggled with missing values, and lacked strong built-in regularization.",
+  "breakthrough": "XGBoost combined smart math (second-order Taylor gradients + explicit complexity penalties) with systems engineering (cache-aware column blocks, parallel split finding, and automatic missing-value routing).",
+  "deepDiveSections": [
+    {
+      "heading": "Why Both Gradients and Hessians Help",
+      "body": "A first derivative tells you which direction to move. The second derivative (Hessian) tells you how sharply the error curve bends—so you know how big of a step is safe to take without overshooting.",
+      "keyPoint": "Second-order optimization makes every tree split smarter and faster to converge."
+    },
+    {
+      "heading": "Handling Missing Data Without Guessing",
+      "body": "Real-world bank, hospital, and survey tables are full of blanks. Instead of forcing you to invent fake fill-in values, XGBoost tries sending missing entries left vs. right at each split and remembers whichever route improves the score more.",
+      "keyPoint": "Sparsity-aware splitting turns missingness into useful signal instead of a crash."
+    }
+  ],
+  "tags": ["Data Science", "ML", "Tabular", "Boosting"],
+  "steps": [
+    { "label": "01", "title": "Additive Ensemble Objective", "detail": "Builds trees sequentially, where each new tree minimizes a loss function plus a complexity penalty on tree leaves and weights.", "formulaOrCode": "Obj = Σ l(y_i, ŷ_i) + Σ Ω(f_k)" },
+    { "label": "02", "title": "Second-Order Taylor Expansion", "detail": "Uses both first-order gradients (g_i) and second-order Hessians (h_i) to compute exact optimal leaf weights and split gain." },
+    { "label": "03", "title": "Sparsity-Aware Split Finding", "detail": "Learns a default branch direction for missing values automatically, dramatically speeding up real-world sparse tabular data." },
+    { "label": "04", "title": "Cache & Column-Block Parallelism", "detail": "Stores sorted feature columns in compressed blocks so split scans run in parallel across CPU cores and out-of-core disks." }
+  ],
+  "flashcards": [
+    { "prompt": "Why does XGBoost penalize tree complexity?", "answer": "Regularization keeps individual trees small and prevents the ensemble from memorizing noise." },
+    { "prompt": "How does it treat missing values?", "answer": "It learns the optimal default branch direction (left or right) directly during split finding." }
+  ],
+  "visualResources": [
+    { "title": "XGBoost Visual Walkthrough", "source": "StatQuest (Josh Starmer)", "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E", "description": "Friendly, crystal-clear visual breakdown of XGBoost trees, residuals, and regularization." },
+    { "title": "Visual Introduction to Decision Trees", "source": "R2D3", "url": "https://r2d3.us/visual-intro-to-machine-learning-part-1/", "description": "Scroll-driven interactive animation showing how trees split data step by step." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS229: Boosting & Tree Ensembles", "source": "Stanford University", "url": "https://cs229.stanford.edu/", "description": "Rigorous foundations of bias-variance, boosting, and regularized supervised learning." }
+  ]
+}

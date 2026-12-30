@@ -1,0 +1,123 @@
+{
+  "slug": "forward-deployed-engineers",
+  "role": "Forward Deployed Engineers",
+  "category": "Core Engineering",
+  "summary": "Combine fast full-stack engineering, AI integration, customer discovery, and gritty production debugging in the field.",
+  "estimatedDuration": "20–28 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Forward Deployed Engineers (FDEs) embed directly with customers to understand messy real-world operations, rapidly build working integrations, and turn custom wins into durable software.",
+    "whyItMattersNow": "AI and enterprise platforms rarely plug in cleanly on Day 1—FDEs are one of the fastest-growing, highest-impact engineering roles today.",
+    "bestFor": "Hackathon builders who love talking to real users, moving fast under ambiguity, and debugging across frontend, backend, data, and AI.",
+    "coreMindset": "Fall in love with the customer's real bottleneck, ship a working thin slice fast, then harden what matters most.",
+    "prerequisites": [
+      "Working knowledge of Python or TypeScript",
+      "Basic comfort with Git, APIs, and SQL"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Move quickly across code, APIs, data, and clear communication.",
+      "whyThisMatters": "Field problems rarely stay inside one neat box—versatility wins.",
+      "topics": [
+        "Strong Python + TypeScript full-stack fundamentals",
+        "REST/GraphQL integrations, webhooks, auth, and debugging HTTP",
+        "SQL fluency and messy real-world CSV/JSON wrangling",
+        "Asking crisp scoping questions to uncover root problems"
+      ],
+      "milestone": "Turn a vague 2-paragraph client brief into a working MVP in 48 hours.",
+      "studyTip": "Write a 1-page summary of the problem and success criteria before writing a line of code."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Integrate AI and enterprise systems safely under real constraints.",
+      "whyThisMatters": "Real deployments involve messy legacy databases, strict permissions, rate limits, and unpredictable data.",
+      "topics": [
+        "Docker, Linux ops, reverse proxies, and cloud deployment",
+        "Enterprise data connectors, SSO/RBAC, audit logs, compliance",
+        "RAG / AI workflow integration with strict fallback behavior",
+        "Rapid prototyping + clear technical documentation & demos"
+      ],
+      "milestone": "Deploy a role-based data + AI workflow app integrating two external APIs.",
+      "studyTip": "Always build clean error messages and retries—external APIs *will* time out during live demos."
+    },
+    {
+      "level": "Advanced",
+      "goal": "De-risk ambiguous, high-stakes customer deployments end to end.",
+      "whyThisMatters": "Great FDEs leave behind systems that run smoothly even after they step away.",
+      "topics": [
+        "Performance profiling, incident response, and root-cause analysis",
+        "Translating custom field hacks into reusable platform primitives",
+        "Security reviews, data residency, SLAs, and rollout strategies",
+        "Balancing speed of delivery with long-term reliability"
+      ],
+      "milestone": "Lead a simulated pilot launch with runbooks, monitoring, and post-mortem.",
+      "studyTip": "Every time you fix the same issue twice for two customers, turn it into a reusable tool."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Hidden Technical Debt in ML Systems (2015)",
+        "slug": "hidden-technical-debt-ml-systems"
+      },
+      {
+        "title": "Retrieval-Augmented Generation (2020)",
+        "slug": "rag-knowledge-intensive-nlp"
+      },
+      {
+        "title": "Zero Trust Architecture (NIST SP 800-207)",
+        "slug": "zero-trust-architecture-nist"
+      }
+    ],
+    "projects": [
+      "Enterprise document triage pipeline with RBAC + audit trail",
+      "Multi-tenant webhook reliability & retry dashboard",
+      "Live customer-data connector syncing SQL + API + vector index"
+    ],
+    "companyQuestions": [
+      "A customer's live pipeline breaks 1 hour before demo—walk through your steps.",
+      "How do you decide what to build custom vs push back on?",
+      "How do you earn trust from skeptical non-technical operators?"
+    ],
+    "practiceModules": [
+      "48-Hour Hackathon Rapid-Prototyping Sprints",
+      "Linux Troubleshooting & SadServers Labs",
+      "System Design + Product Trade-Off Mock Interviews"
+    ],
+    "lectures": [
+      {
+        "title": "Stanford CS329S: ML Systems Design",
+        "source": "Stanford University",
+        "url": "https://stanford-cs329s.github.io/",
+        "description": "Practical lessons on deploying, monitoring, and iterating ML products with real users."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "System Design Primer",
+        "source": "Donne Martin",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "description": "Clean architecture diagrams and trade-offs for scalable backend systems."
+      }
+    ],
+    "books": [
+      {
+        "title": "Designing Machine Learning Systems",
+        "author": "Chip Huyen",
+        "whyRead": "Bridges messy customer data, feature engineering, serving, monitoring, and real deployment trade-offs.",
+        "officialUrl": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/",
+        "amazonUrl": "https://www.amazon.in/s?k=Designing%20Machine%20Learning%20Systems%20Chip%20Huyen",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Designing%20Machine%20Learning%20Systems%20Chip%20Huyen"
+      },
+      {
+        "title": "The Pragmatic Programmer",
+        "author": "David Thomas & Andrew Hunt",
+        "whyRead": "Timeless engineering habits for moving fast, scoping ambiguity, and shipping reliable software.",
+        "officialUrl": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
+        "amazonUrl": "https://www.amazon.in/s?k=The%20Pragmatic%20Programmer%2020th%20Anniversary%20Edition",
+        "flipkartUrl": "https://www.flipkart.com/search?q=The%20Pragmatic%20Programmer%2020th%20Anniversary%20Edition"
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+---
+
+<Layout
+    title="Privacy Policy"
+    description="Comprehensive privacy policy for Debnil Pal's portfolio — zero ad tracking, local-only browser bookmarks, strict security headers, transparent citations, and responsible disclosure."
+>
+    <Container variant="lg" class="pt-12 md:pt-16 gap-10">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">
+                Effective Date: December 30, 2026 &bull; Privacy-First Static Architecture
+            </span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Privacy</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                This website is engineered for maximum privacy and security. It collects no personal profiles, runs no ad networks, sells no data, and keeps your saved reading list strictly on your own device.
+            </Text>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <div class="border-3 border-base-900 bg-base-100/85 p-6 md:p-10 flex flex-col gap-8 font-mono text-12 md:text-16 text-base-900 leading-relaxed">
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">1. Zero Surveillance &amp; Data Minimization</Heading>
+                    <p class="text-base-800">
+                        You do not need an account, email address, or sign-in to access any Study Guide, Research Paper walkthrough, Concept, Comparison, Talk, Uses guide, or Project. I do not run behavioral advertising, cross-site tracking pixels, data brokers, or invasive fingerprinting scripts.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">2. Local-Only Bookmarks (Browser Storage)</Heading>
+                    <p class="text-base-800">
+                        The <strong>Bookmark</strong> feature uses your browser's built-in <code>localStorage</code> under the key <code>debnil_portfolio_bookmarks</code> solely to remember pages you choose to save. This data never leaves your device, is never transmitted to any server, and can be deleted instantly via <strong>Remove</strong> or <strong>Clear All</strong> on the <a href="/bookmarks" class="underline underline-offset-4 text-base-900 hover:text-base-700">Bookmarks</a> page, or by clearing your browser site data.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">3. Hosting Infrastructure &amp; Transport Security</Heading>
+                    <p class="text-base-800">
+                        This static website is deployed on Vercel over encrypted HTTPS (TLS). Like standard internet infrastructure, Vercel may temporarily process minimal connection metadata (such as IP address, user-agent, timestamp, and requested path) strictly to serve content reliably, prevent DDoS attacks, and maintain platform security in accordance with Vercel's privacy notice.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">4. Technical Security Controls</Heading>
+                    <p class="text-base-800">
+                        To protect visitors against clickjacking, MIME-sniffing, protocol downgrades, and script-injection risks, every response enforces hardened HTTP headers: <strong>Strict-Transport-Security (HSTS with preload)</strong>, <strong>Content-Security-Policy (CSP)</strong>, <strong>X-Frame-Options: DENY</strong>, <strong>X-Content-Type-Options: nosniff</strong>, <strong>Cross-Origin-Opener-Policy</strong>, <strong>Cross-Origin-Resource-Policy</strong>, <strong>Referrer-Policy</strong>, <strong>X-Permitted-Cross-Domain-Policies: none</strong>, and a locked-down <strong>Permissions-Policy</strong> disabling camera, microphone, geolocation, payment, and USB APIs.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">5. Academic Citations, Open Licenses &amp; Attribution</Heading>
+                    <p class="text-base-800">
+                        Research papers summarized on this site link directly to their official DOI or publisher page so full credit belongs to the original authors and publishers. University courses (Stanford, MIT, Harvard), visual guides, and background audio (Creative Commons / public-domain recordings) are cited transparently alongside their sources. Original explanations, site architecture, and curated Study Guides belong to Debnil Pal.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">6. External Links &amp; Third-Party Services</Heading>
+                    <p class="text-base-800">
+                        Pages include outbound links to third-party resources such as official documentation, DOI publishers, GitHub, LinkedIn, X (Twitter), YouTube, Google Drive, Amazon, and Flipkart. All external links open safely with <code>rel="noopener noreferrer"</code>. Once you leave this domain, the destination site's own privacy terms apply.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">7. Children's Privacy &amp; Policy Updates</Heading>
+                    <p class="text-base-800">
+                        Because this site does not collect personal information or offer user accounts, it does not knowingly gather data from children or anyone else. Material updates to this policy will be reflected directly on this page with an updated effective date.
+                    </p>
+                </section>
+
+                <section class="flex flex-col gap-2">
+                    <Heading tagName="h2" tagSize="h5">8. Privacy Contact &amp; Responsible Disclosure</Heading>
+                    <p class="text-base-800">
+                        Questions about privacy, content attribution, or security vulnerabilities can be sent directly to <a href="mailto:debnil.pal.04@gmail.com" class="underline underline-offset-4 text-base-900 hover:text-base-700">debnil.pal.04@gmail.com</a> or via <a href="/.well-known/security.txt" class="underline underline-offset-4 text-base-900 hover:text-base-700">/.well-known/security.txt</a>. I appreciate responsible, good-faith security reporting.
+                    </p>
+                </section>
+            </div>
+            <ContainerBottom />
+        </div>
+    </Container>
+</Layout>

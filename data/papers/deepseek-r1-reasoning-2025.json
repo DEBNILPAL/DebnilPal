@@ -1,0 +1,46 @@
+{
+  "slug": "deepseek-r1-reasoning-2025",
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "shortTitle": "DeepSeek-R1 (2025)",
+  "role": "AI Engineers",
+  "authors": "DeepSeek-AI (Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, et al.)",
+  "venue": "arXiv 2025",
+  "year": "2025",
+  "doi": "10.48550/arXiv.2501.12948",
+  "doiUrl": "https://doi.org/10.48550/arXiv.2501.12948",
+  "summary": "Shows that pure reinforcement learning with simple accuracy rewards can teach large language models to think step by step, verify their own work, and backtrack naturally.",
+  "whyItMatters": "Proved open-weights models can match top proprietary reasoning models—and showed how much reasoning can be distilled into small, cheap local models.",
+  "teacherIntro": "Most students think AI only gets smarter when humans show it millions of perfect answer sheets. This paper tried something bolder. It gave the model hard math and coding problems. It only said 'Right' or 'Wrong.' Surprisingly, the model started talking to itself, catching its own mistakes, and trying new ideas all on its own.",
+  "analogy": "Think of learning chess. Reading solved puzzles helps a bit. Playing thousands of games and seeing 'win' or 'lose' teaches you to pause, think two moves ahead, and catch your own blunders.",
+  "problemBefore": "Teaching models deep multi-step reasoning required huge datasets of human-written step-by-step explanations. Those datasets are very expensive to create and hard to scale.",
+  "breakthrough": "Using reinforcement learning (GRPO) with clear verifiable rewards (like unit tests for code or exact math answers), DeepSeek-R1-Zero discovered reflection and self-checking automatically. Adding a tiny warm-up dataset made the final model clean, readable, and very strong.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Small Models Also Won Big",
+      "body": "After training the giant reasoning model, the team saved its best step-by-step thinking traces. They used those traces to train tiny 1.5B to 32B models. Those small models learned strong reasoning too—and can run on much cheaper hardware.",
+      "keyPoint": "Distilling reasoning traces turns a huge research model into fast, affordable tools."
+    },
+    {
+      "heading": "The 'Aha Moment' In Training",
+      "body": "During RL training, the model suddenly learned to spend more tokens on harder problems. It literally wrote phrases like 'Wait, let me double check that step.' Nobody hard-coded that habit. Rewarding the final right answer made it emerge naturally.",
+      "keyPoint": "Clear reward signals push models to allocate extra thinking time where it actually counts."
+    }
+  ],
+  "tags": ["AI", "LLM", "Reasoning", "RL", "2025"],
+  "steps": [
+    { "label": "01", "title": "Start With A Strong Base Model", "detail": "Begin with a pretrained language model that knows math, code, and language basics." },
+    { "label": "02", "title": "Score With Verifiable Rewards", "detail": "Give exact scores using math answer checks and code unit tests. No messy human guessing needed.", "formulaOrCode": "reward = accuracy_reward + format_reward" },
+    { "label": "03", "title": "Optimize With GRPO", "detail": "Group Relative Policy Optimization compares a batch of answers to each other, boosting the better reasoning chains safely." },
+    { "label": "04", "title": "Polish & Distill", "detail": "Clean up readability with a small curated dataset. Then distill those reasoning traces into compact models." }
+  ],
+  "flashcards": [
+    { "prompt": "What is a verifiable reward?", "answer": "An automatic check like exact math equality or passing code tests. It is fast and hard to fool." },
+    { "prompt": "Why does distillation matter here?", "answer": "It packs strong reasoning habits into much smaller, cheaper models anyone can host." }
+  ],
+  "visualResources": [
+    { "title": "Illustrated DeepSeek-R1", "source": "Maarten Grootendorst", "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-reasoning-llms", "description": "Easy visual diagrams explaining reasoning LLMs, GRPO, and test-time compute." }
+  ],
+  "lectures": [
+    { "title": "Stanford CS224N: Reasoning & RLHF", "source": "Stanford University", "url": "https://web.stanford.edu/class/cs224n/", "description": "Covers alignment, reinforcement learning, and modern LLM post-training." }
+  ]
+}

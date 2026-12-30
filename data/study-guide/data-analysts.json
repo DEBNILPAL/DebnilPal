@@ -1,0 +1,120 @@
+{
+  "slug": "data-analysts",
+  "role": "Data Analysts",
+  "category": "AI & Data",
+  "summary": "Master SQL, spreadsheets, BI dashboards, data quality, and storytelling to answer business questions fast.",
+  "estimatedDuration": "12–18 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Data analysts clean, slice, visualize, and explain operational and business data so teams can spot trends and act quickly.",
+    "whyItMattersNow": "Every industry—FinTech, healthcare, e-commerce, sports, logistics—needs clear analysts who turn raw tables into trusted metrics.",
+    "bestFor": "Structured thinkers who love Excel, SQL, crisp charts, and answering practical business questions fast.",
+    "coreMindset": "Clarity beats complexity: a simple accurate chart that drives action beats a fancy dashboard nobody reads.",
+    "prerequisites": [
+      "Basic spreadsheet familiarity",
+      "Attention to detail and curiosity about business metrics"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Clean, summarize, and visualize everyday business datasets.",
+      "whyThisMatters": "SQL + spreadsheets alone cover the majority of entry-level analyst work.",
+      "topics": [
+        "Excel / Google Sheets: pivot tables, XLOOKUP, basic formulas",
+        "SQL fundamentals: SELECT, WHERE, GROUP BY, JOINs",
+        "Core metrics: KPIs, conversion, retention, cohorts, funnels",
+        "Chart selection: choosing visuals that tell the truth"
+      ],
+      "milestone": "Build a clean sales & retention summary workbook with KPIs.",
+      "studyTip": "Never leave a chart without a clear title that states the actual takeaway."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Automate reporting and perform deeper diagnostic slicing.",
+      "whyThisMatters": "Window functions, BI tools, and Pandas multiply your speed and remove manual copy-paste errors.",
+      "topics": [
+        "Advanced SQL: CTEs, window functions (LAG, LEAD, RANK)",
+        "BI tools (Power BI, Tableau, or Looker Studio) dashboards",
+        "Python (Pandas) for repeatable cleaning & profiling pipelines",
+        "Data quality checks: duplicates, nulls, schema drift"
+      ],
+      "milestone": "Publish an interactive cohort & revenue dashboard powered by SQL.",
+      "studyTip": "Always sanity-check totals before and after every SQL JOIN to avoid duplicate inflation."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Build semantic layers and guide strategic decisions.",
+      "whyThisMatters": "Top analysts become trusted partners who design trustworthy single-source-of-truth metric layers.",
+      "topics": [
+        "Star schema & dimensional modeling (fact vs dimension tables)",
+        "dbt basics for tested, versioned analytics transformations",
+        "Self-serve metric governance & stakeholder storytelling",
+        "Automated alerting & anomaly triage playbooks"
+      ],
+      "milestone": "Create an end-to-end automated analytics pipeline with data quality tests.",
+      "studyTip": "Document every metric definition clearly so two teams never report conflicting numbers."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Tidy Data (Hadley Wickham, 2014)",
+        "slug": "tidy-data-hadley-wickham"
+      },
+      {
+        "title": "A Relational Model of Data (Codd, 1970)",
+        "slug": "relational-model-codd"
+      }
+    ],
+    "projects": [
+      "Indian mutual fund / financial analytics profiler & dashboard",
+      "SaaS cohort retention, MRR waterfall, and churn diagnostic report",
+      "E-commerce funnel drop-off analyzer with SQL CTEs"
+    ],
+    "companyQuestions": [
+      "Write a SQL query to find the top 3 products per region.",
+      "How do you handle conflicting metric definitions across teams?",
+      "What makes a dashboard actionable vs noisy?"
+    ],
+    "practiceModules": [
+      "SQLBolt & DataLemur Interview SQL",
+      "Storytelling with Data Visualization Challenges",
+      "dbt Learn Fundamentals"
+    ],
+    "lectures": [
+      {
+        "title": "MIT Missing Semester: Data Wrangling",
+        "source": "MIT",
+        "url": "https://missing.csail.mit.edu/2020/data-wrangling/",
+        "description": "Practical skills for shaping, inspecting, and automating messy files."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "From Data to Viz",
+        "source": "Yan Holtz",
+        "url": "https://www.data-to-viz.com/",
+        "description": "Interactive decision tree showing the exact best chart for any dataset type."
+      }
+    ],
+    "books": [
+      {
+        "title": "Python for Data Analysis",
+        "author": "Wes McKinney",
+        "whyRead": "Written by the creator of Pandas—free official online edition for cleaning and analyzing tables.",
+        "pdfUrl": "https://wesmckinney.com/book/",
+        "officialUrl": "https://wesmckinney.com/book/",
+        "amazonUrl": "https://www.amazon.in/s?k=Python%20for%20Data%20Analysis%20Wes%20McKinney",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Python%20for%20Data%20Analysis%20Wes%20McKinney"
+      },
+      {
+        "title": "Storytelling with Data",
+        "author": "Cole Nussbaumer Knaflic",
+        "whyRead": "Transforms cluttered charts into sharp, executive-ready visual stories that drive action.",
+        "officialUrl": "https://www.storytellingwithdata.com/books",
+        "amazonUrl": "https://www.amazon.in/s?k=Storytelling%20with%20Data%20Cole%20Nussbaumer%20Knaflic",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Storytelling%20with%20Data%20Cole%20Nussbaumer%20Knaflic"
+      }
+    ]
+  }
+}

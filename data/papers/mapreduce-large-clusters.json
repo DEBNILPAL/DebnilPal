@@ -1,0 +1,41 @@
+{
+  "slug": "mapreduce-large-clusters",
+  "title": "MapReduce: Simplified Data Processing on Large Clusters",
+  "shortTitle": "MapReduce (2004)",
+  "role": "Software Developers",
+  "authors": "Jeffrey Dean, Sanjay Ghemawat",
+  "venue": "OSDI 2004",
+  "year": "2004",
+  "doi": "10.1145/1327452.1327492",
+  "doiUrl": "https://doi.org/10.1145/1327452.1327492",
+  "summary": "Introduced a simple two-function programming model (Map and Reduce) that automatically parallelizes computation and handles machine failures across thousands of nodes.",
+  "whyItMatters": "Launched the modern distributed data-engineering era (Hadoop, Spark, BigQuery) by hiding cluster orchestration behind clean functional abstractions.",
+  "teacherIntro": "Suppose you have to count every word in 10,000 thick books. Doing it alone takes months. Handing 10 books to each of 1,000 friends (Map), then having one friend sum all the counts for the letter 'A', another for 'B', and so on (Reduce) finishes before lunch. That's literally MapReduce!",
+  "analogy": "Counting votes in a national election: every local station tallies its own pile first (Map), bundles by candidate (Shuffle), and headquarters adds the station totals together (Reduce).",
+  "problemBefore": "When engineers processed terabytes across thousands of cheap servers, machines crashed constantly. Everyone had to rewrite messy networking, retry, and partitioning code by hand.",
+  "breakthrough": "You write just two tiny pure functions—`map` and `reduce`—and the framework automatically distributes the work, shuffles matching keys together, and quietly re-runs crashed chunks.",
+  "deepDiveSections": [
+    {
+      "heading": "Why Failure Is Treated As Normal",
+      "body": "Across 2,000 commodity servers, *something* dies almost every hour. Because `map` and `reduce` tasks are pure and deterministic, the coordinator doesn't panic—it just hands that unfinished chunk to another healthy server.",
+      "keyPoint": "Design distributed tasks to be stateless and retryable so crashes become boring."
+    }
+  ],
+  "tags": ["Software Eng", "Distributed Systems", "Backend"],
+  "steps": [
+    { "label": "01", "title": "Split Input Data", "detail": "Large input files are partitioned into independent chunks distributed across commodity cluster workers." },
+    { "label": "02", "title": "Map Phase (Parallel)", "detail": "Each worker runs a pure Map function over its chunk, emitting intermediate (key, value) pairs." },
+    { "label": "03", "title": "Shuffle & Sort", "detail": "The framework automatically groups all values sharing the same key and routes them to the same reducer node." },
+    { "label": "04", "title": "Reduce & Fault Recovery", "detail": "Reducers aggregate grouped values into final outputs; if any worker crashes mid-job, only its partition is re-run." }
+  ],
+  "flashcards": [
+    { "prompt": "What makes MapReduce fault-tolerant?", "answer": "Pure, side-effect-free tasks can be safely re-executed on another machine whenever a node fails." },
+    { "prompt": "What is a 'straggler'?", "answer": "A slow worker node that drags out job completion; handled by launching backup tasks." }
+  ],
+  "visualResources": [
+    { "title": "MapReduce Visual Walkthrough", "source": "GeeksforGeeks Diagrams", "url": "https://www.geeksforgeeks.org/map-reduce-architecture/", "description": "Clear step-by-step diagram showing split, map, shuffle, sort, and reduce phases." }
+  ],
+  "lectures": [
+    { "title": "MIT 6.5840 (6.824): Lecture 1 — MapReduce", "source": "MIT", "url": "https://pdos.csail.mit.edu/6.824/", "description": "Legendary MIT distributed systems lecture starting directly with Google's MapReduce paper." }
+  ]
+}

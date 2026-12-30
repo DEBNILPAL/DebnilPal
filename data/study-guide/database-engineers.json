@@ -1,0 +1,120 @@
+{
+  "slug": "database-engineers",
+  "role": "Database Engineers",
+  "category": "Security & Infra",
+  "summary": "Understand relational theory, indexing, transactions, replication, and modern vector/analytical storage internals.",
+  "estimatedDuration": "18–26 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Database engineers design, optimize, scale, secure, and back up the storage engines that hold a company's most critical data.",
+    "whyItMattersNow": "AI apps need vector search, analytics needs columnar speed, and products need ironclad ACID transactions—data storage sits under everything.",
+    "bestFor": "Systems-minded engineers who enjoy internals, performance tuning, reliability, and clean modeling.",
+    "coreMindset": "Data is the hardest thing in tech to rebuild—optimize for correctness and recoverability first, then raw speed.",
+    "prerequisites": [
+      "Basic SQL comfort",
+      "Curiosity about how files and memory work under the hood"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Model clean schemas and write accurate, readable SQL.",
+      "whyThisMatters": "A clean normalized schema prevents years of painful bugs and contradictory data.",
+      "topics": [
+        "Relational modeling, primary/foreign keys, normalization (1NF–3NF)",
+        "SQL CRUD, joins, aggregations, constraints, and views",
+        "Data types, NULL semantics, and schema migrations",
+        "Basic backup and restore workflows"
+      ],
+      "milestone": "Design a normalized 3NF schema for an e-commerce or banking system.",
+      "studyTip": "Never treat a backup as real until you've tested restoring it to a fresh database."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Make databases fast, reliable, and safe under concurrent load.",
+      "whyThisMatters": "Most 'slow app' bugs are actually a missing index, bad join, or unpooled connection storm.",
+      "topics": [
+        "B-Tree, Hash, GIN, and composite indexes + EXPLAIN ANALYZE",
+        "Transactions, ACID properties, isolation levels, deadlocks",
+        "Connection pooling, read replicas, and pagination strategies",
+        "NoSQL trade-offs (Redis, MongoDB) & pgvector for embeddings"
+      ],
+      "milestone": "Optimize a slow multi-join query from seconds down to milliseconds.",
+      "studyTip": "Read `EXPLAIN ANALYZE` output on every heavy query before guessing why it's slow."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Operate distributed, analytical, and high-availability storage.",
+      "whyThisMatters": "Understanding WAL, MVCC, and replication lets you run databases calmly at massive scale.",
+      "topics": [
+        "WAL, MVCC, vacuuming, partitioning, and sharding strategies",
+        "OLTP vs OLAP (columnar stores, DuckDB, ClickHouse, BigQuery)",
+        "Replication lag, failover, disaster recovery drills (RPO/RTO)",
+        "Encryption at rest/in transit, row-level security (RLS), auditing"
+      ],
+      "milestone": "Benchmark partitioning + replication failover on a multi-million-row table.",
+      "studyTip": "Know your exact recovery point (RPO) and recovery time (RTO) before launch day."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "A Relational Model of Data (Codd, 1970)",
+        "slug": "relational-model-codd"
+      },
+      {
+        "title": "MapReduce: Large Cluster Data Processing (2004)",
+        "slug": "mapreduce-large-clusters"
+      }
+    ],
+    "projects": [
+      "Query plan visualizer comparing sequential vs indexed scans",
+      "Hybrid PostgreSQL + pgvector semantic & keyword search store",
+      "Automated backup verification & point-in-time recovery lab"
+    ],
+    "companyQuestions": [
+      "How does a B-Tree index speed up reads—and what does it slow down?",
+      "Explain MVCC and isolation levels (Read Committed vs Serializable).",
+      "When would you choose sharding over vertical scaling or read replicas?"
+    ],
+    "practiceModules": [
+      "CMU 15-445 Database Systems Lectures",
+      "Use The Index, Luke (Interactive SQL Indexing)",
+      "PostgreSQL Official Tutorial & pgexercises"
+    ],
+    "lectures": [
+      {
+        "title": "MIT 6.830: Database Systems",
+        "source": "MIT",
+        "url": "https://ocw.mit.edu/",
+        "description": "Deep MIT lectures covering query optimizers, B-Trees, locking, and crash recovery."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "Use The Index, Luke",
+        "source": "Markus Winand",
+        "url": "https://use-the-index-luke.com/",
+        "description": "Clear visual diagrams making SQL indexes and execution plans effortless to understand."
+      }
+    ],
+    "books": [
+      {
+        "title": "Database Internals",
+        "author": "Alex Petrov",
+        "whyRead": "Deep dive into B-Trees, LSM-trees, storage engines, consensus, and distributed databases.",
+        "officialUrl": "https://www.databass.dev/",
+        "amazonUrl": "https://www.amazon.in/s?k=Database%20Internals%20Alex%20Petrov",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Database%20Internals%20Alex%20Petrov"
+      },
+      {
+        "title": "SQL Performance Explained",
+        "author": "Markus Winand",
+        "whyRead": "Crystal-clear guide to indexing and query execution plans (free web edition available).",
+        "pdfUrl": "https://use-the-index-luke.com/",
+        "officialUrl": "https://sql-performance-explained.com/",
+        "amazonUrl": "https://www.amazon.in/s?k=SQL%20Performance%20Explained%20Markus%20Winand",
+        "flipkartUrl": "https://www.flipkart.com/search?q=SQL%20Performance%20Explained%20Markus%20Winand"
+      }
+    ]
+  }
+}

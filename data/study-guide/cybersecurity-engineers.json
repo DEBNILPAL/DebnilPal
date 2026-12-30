@@ -1,0 +1,125 @@
+{
+  "slug": "cybersecurity-engineers",
+  "role": "Cybersecurity Engineers",
+  "category": "Security & Infra",
+  "summary": "Defend networks, web apps, cloud infrastructure, and AI systems with hands-on offense-informed defense.",
+  "estimatedDuration": "24–32 weeks",
+  "roleAnalysis": {
+    "whatTheyDo": "Cybersecurity engineers protect systems, networks, code, and user data by finding weaknesses before attackers do and designing resilient defenses.",
+    "whyItMattersNow": "Every new app, cloud service, IoT device, and AI agent expands the attack surface—making security engineering permanently essential.",
+    "bestFor": "Analytical problem solvers who love understanding *how* things work underneath and testing edge cases ethically.",
+    "coreMindset": "Assume breach, minimize blast radius, verify everything explicitly, and always test strictly inside authorized labs.",
+    "prerequisites": [
+      "Basic computer & internet literacy",
+      "Patience for reading logs, docs, and Linux commands"
+    ]
+  },
+  "levels": [
+    {
+      "level": "Basic",
+      "goal": "Build deep networking, Linux, and security fundamentals.",
+      "whyThisMatters": "You can't defend what you don't understand—networking and Linux are the bedrock of all security work.",
+      "topics": [
+        "TCP/IP, DNS, HTTP/TLS, ports, firewalls, and packet reading",
+        "Linux administration, permissions, SSH, processes, bash scripting",
+        "Cryptography basics: hashing, symmetric/asymmetric encryption, PKI",
+        "CIA triad, least privilege, threat modeling fundamentals"
+      ],
+      "milestone": "Capture and analyze HTTP, DNS, and TLS traffic inside Wireshark.",
+      "studyTip": "Practice Linux daily in a real terminal or WSL—muscle memory beats memorizing flags."
+    },
+    {
+      "level": "Intermediate",
+      "goal": "Find and fix real web, API, and network vulnerabilities.",
+      "whyThisMatters": "Hands-on lab work turns abstract terms like XSS, SSRF, and SQLi into reflexes you spot instantly in code review.",
+      "topics": [
+        "OWASP Top 10: SQLi, XSS, CSRF, SSRF, IDOR, broken auth",
+        "Burp Suite, Nmap, Recon, and secure code review (Semgrep)",
+        "Security headers (CSP, HSTS, CORS), secret hygiene, dependency audits",
+        "Logging, SIEM fundamentals, and alert triage"
+      ],
+      "milestone": "Audit a deliberately vulnerable app and patch every critical finding.",
+      "studyTip": "For every exploit you learn in a lab, immediately write down the exact code fix."
+    },
+    {
+      "level": "Advanced",
+      "goal": "Architect zero-trust, cloud-native, and AI-resilient defenses.",
+      "whyThisMatters": "Senior defenders bake security directly into architecture, CI/CD, and automated guardrails instead of chasing fires.",
+      "topics": [
+        "Zero Trust architecture, mTLS, IAM, KMS, container hardening",
+        "Incident response playbooks, forensics, and purple-teaming",
+        "CI/CD supply-chain security (SBOM, signed artifacts, OIDC)",
+        "AI Security: securing RAG indices, model endpoints, and agent tools"
+      ],
+      "milestone": "Design a full threat model + automated security gate for a web/AI app.",
+      "studyTip": "Always keep security testing strictly inside your own projects or authorized platforms."
+    }
+  ],
+  "booster": {
+    "papers": [
+      {
+        "title": "Zero Trust Architecture (NIST SP 800-207)",
+        "slug": "zero-trust-architecture-nist"
+      },
+      {
+        "title": "Architectural Styles & REST (Fielding, 2000)",
+        "slug": "rest-fielding-dissertation"
+      }
+    ],
+    "projects": [
+      "Home-lab IDS/anomaly detector analyzing pcap logs with Python",
+      "Hardened API gateway with JWT rotation, rate limiting, and audit logs",
+      "Automated GitHub Actions security scanner (Semgrep + dependency audit)"
+    ],
+    "companyQuestions": [
+      "Walk through how HTTPS/TLS handshake establishes a secure channel.",
+      "How do you defend an API against SSRF and broken object-level auth?",
+      "What's your first 30 minutes of incident response for a suspected breach?"
+    ],
+    "practiceModules": [
+      "PortSwigger Web Security Academy",
+      "TryHackMe / Hack The Box Starting Tracks",
+      "OverTheWire Bandit (Linux Security)"
+    ],
+    "lectures": [
+      {
+        "title": "MIT 6.858: Computer Systems Security",
+        "source": "MIT",
+        "url": "https://css.csail.mit.edu/6.858/",
+        "description": "Iconic MIT lectures on real-world exploits, privilege separation, web security, and TLS."
+      }
+    ],
+    "visualResources": [
+      {
+        "title": "The Illustrated TLS 1.3 Connection",
+        "source": "Michael Driscoll",
+        "url": "https://tls13.xargs.org/",
+        "description": "Every single byte of a real HTTPS handshake explained visually."
+      }
+    ],
+    "books": [
+      {
+        "title": "The Web Application Hacker's Handbook",
+        "author": "Dafydd Stuttard & Marcus Pinto",
+        "whyRead": "The classic manual for understanding web vulnerabilities, auth flaws, XSS, SQLi, and SSRF deeply.",
+        "amazonUrl": "https://www.amazon.in/s?k=Web%20Application%20Hackers%20Handbook",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Web%20Application%20Hackers%20Handbook"
+      },
+      {
+        "title": "OWASP Testing Guide (WSTG)",
+        "author": "OWASP Foundation",
+        "whyRead": "Free, community-maintained security testing playbook used by AppSec engineers worldwide.",
+        "pdfUrl": "https://owasp.org/www-project-web-security-testing-guide/",
+        "officialUrl": "https://owasp.org/www-project-web-security-testing-guide/"
+      },
+      {
+        "title": "Black Hat Python",
+        "author": "Justin Seitz & Tim Arnold",
+        "whyRead": "Hands-on Python scripting for network security, packet sniffing, and authorized testing labs.",
+        "officialUrl": "https://nostarch.com/black-hat-python2E",
+        "amazonUrl": "https://www.amazon.in/s?k=Black%20Hat%20Python%202nd%20Edition",
+        "flipkartUrl": "https://www.flipkart.com/search?q=Black%20Hat%20Python%202nd%20Edition"
+      }
+    ]
+  }
+}

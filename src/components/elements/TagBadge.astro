@@ -1,0 +1,22 @@
+---
+interface Props {
+    label: string;
+    active?: boolean;
+    asButton?: boolean;
+    dataValue?: string;
+}
+
+const { label, active = false, asButton = false, dataValue } = Astro.props;
+const classes = [
+    "font-mono text-12 uppercase tracking-wider px-2.5 py-1 border border-base-900 transition-colors",
+    active ? "bg-base-900 text-base-100" : "text-base-900 hover:bg-base-900 hover:text-base-100"
+].join(" ");
+---
+
+{asButton ? (
+    <button type="button" class={`${classes} cursor-pointer`} data-filter-value={dataValue ?? label}>
+        {label}
+    </button>
+) : (
+    <span class={classes}>{label}</span>
+)}

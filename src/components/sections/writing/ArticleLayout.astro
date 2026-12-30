@@ -1,0 +1,165 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import "../../../styles/markdown.css";
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+import TagBadge from "../../elements/TagBadge.astro";
+import BookmarkButton from "../../elements/BookmarkButton.astro";
+
+interface NavItem {
+    title: string;
+    href: string;
+}
+
+interface HeadingItem {
+    depth: number;
+    slug: string;
+    text: string;
+}
+
+interface Props {
+    title: string;
+    description: string;
+    sectionLabel: string;
+    backHref: string;
+    backLabel: string;
+    publishDate: Date;
+    updatedDate?: Date;
+    readingTime?: string;
+    tags?: string[];
+    metaItems?: { label: string; value: string }[];
+    headings?: HeadingItem[];
+    prev?: NavItem | null;
+    next?: NavItem | null;
+}
+
+const {
+    title,
+    description,
+    sectionLabel,
+    backHref,
+    backLabel,
+    publishDate,
+    updatedDate,
+    readingTime,
+    tags = [],
+    metaItems = [],
+    headings = [],
+    prev = null,
+    next = null
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const formatDate = (d: Date) =>
+    d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+---
+
+<Layout title={`${sectionLabel} — ${title}`} description={description}>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-12">
+        <div class="flex flex-col gap-6 border-b-2 border-base-900 pb-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <Link href={backHref} variant="inline" class="text-12 uppercase tracking-widest">
+                    &larr; {backLabel}
+                </Link>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-12 uppercase tracking-widest px-2.5 py-1 border border-base-700 text-base-700">
+                        {sectionLabel}
+                    </span>
+                    <button
+                        type="button"
+                        id="copy-entry-link"
+                        class="font-mono text-12 uppercase tracking-wider px-2.5 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors cursor-pointer"
+                    >
+                        Copy Link
+                    </button>
+                    <BookmarkButton
+                        title={title}
+                        href={Astro.url.pathname}
+                        type={sectionLabel === "Paper Review" ? "Paper" : (sectionLabel as "Article" | "Concept" | "Comparison" | "Paper")}
+                        summary={description}
+                    />
+                </div>
+            </div>
+
+            <Heading tagName="h1" tagSize="h2" class="break-words">{title}</Heading>
+            <Text variant="sm" class="text-base-800 max-w-3xl">{description}</Text>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-12 text-base-700 uppercase tracking-wider">
+                <span>Published: {formatDate(publishDate)}</span>
+                {updatedDate && <span>Updated: {formatDate(updatedDate)}</span>}
+                {readingTime && <span>{readingTime}</span>}
+                {metaItems.map((item) => (
+                    <span><strong class="text-base-900">{item.label}:</strong> {item.value}</span>
+                ))}
+            </div>
+
+            {tags.length > 0 && (
+                <div class="flex flex-wrap gap-2">
+                    {tags.map((tag) => <TagBadge label={tag} />)}
+                </div>
+            )}
+        </div>
+
+        <slot name="before-content" />
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-12 items-start">
+            <article class="markdown-content max-w-3xl w-full min-w-0">
+                <slot />
+            </article>
+
+            {tocHeadings.length > 0 && (
+                <aside class="hidden lg:block sticky top-28 border-2 border-base-900 bg-base-100/80 p-5">
+                    <h2 class="font-grunge text-24 uppercase text-base-900 mb-3">On This Page</h2>
+                    <ul class="flex flex-col gap-2 font-mono text-12">
+                        {tocHeadings.map((h) => (
+                            <li class={h.depth === 3 ? "pl-3" : ""}>
+                                <a href={`#${h.slug}`} class="text-base-800 hover:text-base-900 hover:underline underline-offset-2">
+                                    {h.text}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </aside>
+            )}
+        </div>
+
+        {(prev || next) && (
+            <nav aria-label="Entry navigation" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8 border-t-2 border-base-900">
+                <div>
+                    {prev && (
+                        <a href={prev.href} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                            <span class="font-mono text-12 uppercase tracking-widest text-base-700 group-hover:text-base-300 block mb-1">&larr; Previous</span>
+                            <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{prev.title}</span>
+                        </a>
+                    )}
+                </div>
+                <div class="md:text-right">
+                    {next && (
+                        <a href={next.href} class="group block border-2 border-base-900 bg-base-100/80 text-base-900 p-4 hover:bg-base-900 hover:text-base-100 transition-colors">
+                            <span class="font-mono text-12 uppercase tracking-widest text-base-700 group-hover:text-base-300 block mb-1">Next &rarr;</span>
+                            <span class="font-grunge text-24 uppercase text-base-900 group-hover:text-base-100">{next.title}</span>
+                        </a>
+                    )}
+                </div>
+            </nav>
+        )}
+    </Container>
+</Layout>
+
+<script>
+    const copyBtn = document.getElementById("copy-entry-link");
+    copyBtn?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            const original = copyBtn.textContent;
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => {
+                copyBtn.textContent = original || "Copy Link";
+            }, 1800);
+        } catch {
+            // Clipboard unavailable
+        }
+    });
+</script>

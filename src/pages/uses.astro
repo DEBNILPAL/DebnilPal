@@ -1,0 +1,118 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import Container from "../components/elements/Container.astro";
+import ContainerBottom from "../components/elements/ContainerBottom.astro";
+import { usesCategories } from "../data/siteData";
+---
+
+<Layout
+    title="Uses & Tools"
+    description="Hardware, Robotics, Arduino, ML/AI frameworks, Cybersecurity tools, and direct official documentation links used by Debnil Pal."
+>
+    <Container variant="xl" class="pt-12 md:pt-16 gap-12">
+        <div class="flex flex-col items-center text-center gap-4">
+            <span class="font-mono text-12 uppercase tracking-widest text-base-700">Hardware, Robotics, Software &amp; Official Docs</span>
+            <Heading tagName="h1" tagSize="h1" class="text-center">Uses</Heading>
+            <Text variant="sm" class="text-base-800 max-w-2xl">
+                Every tool, framework, microcontroller, and security utility I use or study—paired with direct links to the official documentation.
+            </Text>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 border-y-2 border-base-900 py-4">
+            {usesCategories.map((group) => (
+                <a
+                    href={`#${group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                    class="font-mono text-12 uppercase tracking-wider px-3 py-1 border border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors"
+                >
+                    {group.category}
+                </a>
+            ))}
+        </div>
+
+        <div class="flex flex-col gap-12">
+            {usesCategories.map((group) => (
+                <div id={group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} class="flex flex-col gap-4 scroll-mt-28">
+                    <div class="border-3 border-base-900 bg-base-100/80 p-6 md:p-8 flex flex-col gap-6">
+                        <div class="flex flex-col gap-2 border-b border-base-600 pb-4">
+                            <Heading tagName="h2" tagSize="h4">{group.category}</Heading>
+                            <Text variant="sm" class="text-base-700">{group.description}</Text>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {group.items.map((item) => (
+                                <div class="border border-base-700 p-4 flex flex-col justify-between gap-3 bg-base-100/60">
+                                    <div class="flex flex-col gap-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            {item.url ? (
+                                                <a
+                                                    href={item.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="font-grunge text-24 uppercase text-base-900 hover:text-base-700 underline underline-offset-4"
+                                                >
+                                                    {item.name}
+                                                </a>
+                                            ) : (
+                                                <span class="font-grunge text-24 uppercase text-base-900">{item.name}</span>
+                                            )}
+                                            {item.badge && (
+                                                <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-base-900 text-base-900 shrink-0">
+                                                    {item.badge}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p class="font-mono text-12 text-base-800 leading-relaxed">{item.description}</p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-3 pt-2 border-t border-base-300 font-mono text-12 uppercase tracking-wider">
+                                        {item.url && (
+                                            <a
+                                                href={item.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-base-700 hover:text-base-900 underline underline-offset-4"
+                                            >
+                                                Official &nearr;
+                                            </a>
+                                        )}
+                                        {item.docsUrl && (
+                                            <a
+                                                href={item.docsUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-base-900 font-bold hover:text-base-700 underline underline-offset-4"
+                                            >
+                                                Official Docs &nearr;
+                                            </a>
+                                        )}
+                                        {item.amazonUrl && (
+                                            <a
+                                                href={item.amazonUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-base-900 hover:text-base-700 underline underline-offset-4"
+                                            >
+                                                Amazon &nearr;
+                                            </a>
+                                        )}
+                                        {item.flipkartUrl && (
+                                            <a
+                                                href={item.flipkartUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-base-900 hover:text-base-700 underline underline-offset-4"
+                                            >
+                                                Flipkart &nearr;
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <ContainerBottom />
+                </div>
+            ))}
+        </div>
+    </Container>
+</Layout>

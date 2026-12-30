@@ -1,0 +1,71 @@
+---
+// components
+import Container from "../elements/Container.astro";
+import Heading from "../elements/Heading.astro";
+import Text from "../elements/Text.astro";
+import Link from "../elements/Link.astro";
+
+// links
+const socials = [
+    { title: "X (Twitter)", href: "https://x.com/Debnil_Pal" },
+    { title: "LinkedIn", href: "https://www.linkedin.com/in/debnil-pal-960502285" },
+    { title: "GitHub", href: "https://github.com/DEBNILPAL" },
+    { title: "ORCID", href: "https://orcid.org/0009-0006-1688-122X" },
+    { title: "Facebook", href: "https://www.facebook.com/profile.php?id=100091180033224" },
+    { title: "Resume", href: "https://drive.google.com/file/d/1ZhXW7zr5MqUx5kqbcHWDROtN_8eM53eW/view?usp=sharing" }
+];
+
+const knowledge = [
+    { title: "Study Guide", href: "/study-guide" },
+    { title: "Articles", href: "/articles" },
+    { title: "Concepts", href: "/concepts" },
+    { title: "Papers", href: "/papers" },
+    { title: "Comparisons", href: "/comparisons" },
+    { title: "Talks", href: "/talks" },
+    { title: "My YouTube", href: "/youtube" },
+    { title: "Uses", href: "/uses" },
+    { title: "Bookmarks", href: "/bookmarks" }
+];
+
+const navigation = [
+    { title: "Home", href: "/" },
+    { title: "Works", href: "/works" },
+    { title: "About", href: "/about" },
+    { title: "Contact", href: "/contact" },
+    { title: "Sitemap", href: "/sitemap" },
+    { title: "Privacy", href: "/privacy" }
+];
+---
+
+<Container variant={'xl'} class="mt-32 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="md:text-left text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Socials</Heading>
+            <ul>
+                {socials.map((social) => (
+                    <li><Link variant={'nav'} target="_blank" rel="noopener noreferrer" href={social.href}>{social.title}</Link></li>
+                ))}
+            </ul>
+        </div>
+        <div class="text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Knowledge Hub</Heading>
+            <ul>
+                {knowledge.map((item) => (
+                    <li><Link variant={'nav'} href={item.href}>{item.title}</Link></li>
+                ))}
+            </ul>
+        </div>
+        <div class="md:text-right text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Navigation</Heading>
+            <ul>
+                {navigation.map((navLink) => (
+                    <li><Link variant={'nav'} href={navLink.href}>{navLink.title}</Link></li>
+                ))}
+            </ul>
+        </div>
+    </div>
+    <div class="flex flex-col text-center mt-8">
+        <Text variant={'sm'} class="text-base-900">Debnil Pal &copy; 2026 All Rights Reserved</Text>
+        <Text variant={'sm'} class="text-base-900">AI/ML, Deep Learning &amp; Cybersecurity &bull; Kolkata, India &bull; Built with <Link variant={'inline'} target="_blank" href="https://astro.build">Astro</Link></Text>
+    </div>
+</Container>
